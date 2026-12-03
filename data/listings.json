@@ -1,4 +1,99 @@
 {
   "version": 1,
-  "listings": []
+  "listings": [
+    {
+      "id": "tbilisi-monolith-green-city-korter-833874",
+      "title": "Monolith Green City · 2 Schlafzimmer in Ortachala",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Ortachala · Krtsanisi",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-03",
+      "checkedAt": "2026-12-03",
+      "price": {
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "note": "Laut Anzeige provisionsfrei; Nebenkosten, Kaution und mögliche Anlagengebühren sind nicht angegeben. Mindestmietdauer: 1 Jahr."
+      },
+      "area": 71.6,
+      "rooms": 3,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floor": 9,
+      "totalFloors": 12,
+      "address": "Nadikvari III Street, Monolith Green City, Block V2",
+      "source": {
+        "name": "Korter · Anzeige 833874",
+        "url": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874"
+      },
+      "summary": "71,6 m² mit zwei Schlafzimmern und einem Wohnraum im 9. von 12 Stockwerken. Angeboten für 1.200 US-Dollar monatlich bei mindestens einem Jahr Mietdauer.",
+      "description": "Die Wohnung liegt laut Korter im Block V2 der Wohnanlage Monolith Green City an der Nadikvari III Street. Das Gebäude wird mit Fertigstellung 2025 geführt. Die Anzeige beschreibt die Wohnung als neu renoviert, möbliert und ausgestattet; es gibt ein Badezimmer. Ein Schlafzimmer ist derzeit noch leer und soll nach den Wünschen der Mieter eingerichtet werden. Den genauen Umfang vor Vertragsabschluss klären.\n\nAm 03.12.2026 war die Anzeige im Browser erreichbar und als vor vier Tagen aktualisiert markiert. Die tatsächliche Verfügbarkeit ist noch beim Anbieter zu bestätigen.\n\nAuf Korter sind 13 Anzeigenfotos vorhanden. Sie wurden mangels belegter Freigabe zur öffentlichen Wiederveröffentlichung nicht hier archiviert. Über „Originalanzeige öffnen“ könnt ihr sie ansehen. Die Ortsbilder weiter unten zeigen die Gegend, nicht diese Wohnung oder ihren Ausblick.",
+      "features": [
+        "2 Schlafzimmer + Wohnraum",
+        "1 Badezimmer",
+        "9. Etage von 12",
+        "Neu renoviert laut Anzeige",
+        "Möbliert und ausgestattet laut Anzeige",
+        "Ein Schlafzimmer wird nach Absprache eingerichtet",
+        "Mindestmietdauer 1 Jahr"
+      ],
+      "photos": [],
+      "listingPhotoArchive": {
+        "sourceCount": 13,
+        "status": "not_archived_permission_unverified",
+        "reason": "Keine dokumentierte Erlaubnis zur öffentlichen Wiederveröffentlichung der Anzeigenfotos."
+      },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Monolith%20Green%20City%20Nadikvari%20Tbilisi",
+      "neighborhood": {
+        "summary": "Monolith Green City liegt in Ortachala im Bezirk Krtsanisi. Der Entwickler beschreibt die Anlage als stadtnahes Wohnquartier mit Grünflächen und bezeichnet das Projekt als fertiggestellt und in Betrieb. Korter beschreibt die Lage an der Nadikvari III Street als hügelig. Für den Alltag deshalb die tatsächlichen Fußwege und Steigungen ab Block V2 prüfen.\n\nDer Entwickler nennt Spazier- und Radwege, einen Pool sowie Sport- und Kinderspielbereiche. Ob diese Einrichtungen aktuell nutzbar sind und in dieser Miete enthalten sind, ist nicht bestätigt. Die beiden Ortsbilder dienen nur zur Einordnung: eine historische Panoramaaufnahme von 2011 und ein öffentliches Gebäude in Ortachala von Oktober 2025. Sie zeigen weder den heutigen Zustand der Wohnanlage noch den Blick aus der Wohnung.",
+        "highlights": [
+          "Einkaufen: Korter nennt unter anderem Fresco Ortachala, Carrefour, Nikora und Spar im Umfeld. Konkrete Filiale, Fußweg und aktuelle Öffnungszeiten sind noch zu prüfen.",
+          "Mobilität: Für Block V2 sind keine verlässlich geprüften Geh-, ÖPNV- oder Fahrzeiten hinterlegt. Haltestelle, Steigungen und Weg zur Metro bei einer Besichtigung testen.",
+          "Freizeit: Der Nationale Botanische Garten in der Altstadt bietet Spazierwege und einen Wasserfall. Georgia Travel nennt den Eingang an der Botanikuri Street; die Strecke ab der Wohnung ist nicht geprüft.",
+          "Besichtigung: Verkehrslärm, mögliche Baustellen im Umfeld, Abendbeleuchtung und tatsächliche Nutzung der Gemeinschaftsflächen vor Ort beurteilen."
+        ],
+        "sources": [
+          { "title": "Monolith: offizielle Projektbeschreibung und Ausstattung", "url": "https://monolith.ge/en/projects/ongoing/monolith-green-city" },
+          { "title": "Korter: Lage, Umfeld und Gebäude der Anlage", "url": "https://korter.ge/en/monolith-green-city-tbilisi" },
+          { "title": "Georgia Travel: Nationaler Botanischer Garten", "url": "https://georgia.travel/the-botanical-garden" },
+          { "title": "Ortachala-Panorama 2011: Aleksey Muhranoff, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Ortachala,_Tbilisi_(Photo_A._Muhranoff,_2011).jpg" },
+          { "title": "Lizenz des Panoramas: Creative Commons BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/" },
+          { "title": "Justizministerium, Oktober 2025: Александр Сигачёв, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Tbilisi_-_Ministry_of_Justice_-_2025-10.jpg" },
+          { "title": "Freigabe des Ministeriumsfotos: CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/" }
+        ],
+        "photos": [
+          {
+            "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/umgebung/ortachala-2011.jpg",
+            "alt": "Historischer Blick über Wohnhäuser und Hügel in Ortachala, Tbilisi, im Jahr 2011",
+            "caption": "Ortachala, Archivaufnahme 2011 – keine aktuelle Ansicht der Wohnanlage. Foto: Aleksey Muhranoff · CC BY-SA 3.0 (Lizenzlink unten).",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ortachala,_Tbilisi_(Photo_A._Muhranoff,_2011).jpg",
+            "credit": "Aleksey Muhranoff · CC BY-SA 3.0",
+            "rights": "CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/ ; unveränderte Originaldatei laut Wikimedia-Commons-Dateiseite.",
+            "takenAt": "2011"
+          },
+          {
+            "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/umgebung/justizministerium-2025-10.jpg",
+            "alt": "Glas- und Steinfassade des georgischen Justizministeriums in Tbilisi mit Flaggen, Oktober 2025",
+            "caption": "Öffentliches Gebäude in Ortachala: Justizministerium, 25.10.2025 – nicht die Wohnanlage. Foto: Александр Сигачёв · CC0 1.0.",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tbilisi_-_Ministry_of_Justice_-_2025-10.jpg",
+            "credit": "Александр Сигачёв · CC0 1.0",
+            "rights": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ ; Wikimedia-Vorschaudatei mit 1920 px Breite, keine weiteren Bearbeitungen.",
+            "takenAt": "2025-10-25"
+          }
+        ]
+      },
+      "openQuestions": [
+        "Ist die Wohnung noch verfügbar und ab wann kann man einziehen?",
+        "Wie hoch sind Kaution, Nebenkosten, Internet und monatliche Anlagen- oder Servicegebühren?",
+        "Welche Möbel und Geräte sind enthalten, und wie genau wird das leere Schlafzimmer eingerichtet?",
+        "Welche Heizung und Klimaanlage gibt es, und wie hoch waren die bisherigen Energiekosten?",
+        "Sind Pool, Sportbereiche und weitere Gemeinschaftseinrichtungen tatsächlich geöffnet und für Mieter inklusive?",
+        "Gibt es einen Stellplatz, und ist er im Mietpreis enthalten?",
+        "Sind Haustiere erlaubt, und welche Kündigungsbedingungen gelten bei der Mindestlaufzeit von einem Jahr?",
+        "Gibt es Balkon oder Terrasse, und wie sind Ausrichtung, Lärm und Aussicht tatsächlich?"
+      ]
+    }
+  ]
 }
