@@ -29,7 +29,7 @@
         "url": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874"
       },
       "summary": "71,6 m² mit zwei Schlafzimmern und einem Wohnraum im 9. von 12 Stockwerken. Angeboten für 1.200 US-Dollar monatlich bei mindestens einem Jahr Mietdauer.",
-      "description": "Die Wohnung liegt laut Korter im Block V2 der Wohnanlage Monolith Green City an der Nadikvari III Street. Das Gebäude wird mit Fertigstellung 2025 geführt. Die Anzeige beschreibt die Wohnung als neu renoviert, möbliert und ausgestattet; es gibt ein Badezimmer. Ein Schlafzimmer ist derzeit noch leer und soll nach den Wünschen der Mieter eingerichtet werden. Den genauen Umfang vor Vertragsabschluss klären.\n\nAm 03.12.2026 war die Anzeige im Browser erreichbar und als vor vier Tagen aktualisiert markiert. Die tatsächliche Verfügbarkeit ist noch beim Anbieter zu bestätigen.\n\nAuf Korter sind 13 Anzeigenfotos vorhanden. Sie wurden mangels belegter Freigabe zur öffentlichen Wiederveröffentlichung nicht hier archiviert. Über „Originalanzeige öffnen“ könnt ihr sie ansehen. Die Ortsbilder weiter unten zeigen die Gegend, nicht diese Wohnung oder ihren Ausblick.",
+      "description": "Die Wohnung liegt laut Korter im Block V2 der Wohnanlage Monolith Green City an der Nadikvari III Street. Das Gebäude wird mit Fertigstellung 2025 geführt. Die Anzeige beschreibt die Wohnung als neu renoviert, möbliert und ausgestattet; es gibt ein Badezimmer. Ein Schlafzimmer ist derzeit noch leer und soll nach den Wünschen der Mieter eingerichtet werden. Den genauen Umfang vor Vertragsabschluss klären.\n\nAm 03.12.2026 war die Anzeige im Browser erreichbar und als vor vier Tagen aktualisiert markiert. Die tatsächliche Verfügbarkeit ist noch beim Anbieter zu bestätigen.\n\nAlle 13 Anzeigenfotos sind in der Galerie gespeichert. Die Google-Maps-Satellitenansicht unten zeigt den Gebäudestandort; die zusätzlichen Ortsbilder zeigen die Gegend und nicht diese Wohnung.",
       "features": [
         "2 Schlafzimmer + Wohnraum",
         "1 Badezimmer",
@@ -39,13 +39,145 @@
         "Ein Schlafzimmer wird nach Absprache eingerichtet",
         "Mindestmietdauer 1 Jahr"
       ],
-      "photos": [],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/01.jpg",
+          "alt": "Offene grüne Küche mit Holztheke, Sofa und Essbereich",
+          "caption": "Offene grüne Küche mit Holztheke, Sofa und Essbereich · Anzeigenfoto 1 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198742.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/02.jpg",
+          "alt": "Grüne Küchenzeile mit Kühlschrank und Holztheke",
+          "caption": "Grüne Küchenzeile mit Kühlschrank und Holztheke · Anzeigenfoto 2 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198745.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/03.jpg",
+          "alt": "Küche mit zwei Barhockern und angrenzendem Wohnbereich",
+          "caption": "Küche mit zwei Barhockern und angrenzendem Wohnbereich · Anzeigenfoto 3 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198751.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/04.jpg",
+          "alt": "Flur mit weißen Türen und Spiegel am Ende",
+          "caption": "Flur mit weißen Türen und Spiegel am Ende · Anzeigenfoto 4 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198743.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/05.jpg",
+          "alt": "Schlafzimmer mit Doppelbett, Nachttischen und Fenster",
+          "caption": "Schlafzimmer mit Doppelbett, Nachttischen und Fenster · Anzeigenfoto 5 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198747.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/06.jpg",
+          "alt": "Schlafzimmer mit Doppelbett und Spiegelschrank",
+          "caption": "Schlafzimmer mit Doppelbett und Spiegelschrank · Anzeigenfoto 6 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198749.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/07.jpg",
+          "alt": "Noch unmöbliertes Zimmer mit Holzboden und Vorhängen",
+          "caption": "Noch unmöbliertes Zimmer mit Holzboden und Vorhängen · Anzeigenfoto 7 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198746.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/08.jpg",
+          "alt": "Badezimmer mit Glasdusche und Waschmaschine",
+          "caption": "Badezimmer mit Glasdusche und Waschmaschine · Anzeigenfoto 8 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198741.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/09.jpg",
+          "alt": "Badezimmer mit Waschtisch, Toilette und Handtuchheizkörper",
+          "caption": "Badezimmer mit Waschtisch, Toilette und Handtuchheizkörper · Anzeigenfoto 9 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198744.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/10.jpg",
+          "alt": "Überdachter Balkon mit Blick auf einen begrünten Hang",
+          "caption": "Überdachter Balkon mit Blick auf einen begrünten Hang · Anzeigenfoto 10 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198748.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/11.jpg",
+          "alt": "Langer Balkon entlang der Fensterfront",
+          "caption": "Langer Balkon entlang der Fensterfront · Anzeigenfoto 11 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198750.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/12.jpg",
+          "alt": "Blick auf Wohngebäude, Grünfläche und Wege der Anlage",
+          "caption": "Blick auf Wohngebäude, Grünfläche und Wege der Anlage · Anzeigenfoto 12 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198752.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-monolith-green-city-korter-833874/13.jpg",
+          "alt": "Blick auf Gebäude und geschwungene Zufahrtsstraße der Anlage",
+          "caption": "Blick auf Gebäude und geschwungene Zufahrtsstraße der Anlage · Anzeigenfoto 13 von 13",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/monolith-green-city/833874",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8198753.jpg",
+          "credit": "Anbieter der Korter-Anzeige 833874 (Shako / Continental Real Estate); Fotograf nicht genannt",
+          "rights": "Auf ausdrücklichen Nutzerauftrag vom 03.12.2026 in dieser Wohnungssammlung archiviert. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Erlaubnis des Fotografen belegt.",
+          "archivedAt": "2026-12-03"
+        }
+      ],
       "listingPhotoArchive": {
         "sourceCount": 13,
-        "status": "not_archived_permission_unverified",
-        "reason": "Keine dokumentierte Erlaubnis zur öffentlichen Wiederveröffentlichung der Anzeigenfotos."
+        "archivedCount": 13,
+        "status": "archived",
+        "archivedAt": "2026-12-03"
       },
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Monolith%20Green%20City%20Nadikvari%20Tbilisi",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Monolith%20Green%20City%203V2%2C%2034%20Nadakvari%20III%20St%2C%20Tbilisi&query_place_id=ChIJg8VVfwANREAR20V-UrQ_3yU",
       "neighborhood": {
         "summary": "Monolith Green City liegt in Ortachala im Bezirk Krtsanisi. Der Entwickler beschreibt die Anlage als stadtnahes Wohnquartier mit Grünflächen und bezeichnet das Projekt als fertiggestellt und in Betrieb. Korter beschreibt die Lage an der Nadikvari III Street als hügelig. Für den Alltag deshalb die tatsächlichen Fußwege und Steigungen ab Block V2 prüfen.\n\nDer Entwickler nennt Spazier- und Radwege, einen Pool sowie Sport- und Kinderspielbereiche. Ob diese Einrichtungen aktuell nutzbar sind und in dieser Miete enthalten sind, ist nicht bestätigt. Die beiden Ortsbilder dienen nur zur Einordnung: eine historische Panoramaaufnahme von 2011 und ein öffentliches Gebäude in Ortachala von Oktober 2025. Sie zeigen weder den heutigen Zustand der Wohnanlage noch den Blick aus der Wohnung.",
         "highlights": [
@@ -55,13 +187,34 @@
           "Besichtigung: Verkehrslärm, mögliche Baustellen im Umfeld, Abendbeleuchtung und tatsächliche Nutzung der Gemeinschaftsflächen vor Ort beurteilen."
         ],
         "sources": [
-          { "title": "Monolith: offizielle Projektbeschreibung und Ausstattung", "url": "https://monolith.ge/en/projects/ongoing/monolith-green-city" },
-          { "title": "Korter: Lage, Umfeld und Gebäude der Anlage", "url": "https://korter.ge/en/monolith-green-city-tbilisi" },
-          { "title": "Georgia Travel: Nationaler Botanischer Garten", "url": "https://georgia.travel/the-botanical-garden" },
-          { "title": "Ortachala-Panorama 2011: Aleksey Muhranoff, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Ortachala,_Tbilisi_(Photo_A._Muhranoff,_2011).jpg" },
-          { "title": "Lizenz des Panoramas: Creative Commons BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/" },
-          { "title": "Justizministerium, Oktober 2025: Александр Сигачёв, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Tbilisi_-_Ministry_of_Justice_-_2025-10.jpg" },
-          { "title": "Freigabe des Ministeriumsfotos: CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/" }
+          {
+            "title": "Monolith: offizielle Projektbeschreibung und Ausstattung",
+            "url": "https://monolith.ge/en/projects/ongoing/monolith-green-city"
+          },
+          {
+            "title": "Korter: Lage, Umfeld und Gebäude der Anlage",
+            "url": "https://korter.ge/en/monolith-green-city-tbilisi"
+          },
+          {
+            "title": "Georgia Travel: Nationaler Botanischer Garten",
+            "url": "https://georgia.travel/the-botanical-garden"
+          },
+          {
+            "title": "Ortachala-Panorama 2011: Aleksey Muhranoff, Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Ortachala,_Tbilisi_(Photo_A._Muhranoff,_2011).jpg"
+          },
+          {
+            "title": "Lizenz des Panoramas: Creative Commons BY-SA 3.0",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          {
+            "title": "Justizministerium, Oktober 2025: Александр Сигачёв, Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Tbilisi_-_Ministry_of_Justice_-_2025-10.jpg"
+          },
+          {
+            "title": "Freigabe des Ministeriumsfotos: CC0 1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
         ],
         "photos": [
           {
@@ -93,7 +246,18 @@
         "Gibt es einen Stellplatz, und ist er im Mietpreis enthalten?",
         "Sind Haustiere erlaubt, und welche Kündigungsbedingungen gelten bei der Mindestlaufzeit von einem Jahr?",
         "Gibt es Balkon oder Terrasse, und wie sind Ausrichtung, Lärm und Aussicht tatsächlich?"
-      ]
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.694597446263!2d44.8121025!3d41.67861969999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d007f55c583%3A0x25df3fb4527e45db!2sMonolith%20Green%20City%203V2!5e1!3m2!1sde!2sge!4v1796294527486!5m2!1sde!2sge",
+        "address": "Monolith Green City 3V2, 34 Nadakvari III St, Tbilisi",
+        "placeId": "ChIJg8VVfwANREAR20V-UrQ_3yU",
+        "locationPrecision": "building",
+        "verifiedAt": "2026-12-03",
+        "note": "Die Anzeige nennt Block V2; Google Maps führt diesen Gebäudeeintrag als 3V2. Eingang und Wohnungsnummer bitte beim Anbieter bestätigen. Aufnahmedatum der Satellitenbilder nicht geprüft."
+      }
     }
   ]
 }

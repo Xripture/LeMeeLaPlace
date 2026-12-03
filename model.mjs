@@ -4,6 +4,16 @@ export function safeUrl(value, {asset=false}={}) {
   if(asset && /^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').includes('..')) return value;
   try { const u=new URL(value); return u.protocol==='https:'&&!u.username&&!u.password ? u.href : ''; } catch { return ''; }
 }
+export function safeGoogleMapsUrl(value) {
+  const safe=safeUrl(value); if(!safe)return '';
+  const u=new URL(safe);
+  return u.origin==='https://www.google.com'&&u.pathname.startsWith('/maps/') ? safe : '';
+}
+export function safeGoogleMapsEmbedUrl(value) {
+  const safe=safeGoogleMapsUrl(value); if(!safe)return '';
+  const u=new URL(safe);
+  return u.pathname==='/maps/embed'&&!!u.searchParams.get('pb') ? safe : '';
+}
 export function validateData(data) {
   const errors=[]; const ids=new Set();
   const check=(test,message)=>{if(!test) errors.push(message);};
@@ -31,6 +41,17 @@ export function validateData(data) {
     check(Array.isArray(l.neighborhood?.sources),`${name}: neighborhood.sources fehlt`);
     for(const source of l.neighborhood?.sources||[]) check(!!safeUrl(source?.url)&&typeof source?.title==='string',`${name}: ungültige Umgebungsquelle`);
     if(l.mapUrl) check(!!safeUrl(l.mapUrl),`${name}: ungültiger Kartenlink`);
+    const view=l.mapsView;
+    check(view&&['available','unavailable'].includes(view.status),`${name}: mapsView mit Status fehlt`);
+    if(view?.status==='available') {
+      check(view.provider==='google-maps'&&['satellite','streetview'].includes(view.kind),`${name}: realistische Google-Maps-Ansicht erforderlich`);
+      check(!!safeGoogleMapsEmbedUrl(view.embedUrl),`${name}: ungültige Google-Maps-Einbettung`);
+      check(!!safeGoogleMapsUrl(l.mapUrl),`${name}: Google-Maps-Ziellink fehlt`);
+      check(typeof view.address==='string'&&!!view.address.trim(),`${name}: Maps-Adresse fehlt`);
+      check(['building','street','neighborhood'].includes(view.locationPrecision),`${name}: Standortgenauigkeit fehlt`);
+      check(/^\d{4}-\d{2}-\d{2}$/.test(view.verifiedAt||'')&&!Number.isNaN(Date.parse(view.verifiedAt)),`${name}: Maps-Prüfdatum fehlt`);
+    }
+    if(view?.status==='unavailable')check(typeof view.reason==='string'&&!!view.reason.trim(),`${name}: Grund für fehlende Maps-Ansicht erforderlich`);
     for(const [key,photos] of [['photos',l.photos],['neighborhood.photos',l.neighborhood?.photos]]) {
       check(Array.isArray(photos),`${name}: ${key} muss Array sein`);
       if(Array.isArray(photos)) for(const p of photos){

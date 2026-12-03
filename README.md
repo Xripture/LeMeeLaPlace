@@ -12,7 +12,7 @@ Dem Chat mit Schreibzugriff auf dieses Repository den Anzeigenlink schicken:
 
 ChatGPT/Codex und Claude Code können dasselbe Datenformat bearbeiten. Die jeweilige Verbindung benötigt Schreibzugriff; eine reine Wissens-/Leseintegration reicht zum Veröffentlichen nicht. Claude ist durch die Erstellung dieses Repositories noch nicht verbunden.
 
-Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/wohnungen/<id>/` gespeichert, Bilder der Gegend im Unterordner `umgebung/`. Jede Bilddatei erhält Quellen- und Nutzungshinweise im Datensatz. Die Sammlung enthält zu Beginn bewusst keine Beispielanzeigen.
+Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/wohnungen/<id>/` gespeichert, Bilder der Gegend im Unterordner `umgebung/`. Alle zugänglichen Anzeigenfotos werden mit Quellen- und Nutzungshinweisen archiviert. Jede Wohnung erhält zusätzlich eine geprüfte, realistische Google-Maps-Satellitenansicht oder Street View. Ein Klick darauf öffnet den zugehörigen Gebäudepin bzw. die bekannte Adresse in einem neuen Tab; ungenaue Standorte und nicht verfügbare Ansichten werden ausdrücklich markiert. Die Google-Einbettung lädt beim Scrollen Inhalte von Google; deren Bildnachweise bleiben sichtbar.
 
 ## Funktionen
 
@@ -28,9 +28,9 @@ Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/
 Keine Dependencies, kein Build, keine API-Schlüssel. Node.js 22+ nur für lokale Prüfung:
 
 ```sh
-npm run validate
-npm test
-npm start
+node scripts/validate.mjs
+node --test tests/model.test.mjs
+node scripts/serve.mjs
 ```
 
 Danach http://127.0.0.1:4173 öffnen. Mit `node scripts/serve.mjs --fixture` werden ausschließlich lokal fiktive Testdaten eingeblendet.
@@ -45,6 +45,6 @@ Website, Repository, Bilder und Kommentare sind öffentlich. `noindex` bittet Su
 
 ## Inhalte und Grenzen
 
-Quellen können verschwinden, Preise und Verfügbarkeit können sich ändern. Das Prüfdatum wird angezeigt. Keine erfundenen Angaben und keine ungeprüften Ortsbehauptungen. Volltexte und Bilder nur mit passender Nutzungsgrundlage veröffentlichen. Ein öffentliches Inserat allein erlaubt keine vollständige Wiederveröffentlichung. Wenn Übernahme oder Abruf nicht möglich sind: Quelle verlinken, eigenständig zusammenfassen und fehlende Inhalte kennzeichnen.
+Quellen können verschwinden, Preise und Verfügbarkeit können sich ändern. Das Prüfdatum wird angezeigt. Keine erfundenen Angaben und keine ungeprüften Ortsbehauptungen. Bei übernommenen Inhalten die tatsächliche Nutzungsgrundlage dokumentieren und keine Lizenzen erfinden. Die Anzeigenfotos werden auf ausdrücklichen Nutzerauftrag archiviert; dieser Auftrag ist kein Nachweis einer Freigabe durch den Fotografen. Original-Volltexte nur mit passender Grundlage übernehmen. Wenn Übernahme oder Abruf nicht möglich sind: Quelle verlinken, eigenständig zusammenfassen und fehlende Inhalte kennzeichnen.
 
 Fiktive Prüfdaten unter `tests/fixtures/` sind ausdrücklich keine Wohnungsangebote und werden von der Website nicht geladen.

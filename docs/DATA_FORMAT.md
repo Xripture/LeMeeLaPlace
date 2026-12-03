@@ -24,10 +24,12 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | `description` | Optionaler ausführlicher eigener Text; Absätze mit `\n\n`. |
 | `originalDescription` | Optionaler Originaltext nur bei erlaubter Übernahme; zusätzlich `originalDescriptionRights` dokumentieren. |
 | `features` | Liste belegter Ausstattungsmerkmale. |
-| `photos` | Liste der gespeicherten Wohnungsbilder, Format unten. Leer ist zulässig. |
+| `photos` | Alle zugänglichen Anzeigenfotos in Originalreihenfolge, Format unten. Fehlende Fotos begründen. |
 | `neighborhood` | `{ "summary": "…", "highlights": [], "sources": [], "photos": [] }`. Nicht recherchiert ausdrücklich schreiben. Quellenformat `{ "title": "…", "url": "https://…" }`. |
 | `openQuestions` | Liste offener Fragen, z.B. Nebenkosten, Mindestmietdauer, Haustiere. |
-| `mapUrl` | Optionaler HTTPS-Kartenlink. Bei unbekannter Adresse nur Gegend zeigen. |
+| `mapUrl` | Geprüfter Google-Maps-Link zur Adresse / zum Place-ID-Eintrag. Bei unbekannter Adresse nur die belegte Straße/Gegend zeigen. Bei verfügbarer Ansicht Pflicht. |
+| `mapsView` | Pflicht: realistische Google-Maps-Ansicht nach Schema unten oder ausdrücklich begründeter Ausfall. |
+| `listingPhotoArchive` | Quellenanzahl, archivierte Anzahl, Status und Datum; bei fehlenden Fotos den Grund festhalten. |
 
 ## Bildobjekt
 
@@ -38,14 +40,26 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
   "caption": "Optionaler Bildtext",
   "sourceUrl": "https://quellseite.example/bild",
   "credit": "Name des Fotografen oder Rechteinhabers",
-  "rights": "Konkrete Lizenz oder dokumentierte Zustimmung zur Veröffentlichung"
+  "rights": "Tatsächliche Lizenz/Freigabe oder dokumentierter Nutzerauftrag; unbelegte Rechte ausdrücklich offenlassen",
+  "originalImageUrl": "https://quellseite.example/original.jpg",
+  "archivedAt": "2026-12-03"
 }
 ```
 
 Die URL im Beispiel ist nur ein Platzhalter. Relative Pfade müssen innerhalb von `assets/` liegen; keine `..`-Segmente. Externe Bilder nur über HTTPS und mit dauerhafter erlaubter Einbettung; für ein verlässliches Archiv lokale Dateien bevorzugen. Große Bilder sinnvoll verkleinern, keine unnötigen Duplikate oder fremde Metadaten mit privaten Angaben übernehmen.
 
+## Realistische Ortsansicht (Pflicht)
+
+`mapsView` enthält `status: "available"`, `provider: "google-maps"`, `kind: "satellite"` oder `"streetview"`, `embedUrl`, `address`, `locationPrecision` (`building`, `street` oder `neighborhood`) und `verifiedAt` als ISO-Datum. Optional: `placeId` und `note` für Unsicherheit bzw. abweichende Blocknamen. Siehe den echten Eintrag in `data/listings.json`.
+
+Die Embed-URL muss aus Google Maps „Teilen → Karten einbetten“ stammen und mit `https://www.google.com/maps/embed?pb=` beginnen. Vor dem Kopieren Satellit bzw. Street View auswählen. Keine schematische Straßenkarte als realistische Ansicht ausgeben. Den Pin mit der Anzeige vergleichen, Genauigkeit ehrlich angeben und den Ziellink tatsächlich öffnen. `mapUrl` muss auf den passenden Eintrag zeigen; bei Maps-URLs bevorzugt `query_place_id` verwenden. Niemals einen genaueren Standort erfinden.
+
+Die Vorschau bleibt eine offizielle Einbettung mit sichtbarer Google-/Bildanbieter-Zuordnung. Keine Kartenkacheln herunterladen. Die Bildfläche und der Ersatzlink öffnen `mapUrl` mit `target="_blank" rel="noopener noreferrer"`. Ob der neue Tab den Fokus bekommt, entscheidet der Browser. Die Sammlung bleibt geöffnet.
+
+Falls keine realistische Ansicht zugänglich ist: `{"status":"unavailable","reason":"Konkrete Einschränkung"}`. Keinen leeren Grund verwenden, nichts vortäuschen und den Nutzer auf das fehlende Bild hinweisen. Zusätzliche Ortsfotos ersetzen diese Ansicht nicht.
+
 ## Prüfung
 
-`npm run validate` prüft Pflichtfelder, IDs, Zahlen, Quellen, Bildnachweise und lokale Dateipfade. `npm test` prüft Filter, Währungssortierung, Sicherheitsgrenzen und Kommentarzuordnung. Eine erfolgreiche technische Prüfung ersetzt keine sachliche Quellenprüfung.
+`node scripts/validate.mjs` prüft Pflichtfelder, IDs, Zahlen, Quellen, Bildnachweise, Maps-Daten und lokale Dateipfade. `node --test tests/model.test.mjs` prüft Filter, Währungssortierung, Sicherheitsgrenzen und Kommentarzuordnung. Eine erfolgreiche technische Prüfung ersetzt keine sachliche Quellenprüfung. In der Browseransicht auch Bildanzahl, Galerie, realistische Maps-Bilder samt Zuordnung und den tatsächlich geöffneten Zielort prüfen.
 
 Einträge nicht löschen, wenn sie vermietet/verkauft wurden: Status auf `unavailable`, Originalinformationen und Diskussion behalten. Jede Preisänderung mit Datum dokumentieren; keine stillen Währungsumrechnungen. Gleichzeitige Änderungen von zwei Agenten vor dem Push zusammenführen.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateData,safeUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
+import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
 test('empty collection and listings with genuinely missing values are supported',()=>{assert.deepEqual(validateData({version:1,listings:[]}),[]);assert.deepEqual(validateData(fixture),[]);assert.equal(formatPrice(fixture.listings[1]),'Preis offen');});
 test('reject executable, credential-bearing and path-traversal URLs',()=>{for(const src of ['javascript:alert(1)','data:text/html,hi','//evil.test/x','http://insecure.test','https://user:secret@host.test','assets/../secret','assets/../../token','assets/\\secret','assets/a\nb','https://good.test/\nscript'])assert.equal(safeUrl(src,{asset:true}),'',src);assert.equal(safeUrl('assets/wohnungen/id/01.webp',{asset:true}),'assets/wohnungen/id/01.webp');});
@@ -10,3 +10,22 @@ test('reject invalid prices and images without provenance',()=>{const d=structur
 test('search combines location, feature and status without changing source order',()=>{assert.deepEqual(selectListings(fixture.listings,{query:'teststadt Balkon'}).map(l=>l.id),['test-wohnung-eins']);assert.equal(selectListings(fixture.listings,{status:'favorite',city:'Teststadt'}).length,0);assert.equal(selectListings(fixture.listings,{status:'favorite'}).length,1);assert.deepEqual(fixture.listings.map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei']);});
 test('price sorting groups currencies and rental periods; missing price is last',()=>{const d=structuredClone(fixture.listings);const usd=structuredClone(d[0]);usd.id='usd';usd.price.currency='USD';usd.price.amount=1;d.push(usd);assert.deepEqual(selectListings(d,{sort:'price'}).map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei','usd']);});
 test('every apartment has a stable distinct discussion key',()=>{assert.notEqual(commentTerm('a'),commentTerm('b'));assert.notEqual(commentTerm(),commentTerm('a'));assert.equal(commentTerm('a'),'lemeelaplace-wohnung-a');});
+test('Maps embeds cannot load another origin or a non-embed page',()=>{
+  const valid='https://www.google.com/maps/embed?pb=!1m18!5e1';
+  assert.equal(safeGoogleMapsEmbedUrl(valid),valid);
+  for(const url of ['https://www.google.com.evil.test/maps/embed?pb=x','https://evil.test/maps/embed?pb=x','https://www.google.com:444/maps/embed?pb=x','https://www.google.com/url?q=evil','https://www.google.com/maps/embed','https://www.google.com/maps/place/x','javascript:alert(1)'])assert.equal(safeGoogleMapsEmbedUrl(url),'',url);
+  assert.equal(safeGoogleMapsUrl('https://www.google.com/maps/search/?api=1&query=x'),'https://www.google.com/maps/search/?api=1&query=x');
+});
+test('a realistic location view or a concrete reason is mandatory',()=>{
+  const d=structuredClone(fixture);delete d.listings[0].mapsView;
+  assert.ok(validateData(d).some(e=>e.includes('mapsView')));
+  d.listings[0].mapsView={status:'unavailable',reason:' '};
+  assert.ok(validateData(d).some(e=>e.includes('Grund')));
+  d.listings[0].mapsView={status:'available',provider:'google-maps',kind:'satellite',embedUrl:'https://www.google.com/maps/embed?pb=!1m18!5e1',address:'Fiktiver Teststandort',locationPrecision:'street',verifiedAt:'2026-12-03'};
+  d.listings[0].mapUrl='https://www.google.com/maps/search/?api=1&query=test';
+  assert.deepEqual(validateData(d),[]);
+  d.listings[0].mapsView.kind='roadmap';
+  assert.ok(validateData(d).some(e=>e.includes('realistische')));
+  d.listings[0].mapsView.kind='satellite';d.listings[0].mapUrl='https://evil.test';
+  assert.ok(validateData(d).some(e=>e.includes('Ziellink')));
+});
