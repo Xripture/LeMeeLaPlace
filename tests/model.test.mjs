@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validateData,safeUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
+const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
+test('empty collection and listings with genuinely missing values are supported',()=>{assert.deepEqual(validateData({version:1,listings:[]}),[]);assert.deepEqual(validateData(fixture),[]);assert.equal(formatPrice(fixture.listings[1]),'Preis offen');});
+test('reject executable, credential-bearing and path-traversal URLs',()=>{for(const src of ['javascript:alert(1)','data:text/html,hi','//evil.test/x','http://insecure.test','https://user:secret@host.test','assets/../secret','assets/../../token','assets/\\secret','assets/a\nb','https://good.test/\nscript'])assert.equal(safeUrl(src,{asset:true}),'',src);assert.equal(safeUrl('assets/wohnungen/id/01.webp',{asset:true}),'assets/wohnungen/id/01.webp');});
+test('reject duplicate identifiers so feedback cannot be attached to the wrong property',()=>{const d=structuredClone(fixture);d.listings.push(d.listings[0]);assert.ok(validateData(d).some(e=>e.includes('doppelte ID')));});
+test('reject invalid prices and images without provenance',()=>{const d=structuredClone(fixture);d.listings[0].price.amount=-20;d.listings[0].photos[0].rights='';assert.ok(validateData(d).some(e=>e.includes('Preis muss')));assert.ok(validateData(d).some(e=>e.includes('Nutzungsgrundlage')));});
+test('search combines location, feature and status without changing source order',()=>{assert.deepEqual(selectListings(fixture.listings,{query:'teststadt Balkon'}).map(l=>l.id),['test-wohnung-eins']);assert.equal(selectListings(fixture.listings,{status:'favorite',city:'Teststadt'}).length,0);assert.equal(selectListings(fixture.listings,{status:'favorite'}).length,1);assert.deepEqual(fixture.listings.map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei']);});
+test('price sorting groups currencies and rental periods; missing price is last',()=>{const d=structuredClone(fixture.listings);const usd=structuredClone(d[0]);usd.id='usd';usd.price.currency='USD';usd.price.amount=1;d.push(usd);assert.deepEqual(selectListings(d,{sort:'price'}).map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei','usd']);});
+test('every apartment has a stable distinct discussion key',()=>{assert.notEqual(commentTerm('a'),commentTerm('b'));assert.notEqual(commentTerm(),commentTerm('a'));assert.equal(commentTerm('a'),'lemeelaplace-wohnung-a');});

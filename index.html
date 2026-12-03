@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeMeeLaPlace – Wohnungen sammeln, Orte entdecken und gemeinsam ein Zuhause finden.">
+  <meta name="theme-color" content="#174c42">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>LeMeeLaPlace · Unser nächstes Zuhause</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="header">
+    <a class="brand" href="./" aria-label="LeMeeLaPlace Startseite"><img src="assets/mark.svg" width="38" height="38" alt=""><span>LeMeeLaPlace<small>Ein Zuhause. Für uns.</small></span></a>
+    <nav aria-label="Hauptnavigation"><a href="#sammlung" data-home>Sammlung</a><a href="#austausch" data-home>Austausch</a><button class="button small" data-open="add-dialog"><span aria-hidden="true">＋</span> Wohnung hinzufügen</button></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home">
+      <div class="hero">
+        <div class="hero-copy"><span class="eyebrow">UNSERE WOHNUNGSSUCHE</span><h1>Ein Ort für unser<br><em>nächstes Kapitel.</em></h1><p>Die schönen Entdeckungen an einem Ort.<br>Zum Vergleichen, Weiterträumen und Zusammenentscheiden.</p><div class="hero-actions"><a class="button primary" href="#sammlung">Unsere Sammlung ansehen</a><span class="handwritten">Welcher Ort wird unserer?</span></div></div>
+        <div class="window-art" aria-hidden="true"><div class="window"><div class="sun"></div><div class="hill hill-back"></div><div class="hill"></div><div class="house house-one"><i></i><i></i><i></i><i></i></div><div class="house house-two"><i></i><i></i><i></i><i></i></div><div class="house house-three"><i></i><i></i></div><div class="window-bar"></div></div><div class="art-label">Somewhere, together.</div><span class="art-spark">✧</span></div>
+      </div>
+      <section class="collection section" id="sammlung" aria-labelledby="collection-title">
+        <div class="section-heading"><div><span class="eyebrow">VON „SCHAU MAL“ ZU „HIER BLEIBEN WIR“</span><h2 id="collection-title">Unsere Sammlung <span id="total-count" class="count">0</span></h2></div><button class="text-button" data-open="help-dialog">So funktioniert’s</button></div>
+        <div class="filter-panel"><label class="search-label"><span>Suche</span><input id="search" type="search" placeholder="Ort, Titel oder Ausstattung suchen …"></label><label><span>Ort</span><select id="city"><option value="">Alle Orte</option></select></label><label><span>Auswahl</span><select id="status"><option value="">Alle Wohnungen</option><option value="new">Neu entdeckt</option><option value="favorite">Favoriten</option><option value="viewing">Besichtigung</option><option value="rejected">Ausgeschlossen</option><option value="unavailable">Nicht mehr verfügbar</option></select></label><label><span>Sortierung</span><select id="sort"><option value="newest">Zuletzt hinzugefügt</option><option value="price">Preis je Währung</option><option value="area">Größte zuerst</option></select></label></div>
+        <p class="results-note" id="results-note" aria-live="polite">Die Sammlung wird geladen …</p>
+        <div id="listing-grid" class="listing-grid"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-mark" aria-hidden="true">⌂</div><span class="eyebrow">PLATZ FÜR UNSERE MÖGLICHKEITEN</span><h3>Unser neues Zuhause beginnt<br>mit dem ersten Link.</h3><p>Schickt eure Lieblingsanzeige an ChatGPT oder Claude.<br>Hier sammeln wir die Wohnung, ihre Bilder und alles rund um den Ort.</p><button class="button primary" data-open="add-dialog">Erste Wohnung hinzufügen</button><p class="small-note">Noch keine Wohnungen gespeichert. Die Sammlung ist bereit.</p></div>
+        <div id="no-results" class="empty-state compact" hidden><h3>Hier ist gerade nichts dabei.</h3><p>Probiert einen anderen Suchbegriff oder setzt die Filter zurück.</p><button id="reset-filters" class="button">Filter zurücksetzen</button></div>
+        <div id="load-error" class="error" role="alert" hidden><h3>Die Sammlung konnte nicht geladen werden.</h3><p>Bitte prüft die Verbindung und versucht es erneut.</p><button id="retry" class="button">Erneut versuchen</button></div>
+      </section>
+      <section class="process section"><div><span class="step-icon" aria-hidden="true">↗</span><h3>Entdecken & sammeln</h3><p>Ein Link genügt. Bilder, Eckdaten und Quellen bleiben bei der Wohnung.</p></div><div><span class="step-icon" aria-hidden="true">⌖</span><h3>Den Ort kennenlernen</h3><p>Wie ist die Gegend? Was ist in der Nähe? Hier bekommt die Adresse ein Gefühl.</p></div><div><span class="step-icon" aria-hidden="true">♡</span><h3>Zusammen entscheiden</h3><p>Eindrücke teilen, Fragen festhalten und die besten Wohnungen vergleichen.</p></div></section>
+      <section id="austausch" class="section board"><div class="board-intro"><span class="eyebrow">RAUM FÜR GEDANKEN</span><h2>Was ist uns wichtig?</h2><p>Balkon, Meerblick oder lieber mitten in der Stadt? Hier ist Platz für eure Wünsche und Ideen. Jede Wohnung bekommt später ihren eigenen Kommentarbereich.</p><span class="privacy-note">Öffentliche Sammlung · Kommentare mit GitHub-Anmeldung</span></div><div class="feedback-box"><h3>Unser Austausch</h3><p>Kommentare werden gemeinsam gespeichert und sind auf allen Geräten sichtbar.</p><button class="button" id="load-board">Kommentare öffnen</button><div id="board-comments"></div><a class="small-link" href="https://github.com/Xripture/LeMeeLaPlace/discussions" target="_blank" rel="noopener noreferrer">Austausch auf GitHub öffnen</a></div></section>
+    </section>
+    <section id="detail" class="section detail" hidden></section>
+  </main>
+  <aside id="compare-bar" class="compare-bar" aria-label="Wohnungsvergleich" hidden><span id="compare-count"></span><div><button id="clear-compare" class="text-button">Leeren</button><button id="open-compare" class="button primary">Vergleichen</button></div></aside>
+  <footer class="footer"><a class="brand footer-brand" href="./">LeMeeLaPlace</a><span>Ein Zuhause findet man zusammen.</span><a href="https://github.com/Xripture/LeMeeLaPlace" target="_blank" rel="noopener noreferrer">Unser Repository</a></footer>
+  <dialog id="add-dialog" aria-labelledby="add-title"><div class="dialog-header"><span class="eyebrow">EINE NEUE MÖGLICHKEIT</span><button class="icon-button" data-close aria-label="Schließen">×</button></div><h2 id="add-title">Eine Wohnung für uns.</h2><p>Fügt den Link ein und kopiert den Auftrag in euren Chat mit ChatGPT oder Claude. Der Chat braucht Schreibzugriff auf unser Repository.</p><form id="add-form"><label><span>Link zur Wohnungsanzeige</span><input type="url" id="listing-url" required placeholder="https://…"></label><label><span>Eure Notiz <small>(optional)</small></span><textarea id="listing-note" rows="3" placeholder="Was gefällt euch daran? Was soll recherchiert werden?"></textarea></label><button type="submit" class="button primary">Auftrag zum Kopieren erstellen</button></form><div id="prompt-result" hidden><label><span>Für euren Chat</span><textarea id="prompt-text" rows="8" readonly></textarea></label><button id="copy-prompt" class="button primary">Auftrag kopieren</button><p class="small-note">Dadurch wird noch keine Wohnung gespeichert. Der Chat ergänzt den Eintrag im Repository und veröffentlicht die Änderung.</p></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><span class="eyebrow">GUT ZU WISSEN</span><button class="icon-button" data-close aria-label="Schließen">×</button></div><h2 id="help-title">Unser kleines Zuhause-Archiv.</h2><ol class="help-list"><li><strong>Wohnung gefunden?</strong><p>Schickt den Link an ChatGPT oder Claude und nennt „LeMeeLaPlace“. Die Anweisungen stehen im Repository.</p></li><li><strong>Alles an einem Ort.</strong><p>Jeder Eintrag enthält Eckdaten, verfügbare Bilder, eine Beschreibung und recherchierte Informationen zur Gegend. Fehlende Angaben werden als offen markiert.</p></li><li><strong>Eure Meinung zählt.</strong><p>Öffnet bei der Wohnung die Kommentare und meldet euch jeweils mit GitHub an. Kommentare und Reaktionen werden dort gemeinsam gespeichert.</p></li><li><strong>Vergleichen & entscheiden.</strong><p>Wählt bis zu drei Wohnungen zum Vergleichen. Die Auswahl gilt für diese Sitzung. Gemeinsame Favoriten und der Besichtigungsstatus werden über euren Chat im Repository geändert.</p></li></ol><p class="privacy-note">Diese Website, ihre Bilder und die Kommentare sind öffentlich. „Nicht bei Suchmaschinen anmelden“ ist kein Zugriffsschutz.</p></dialog>
+  <dialog id="compare-dialog" class="wide-dialog" aria-labelledby="compare-title"><div class="dialog-header"><span class="eyebrow">NEBENEINANDER WIRD’S KLARER</span><button class="icon-button" data-close aria-label="Schließen">×</button></div><h2 id="compare-title">Unsere Möglichkeiten.</h2><div id="comparison"></div></dialog>
+  <dialog id="lightbox" class="lightbox" aria-label="Bildergalerie"><div class="lightbox-top"><p id="image-counter"></p><button class="icon-button" data-close aria-label="Galerie schließen">×</button></div><div class="lightbox-body"><button id="previous-image" class="icon-button" aria-label="Vorheriges Bild">‹</button><figure><img id="large-image" alt=""><figcaption id="image-caption"></figcaption></figure><button id="next-image" class="icon-button" aria-label="Nächstes Bild">›</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="error">Bitte JavaScript aktivieren, um Wohnungen und Kommentare anzuzeigen.</p></noscript>
+</body>
+</html>

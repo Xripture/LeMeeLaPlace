@@ -1,2 +1,50 @@
 # LeMeeLaPlace
-Unsere gemeinsame Wohnungssammlung – entdecken, vergleichen und zusammen entscheiden.
+
+Unsere gemeinsame Wohnungssammlung: entdecken, vergleichen und zusammen entscheiden.
+
+**Website:** https://xripture.github.io/LeMeeLaPlace/
+
+## Eine Wohnung hinzufügen
+
+Dem Chat mit Schreibzugriff auf dieses Repository den Anzeigenlink schicken:
+
+> Bitte füge diese Wohnung zu LeMeeLaPlace hinzu: [Link]. Lies zuerst AGENTS.md und docs/DATA_FORMAT.md.
+
+ChatGPT/Codex und Claude Code können dasselbe Datenformat bearbeiten. Die jeweilige Verbindung benötigt Schreibzugriff; eine reine Wissens-/Leseintegration reicht zum Veröffentlichen nicht. Claude ist durch die Erstellung dieses Repositories noch nicht verbunden.
+
+Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/wohnungen/<id>/` gespeichert, Bilder der Gegend im Unterordner `umgebung/`. Jede Bilddatei erhält Quellen- und Nutzungshinweise im Datensatz. Die Sammlung enthält zu Beginn bewusst keine Beispielanzeigen.
+
+## Funktionen
+
+- Suche, Orts- und Statusfilter; Sortierung nach Datum, Fläche oder Preis (nach Währung und Zeitraum gruppiert).
+- Eigene Detailansicht und teilbarer Link für jede Wohnung, Galerie, Quellen, Informationen zur Gegend und offene Fragen.
+- Vergleich von bis zu drei Wohnungen. Die Auswahl ist sitzungslokal; sie ist keine gemeinsame Merkliste.
+- Gemeinsame Kommentare und Reaktionen über giscus/GitHub Discussions. Eigener GitHub-Login pro Person; Laden erst beim Öffnen der Kommentare.
+- „Wohnung hinzufügen“ erstellt einen kopierbaren Chat-Auftrag; es ist kein automatischer Importdienst.
+- Gemeinsame Favoriten und Statusänderungen durch Änderung des Datensatzes über den Chat.
+
+## Entwicklung und Veröffentlichung
+
+Keine Dependencies, kein Build, keine API-Schlüssel. Node.js 22+ nur für lokale Prüfung:
+
+```sh
+npm run validate
+npm test
+npm start
+```
+
+Danach http://127.0.0.1:4173 öffnen. Mit `node scripts/serve.mjs --fixture` werden ausschließlich lokal fiktive Testdaten eingeblendet.
+
+GitHub Pages veröffentlicht `main` aus dem Stammverzeichnis. `.nojekyll` verhindert eine Jekyll-Verarbeitung. Ein Commit auf `main` aktualisiert die Website; die Veröffentlichung kann einige Minuten brauchen.
+
+## Feedback und Öffentlichkeit
+
+giscus ist auf **dieses eine Repository** begrenzt. Berechtigungen: Metadaten lesen, Discussions lesen/schreiben. Kategorie `Announcements`, pro Wohnung ein stabiler `specific`-Schlüssel. Keine persönlichen GitHub-Tokens in der Website.
+
+Website, Repository, Bilder und Kommentare sind öffentlich. `noindex` bittet Suchmaschinen um Nichtaufnahme, schützt aber keine Daten. Keine privaten Kontaktdaten, Zugangskennungen, Ausweise oder vertraulichen Unterlagen hochladen. Nicht nur ihr beide, sondern auch andere angemeldete GitHub-Nutzer können kommentieren; Moderation erfolgt in GitHub Discussions.
+
+## Inhalte und Grenzen
+
+Quellen können verschwinden, Preise und Verfügbarkeit können sich ändern. Das Prüfdatum wird angezeigt. Keine erfundenen Angaben und keine ungeprüften Ortsbehauptungen. Volltexte und Bilder nur mit passender Nutzungsgrundlage veröffentlichen. Ein öffentliches Inserat allein erlaubt keine vollständige Wiederveröffentlichung. Wenn Übernahme oder Abruf nicht möglich sind: Quelle verlinken, eigenständig zusammenfassen und fehlende Inhalte kennzeichnen.
+
+Fiktive Prüfdaten unter `tests/fixtures/` sind ausdrücklich keine Wohnungsangebote und werden von der Website nicht geladen.

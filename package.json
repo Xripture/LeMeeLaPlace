@@ -1,0 +1,13 @@
+{
+  "name": "lemeelaplace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unsere gemeinsame Wohnungssammlung",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/model.test.mjs"
+  },
+  "engines": {"node": ">=22"}
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "listings": [
+    {
+      "id": "test-wohnung-eins",
+      "title": "Fiktive Testwohnung mit Balkon",
+      "city": "Teststadt",
+      "country": "Testland",
+      "district": "Testviertel",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-03",
+      "checkedAt": "2026-12-03",
+      "price": {"amount": 1200, "currency": "EUR", "period": "month", "note": "Fiktiver Testpreis"},
+      "area": 80,
+      "rooms": 3,
+      "summary": "Nur fiktive Daten für lokale Funktionstests. Dies ist keine echte Anzeige.",
+      "description": "Dieser Eintrag wird nicht in die öffentliche Wohnungssammlung aufgenommen.",
+      "source": {"name": "Fiktive Testquelle", "url": "https://example.com/test-eins"},
+      "features": ["Balkon", "Aufzug"],
+      "photos": [{"src": "assets/mark.svg", "alt": "Eigenes Logo als Testbild", "sourceUrl": "https://github.com/Xripture/LeMeeLaPlace", "credit": "LeMeeLaPlace", "rights": "Eigenes Projektlogo, nur für Test"}],
+      "neighborhood": {"summary": "Fiktiver Testtext zur Gegend.", "highlights": ["Keine reale Ortsinformation"], "sources": [], "photos": []},
+      "openQuestions": ["Beispielfrage für den Test"],
+      "mapUrl": "https://www.openstreetmap.org"
+    },
+    {
+      "id": "test-wohnung-zwei",
+      "title": "Fiktive Testwohnung mit offenen Angaben",
+      "city": "Beispielort",
+      "country": "Testland",
+      "type": "rent",
+      "status": "favorite",
+      "addedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "price": {"amount": null, "currency": "EUR", "period": "month", "note": "Nicht angegeben"},
+      "area": null,
+      "rooms": null,
+      "summary": "Fiktiver Testfall für fehlende Preise und Bilder.",
+      "source": {"name": "Fiktive Testquelle", "url": "https://example.com/test-zwei"},
+      "features": [],
+      "photos": [],
+      "neighborhood": {"summary": "Noch nicht recherchiert.", "highlights": [], "sources": [], "photos": []},
+      "openQuestions": ["Preis?", "Wohnfläche?"]
+    }
+  ]
+}
