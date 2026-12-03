@@ -1,4 +1,4 @@
-import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs';
+import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261203-photos-maps';
 const $=id=>document.getElementById(id);
 const state={listings:[],selected:new Set(),gallery:[],image:0};
 const config={repo:'Xripture/LeMeeLaPlace',repoId:'R_kgDOWE4NBg',category:'Announcements',categoryId:'DIC_kwDOWE4NBs4DMiBQ'};

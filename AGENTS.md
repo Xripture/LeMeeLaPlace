@@ -19,6 +19,7 @@ This is a public, German-language shared apartment collection. Keep all existing
 ## UI and feedback
 
 - Static HTML/CSS/ES modules, no dependencies/build step. GitHub Pages: `main` root. Preserve relative paths for the `/LeMeeLaPlace/` project prefix.
+- When changing CSS or JS, update the asset version query in `index.html` and the model import in `app.mjs` together so cached modules cannot mix old and new releases.
 - User/listing content must be rendered with `textContent` or safe DOM nodes, never interpolated as executable HTML.
 - Do not commit tokens, API keys, private messages or personal contact details. This repo is public; noindex is not authentication.
 - giscus lives in `app.mjs`, uses `specific` mapping and stable keys from `model.mjs`. Its selected category is Announcements. Do not change existing discussion keys.
