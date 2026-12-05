@@ -258,6 +258,292 @@
         "verifiedAt": "2026-12-03",
         "note": "Die Anzeige nennt Block V2; Google Maps führt diesen Gebäudeeintrag als 3V2. Eingang und Wohnungsnummer bitte beim Anbieter bestätigen. Aufnahmedatum der Satellitenbilder nicht geprüft."
       }
+    },
+    {
+      "id": "batumi-sea-level-korter-830780",
+      "title": "Sea Level · Penthouse mit großer Terrasse und Meerblick",
+      "city": "Batumi",
+      "country": "Georgien",
+      "district": "Makhinjauri",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-06",
+      "checkedAt": "2026-12-06",
+      "price": {
+        "amount": 2300,
+        "currency": "USD",
+        "period": "month",
+        "note": "Unsere Notiz: Wir wollen den Mietpreis runterhandeln. Aktueller Angebotspreis, noch kein ausgehandelter Preis. Laut Anzeige Jahresmiete mit gleichbleibendem Preis und ohne Provision; Kaution und Nebenkosten offen."
+      },
+      "area": 275,
+      "totalArea": 300,
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floor": 12,
+      "totalFloors": 12,
+      "terraceArea": 200,
+      "ceilingHeight": 6,
+      "buildingCompletedAt": "2021",
+      "floorNote": "Datenfeld: 12. von 12 Etagen; Beschreibung: 12.–13. Etage. Vor Besichtigung klären.",
+      "areaNote": "Anzeige nennt 300 m² Gesamtfläche, 275 m² Wohnfläche und 200 m² Terrasse. Flächenaufteilung und Einrechnung der Terrasse ungeklärt.",
+      "address": "Tamar Mepe Avenue 50b, Sea Level, Makhinjauri, Batumi",
+      "source": {
+        "name": "Korter · Anzeige 830780",
+        "url": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780"
+      },
+      "summary": "Penthouse mit drei Schlafzimmern, zwei Bädern, separater Küche und Meerblick. Angegeben sind 300 m² Gesamtfläche, 275 m² Wohnfläche und eine 200-m²-Terrasse. Angebot: 2.300 US-Dollar monatlich für ein Jahr.",
+      "description": "Unsere Notiz: Wir wollen den Mietpreis runterhandeln. Ein Nachlass ist noch nicht vereinbart.\n\nLaut Anbieter neu renoviert, möbliert und mit Küchengeräten, Internet, mehreren Klimaanlagen und Zentralheizung ausgestattet. Genannt werden fünf Balkone, Meer-, Berg- und Stadtblick sowie Parkmöglichkeiten. Die Anzeige nennt einen über die Jahresmiete gleichbleibenden Preis und keine Provision.\n\nZu klären: 12. von 12 Etagen im Datenfeld gegenüber 12.–13. Etage im Text; außerdem die Flächenaufteilung einschließlich Terrasse. Alle 19 Anzeigenfotos sind gespeichert. Am 06.12.2026 war die Anzeige erreichbar; Verfügbarkeit beim Anbieter bestätigen.",
+      "features": [
+        "3 Schlafzimmer · 5 Zimmer insgesamt",
+        "2 Badezimmer",
+        "Separate Küche",
+        "5 Balkone laut Anzeige",
+        "200 m² Terrasse laut Anzeige",
+        "6 m Deckenhöhe laut Anzeige",
+        "Möbliert · Küchengeräte",
+        "Zentralheizung · Klimaanlagen",
+        "Internet · Parkmöglichkeit"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/01.jpg",
+          "alt": "Wohnzimmer mit Ecksofa, großen Fenstern und Meerblick",
+          "caption": "Wohnzimmer mit Ecksofa, großen Fenstern und Meerblick · Anzeigenfoto 1 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168475.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/02.jpg",
+          "alt": "Essbereich am Fenster mit Blick in den Wohnraum",
+          "caption": "Essbereich am Fenster mit Blick in den Wohnraum · Anzeigenfoto 2 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168474.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/03.jpg",
+          "alt": "Separate Küche mit Küchenzeile und kleinem Esstisch",
+          "caption": "Separate Küche mit Küchenzeile und kleinem Esstisch · Anzeigenfoto 3 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168471.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/04.jpg",
+          "alt": "Küche mit Backofen, Arbeitsfläche und Fenster",
+          "caption": "Küche mit Backofen, Arbeitsfläche und Fenster · Anzeigenfoto 4 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168472.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/05.jpg",
+          "alt": "Zimmer mit Bett, Schrank und großen Fenstern zum Meer",
+          "caption": "Zimmer mit Bett, Schrank und großen Fenstern zum Meer · Anzeigenfoto 5 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168473.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/06.jpg",
+          "alt": "Schlafzimmer mit Bett direkt an der Fensterfront",
+          "caption": "Schlafzimmer mit Bett direkt an der Fensterfront · Anzeigenfoto 6 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168477.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/07.jpg",
+          "alt": "Schlafzimmer mit Doppelbett, Vorhängen und Holzschrank",
+          "caption": "Schlafzimmer mit Doppelbett, Vorhängen und Holzschrank · Anzeigenfoto 7 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168478.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/08.jpg",
+          "alt": "Badezimmer mit Dusche und gemusterten Fliesen",
+          "caption": "Badezimmer mit Dusche und gemusterten Fliesen · Anzeigenfoto 8 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168480.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/09.jpg",
+          "alt": "Badezimmer mit Toilette, Waschbecken und Dusche",
+          "caption": "Badezimmer mit Toilette, Waschbecken und Dusche · Anzeigenfoto 9 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168479.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/10.jpg",
+          "alt": "Oberer Flur mit Treppengeländer und Blick zum Wohnbereich",
+          "caption": "Oberer Flur mit Treppengeländer und Blick zum Wohnbereich · Anzeigenfoto 10 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168476.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/11.jpg",
+          "alt": "Flur mit Treppenöffnung, Fenster und Heizkörper",
+          "caption": "Flur mit Treppenöffnung, Fenster und Heizkörper · Anzeigenfoto 11 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168485.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/12.jpg",
+          "alt": "Regalwand und Holztür neben dem Treppenbereich",
+          "caption": "Regalwand und Holztür neben dem Treppenbereich · Anzeigenfoto 12 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168481.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/13.jpg",
+          "alt": "Eingangsbereich mit Garderobe und Treppe",
+          "caption": "Eingangsbereich mit Garderobe und Treppe · Anzeigenfoto 13 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168482.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/14.jpg",
+          "alt": "Balkon mit Meerblick entlang der Küste Richtung Batumi",
+          "caption": "Balkon mit Meerblick entlang der Küste Richtung Batumi · Anzeigenfoto 14 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168483.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/15.jpg",
+          "alt": "Balkon mit Meerblick in die andere Küstenrichtung",
+          "caption": "Balkon mit Meerblick in die andere Küstenrichtung · Anzeigenfoto 15 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168484.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/16.jpg",
+          "alt": "Blick vom Balkon auf Nachbargebäude und grüne Hügel",
+          "caption": "Blick vom Balkon auf Nachbargebäude und grüne Hügel · Anzeigenfoto 16 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168488.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/17.jpg",
+          "alt": "Große offene Dachterrasse mit Glasgeländer und Meerblick",
+          "caption": "Große offene Dachterrasse mit Glasgeländer und Meerblick · Anzeigenfoto 17 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168486.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/18.jpg",
+          "alt": "Dachterrasse mit Blick auf Küste und Hügel",
+          "caption": "Dachterrasse mit Blick auf Küste und Hügel · Anzeigenfoto 18 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168487.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        },
+        {
+          "src": "assets/wohnungen/batumi-sea-level-korter-830780/19.jpg",
+          "alt": "Außenansicht des mehrgeschossigen Wohngebäudes",
+          "caption": "Außenansicht des mehrgeschossigen Wohngebäudes · Anzeigenfoto 19 von 19",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-batumi/sea-level/830780",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/8168541.jpg",
+          "credit": "Area Batumi (Wasserzeichen); Anbieter Giorgi / Guram laut Korter, Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag vom 06.12.2026 in dieser Wohnungssammlung archiviert. Original mit Wasserzeichen erhalten. Rechte verbleiben beim jeweiligen Rechteinhaber; keine freie Lizenz oder gesonderte Freigabe des Fotografen belegt.",
+          "archivedAt": "2026-12-06"
+        }
+      ],
+      "listingPhotoArchive": {
+        "sourceCount": 19,
+        "archivedCount": 19,
+        "status": "archived",
+        "archivedAt": "2026-12-06"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Sealevel+Group+Apartments/@41.6806539,41.6978713,834m/data=!3m2!1e3!4b1!4m6!3m5!1s0x406787a453e3f585:0x1934d8a89922a30!8m2!3d41.6806539!4d41.6978713!16s%2Fg%2F11ksv87nnx?authuser=0&hl=ka&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.6881778338893!2d41.697871299999996!3d41.680653899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x406787a453e3f585%3A0x1934d8a89922a30!2sSealevel%20Group%20Apartments!5e1!3m2!1ska!2sge!4v1796508488162!5m2!1ska!2sge",
+        "address": "Sea Level · Tamar Mepe Avenue 50b, Makhinjauri, Batumi",
+        "placeId": "ChIJhfXjU6SHZ0ARMCqSiYpNkwE",
+        "locationPrecision": "street",
+        "verifiedAt": "2026-12-06",
+        "note": "Adresse laut Anzeige: Tamar Mepe Avenue 50b. Google Maps nennt den Eintrag „Sealevel Group Apartments“ und setzt den Pin am Küsten-/Straßenrand. Die Ansicht zeigt daher die Lage der Anlage, nicht einen bestätigten Hauseingang. Eingang beim Anbieter bestätigen; Aufnahmedatum der Satellitenbilder nicht geprüft."
+      },
+      "neighborhood": {
+        "summary": "Sea Level liegt an der Küstenstraße Tamar Mepe Avenue in Makhinjauri nördlich der Innenstadt von Batumi. Korter nennt rund 70 Meter Abstand zum Meer. Auf der Satellitenansicht verlaufen Küstenstraße und Bahntrasse im unmittelbaren Küstenbereich; den tatsächlichen Fußweg und die Querung zum Strand vor Ort prüfen.\n\nVisitajara beschreibt Makhinjauri als Küstenort mit Kiesstrand und grünen Hügeln. Der Botanische Garten am Grünen Kap bietet ein Ausflugsziel in der Umgebung. Die Lage passt damit eher zu Strand und Natur als zu einem Zuhause mitten in der Innenstadt; das ist unsere Einordnung der Lage, keine geprüfte Aussage über Ruhe oder Verkehr.",
+        "highlights": [
+          "Alltag: Korter nennt Supermarkt, Restaurants und Cafés im Umfeld. Aktuelle Filialen, Öffnungszeiten im Winter und Gehwege sind nicht geprüft.",
+          "Mobilität: Wege in die Innenstadt und aktuelle Busverbindungen vor einer Entscheidung testen; keine verifizierten Fahrzeiten hinterlegt.",
+          "Freizeit: Kiesstrand in Makhinjauri und Botanischer Garten am Grünen Kap. Der konkrete Zugang ab dem Haus ist offen.",
+          "Besichtigung: Straßen- und Bahnlärm, Wind auf der Dachterrasse, Feuchtigkeit, Abdichtung und Aufzug bis zur Wohnung prüfen."
+        ],
+        "sources": [
+          {
+            "title": "Korter: Sea Level, Adresse, Lage und Gebäude",
+            "url": "https://korter.ge/en/sea-level-batumi"
+          },
+          {
+            "title": "Visitajara: Makhinjauri und Grünes Kap",
+            "url": "https://www.visitajara.com/public/en/seaside-destinations/3"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Wie weit lässt sich die Monatsmiete bei einem Jahresvertrag runterhandeln?",
+        "Ist die Wohnung noch verfügbar und ab wann?",
+        "Wie verteilen sich 300 m² Gesamtfläche, 275 m² Wohnfläche und 200 m² Terrasse; ist die Terrasse exklusiv nutzbar?",
+        "Liegt die Wohnung auf der 12. und 13. Etage, und bis wohin fährt der Aufzug?",
+        "Wie hoch sind Kaution, Nebenkosten und Heiz-/Kühlkosten; sind Internet und Stellplatz inklusive?",
+        "Sind Haustiere erlaubt, und welche Kündigungsbedingungen gelten?",
+        "Welcher Hauseingang gehört zur Wohnung? Der Google-Maps-Pin ist nur eine ungefähre Lageangabe."
+      ]
     }
   ]
 }
