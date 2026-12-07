@@ -16,7 +16,8 @@ Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/
 
 ## Funktionen
 
-- Suche, Orts- und Statusfilter; Sortierung nach Datum, Fläche oder Preis (nach Währung und Zeitraum gruppiert).
+- Suche nach Kennung, Ort oder Ausstattung; Länder-, Orts-, Vergleichsgruppen- und Statusfilter. Sortierung nach Datum, Fläche oder Preis (nach Währung und Zeitraum gruppiert).
+- Sichtbare Kennungen pro Recherchevergleich (z.B. `BG-01` und `GE-01`) und teilbare Gruppenlinks über `?vergleich=<gruppen-id>#sammlung`. Die dauerhaften Wohnungs-IDs und Kommentarzuordnungen bleiben unabhängig davon erhalten.
 - Eigene Detailansicht und teilbarer Link für jede Wohnung, Galerie, Quellen, Informationen zur Gegend und offene Fragen.
 - Vergleich von bis zu drei Wohnungen. Die Auswahl ist sitzungslokal; sie ist keine gemeinsame Merkliste.
 - Gemeinsame Kommentare und Reaktionen über giscus/GitHub Discussions. Eigener GitHub-Login pro Person; Laden erst beim Öffnen der Kommentare.

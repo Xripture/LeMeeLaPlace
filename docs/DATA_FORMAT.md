@@ -11,6 +11,7 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | Feld | Inhalt |
 | --- | --- |
 | `id` | Dauerhaft eindeutige ID aus Kleinbuchstaben, Ziffern und Bindestrichen; z.B. `sofia-lozenets-anbieter-12345`. Nie nachträglich ändern. |
+| `comparison` | Optional: `{ "id": "luxus-bg-ge-2026-12-08", "label": "Luxusvergleich Bulgarien ↔ Georgien · 08.12.2026", "code": "BG-01" }`. Gemeinsame Gruppen-ID und Bezeichnung; jede Kennung innerhalb der Gruppe eindeutig. Die Wohnungs-ID und damit der Kommentarschlüssel bleiben davon unabhängig. |
 | `title` | Prägnanter Titel, ohne unbelegte Werbeversprechen. |
 | `city`, `country` | Tatsächlicher Ort und Land. |
 | `district` | Optionaler Stadtteil. Unbekannt: Feld weglassen. |
@@ -18,13 +19,16 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | `status` | `new`, `favorite`, `viewing`, `rejected`, `unavailable`. |
 | `addedAt`, `checkedAt` | ISO-Datum `YYYY-MM-DD`; Original-Speicherdatum und letztes Prüfdatum. |
 | `price` | `{ "amount": 1200, "currency": "EUR", "period": "month", "note": "…" }`; Zahlenbeispiel ist fiktiv. Betrag unbekannt: `null`. Zeitraum `month` oder `total`. Bei Tages-/Wochenmiete zunächst nicht in eine erfundene Monatsmiete umrechnen. |
+| `price.qualifier` | Optionaler kurzer Preiszusatz, z.B. `zzgl. MwSt.`; erscheint auf Karten, Detailseiten und im Vergleich direkt beim Betrag. |
 | `area`, `rooms` | Zahlen oder `null`, Fläche in m². Null ist nicht 0. |
+| `areaLabel` | Optionaler präziser Flächenbegriff, z.B. `Gesamtfläche laut Anzeige`. Balkon-/Terrassenanteile zusätzlich im Text erläutern. |
 | `source` | `{ "name": "Anbieter", "url": "https://…" }`. Kanonischer Anzeigenlink ohne Trackingparameter. |
 | `summary` | Eigene kurze Zusammenfassung. |
 | `description` | Optionaler ausführlicher eigener Text; Absätze mit `\n\n`. |
 | `originalDescription` | Optionaler Originaltext nur bei erlaubter Übernahme; zusätzlich `originalDescriptionRights` dokumentieren. |
 | `features` | Liste belegter Ausstattungsmerkmale. |
 | `photos` | Alle zugänglichen Anzeigenfotos in Originalreihenfolge, Format unten. Fehlende Fotos begründen. |
+| `coverPhoto` | Optionaler `src`-Pfad eines vorhandenen Galeriefotos als Titelbild. Die Reihenfolge der vollständigen Galerie bleibt erhalten. |
 | `neighborhood` | `{ "summary": "…", "highlights": [], "sources": [], "photos": [] }`. Nicht recherchiert ausdrücklich schreiben. Quellenformat `{ "title": "…", "url": "https://…" }`. |
 | `openQuestions` | Liste offener Fragen, z.B. Nebenkosten, Mindestmietdauer, Haustiere. |
 | `mapUrl` | Geprüfter Google-Maps-Link zur Adresse / zum Place-ID-Eintrag. Bei unbekannter Adresse nur die belegte Straße/Gegend zeigen. Bei verfügbarer Ansicht Pflicht. |
@@ -48,6 +52,8 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 
 Die URL im Beispiel ist nur ein Platzhalter. Relative Pfade müssen innerhalb von `assets/` liegen; keine `..`-Segmente. Externe Bilder nur über HTTPS und mit dauerhafter erlaubter Einbettung; für ein verlässliches Archiv lokale Dateien bevorzugen. Große Bilder sinnvoll verkleinern, keine unnötigen Duplikate oder fremde Metadaten mit privaten Angaben übernehmen.
 
+Für technische Weboptimierungen kann `processing` den Verarbeitungsschritt und `originalSha256` die Prüfsumme der Quelldatei dokumentieren. Alle sichtbaren Wasserzeichen erhalten. Die Galerie bietet bei vorhandenem `originalImageUrl` zusätzlich einen Link zur Originaldatei.
+
 ## Realistische Ortsansicht (Pflicht)
 
 `mapsView` enthält `status: "available"`, `provider: "google-maps"`, `kind: "satellite"` oder `"streetview"`, `embedUrl`, `address`, `locationPrecision` (`building`, `street` oder `neighborhood`) und `verifiedAt` als ISO-Datum. Optional: `placeId` und `note` für Unsicherheit bzw. abweichende Blocknamen. Siehe den echten Eintrag in `data/listings.json`.
@@ -63,3 +69,7 @@ Falls keine realistische Ansicht zugänglich ist: `{"status":"unavailable","reas
 `node scripts/validate.mjs` prüft Pflichtfelder, IDs, Zahlen, Quellen, Bildnachweise, Maps-Daten und lokale Dateipfade. `node --test tests/model.test.mjs` prüft Filter, Währungssortierung, Sicherheitsgrenzen und Kommentarzuordnung. Eine erfolgreiche technische Prüfung ersetzt keine sachliche Quellenprüfung. In der Browseransicht auch Bildanzahl, Galerie, realistische Maps-Bilder samt Zuordnung und den tatsächlich geöffneten Zielort prüfen.
 
 Einträge nicht löschen, wenn sie vermietet/verkauft wurden: Status auf `unavailable`, Originalinformationen und Diskussion behalten. Jede Preisänderung mit Datum dokumentieren; keine stillen Währungsumrechnungen. Gleichzeitige Änderungen von zwei Agenten vor dem Push zusammenführen.
+
+## Vergleichsgruppen
+
+Ein gemeinsamer Recherchevergleich wird über `comparison.id` zusammengehalten. Die Kennungen (z.B. `BG-01` und `GE-01`) sind auf Karten, Detailseiten und im direkten Wohnungsvergleich sichtbar und über die Suche auffindbar. Ein Gruppenlink lautet `?vergleich=luxus-bg-ge-2026-12-08#sammlung`; optional kann `&land=Bulgarien` oder `&land=Georgien` ergänzt werden. Gruppe und Land sind Filter der gemeinsamen Sammlung, keine gemeinsam gespeicherte Auswahl der Vergleichs-Checkboxen. Bestehende Wohnungs-IDs nicht zur nachträglichen Gruppierung umbenennen.

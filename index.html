@@ -9,8 +9,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>LeMeeLaPlace · Unser nächstes Zuhause</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261203-photos-maps">
-  <script type="module" src="app.mjs?v=20261203-photos-maps"></script>
+  <link rel="stylesheet" href="styles.css?v=20261208-comparison">
+  <script type="module" src="app.mjs?v=20261208-comparison"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -26,7 +26,7 @@
       </div>
       <section class="collection section" id="sammlung" aria-labelledby="collection-title">
         <div class="section-heading"><div><span class="eyebrow">VON „SCHAU MAL“ ZU „HIER BLEIBEN WIR“</span><h2 id="collection-title">Unsere Sammlung <span id="total-count" class="count">0</span></h2></div><button class="text-button" data-open="help-dialog">So funktioniert’s</button></div>
-        <div class="filter-panel"><label class="search-label"><span>Suche</span><input id="search" type="search" placeholder="Ort, Titel oder Ausstattung suchen …"></label><label><span>Ort</span><select id="city"><option value="">Alle Orte</option></select></label><label><span>Auswahl</span><select id="status"><option value="">Alle Wohnungen</option><option value="new">Neu entdeckt</option><option value="favorite">Favoriten</option><option value="viewing">Besichtigung</option><option value="rejected">Ausgeschlossen</option><option value="unavailable">Nicht mehr verfügbar</option></select></label><label><span>Sortierung</span><select id="sort"><option value="newest">Zuletzt hinzugefügt</option><option value="price">Preis je Währung</option><option value="area">Größte zuerst</option></select></label></div>
+        <div class="filter-panel"><label class="search-label"><span>Suche</span><input id="search" type="search" placeholder="ID, Ort, Titel oder Ausstattung suchen …"></label><label><span>Land</span><select id="country"><option value="">Alle Länder</option></select></label><label><span>Ort</span><select id="city"><option value="">Alle Orte</option></select></label><label class="comparison-filter"><span>Vergleichsgruppe</span><select id="comparison-group"><option value="">Alle Vergleiche</option></select></label><label><span>Auswahl</span><select id="status"><option value="">Alle Wohnungen</option><option value="new">Neu entdeckt</option><option value="favorite">Favoriten</option><option value="viewing">Besichtigung</option><option value="rejected">Ausgeschlossen</option><option value="unavailable">Nicht mehr verfügbar</option></select></label><label><span>Sortierung</span><select id="sort"><option value="newest">Zuletzt hinzugefügt</option><option value="price">Preis je Währung</option><option value="area">Größte zuerst</option></select></label></div>
         <p class="results-note" id="results-note" aria-live="polite">Die Sammlung wird geladen …</p>
         <div id="listing-grid" class="listing-grid"></div>
         <div id="empty-state" class="empty-state" hidden><div class="empty-mark" aria-hidden="true">⌂</div><span class="eyebrow">PLATZ FÜR UNSERE MÖGLICHKEITEN</span><h3>Unser neues Zuhause beginnt<br>mit dem ersten Link.</h3><p>Schickt eure Lieblingsanzeige an ChatGPT oder Claude.<br>Hier sammeln wir die Wohnung, ihre Bilder und alles rund um den Ort.</p><button class="button primary" data-open="add-dialog">Erste Wohnung hinzufügen</button><p class="small-note">Noch keine Wohnungen gespeichert. Die Sammlung ist bereit.</p></div>

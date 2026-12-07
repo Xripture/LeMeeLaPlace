@@ -10,6 +10,21 @@ test('reject invalid prices and images without provenance',()=>{const d=structur
 test('search combines location, feature and status without changing source order',()=>{assert.deepEqual(selectListings(fixture.listings,{query:'teststadt Balkon'}).map(l=>l.id),['test-wohnung-eins']);assert.equal(selectListings(fixture.listings,{status:'favorite',city:'Teststadt'}).length,0);assert.equal(selectListings(fixture.listings,{status:'favorite'}).length,1);assert.deepEqual(fixture.listings.map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei']);});
 test('price sorting groups currencies and rental periods; missing price is last',()=>{const d=structuredClone(fixture.listings);const usd=structuredClone(d[0]);usd.id='usd';usd.price.currency='USD';usd.price.amount=1;d.push(usd);assert.deepEqual(selectListings(d,{sort:'price'}).map(l=>l.id),['test-wohnung-eins','test-wohnung-zwei','usd']);});
 test('every apartment has a stable distinct discussion key',()=>{assert.notEqual(commentTerm('a'),commentTerm('b'));assert.notEqual(commentTerm(),commentTerm('a'));assert.equal(commentTerm('a'),'lemeelaplace-wohnung-a');});
+test('comparison groups can be linked, filtered and searched without changing apartment identifiers',()=>{
+  const d=structuredClone(fixture);
+  d.listings[0].country='Bulgarien';
+  d.listings[0].comparison={id:'vergleich-test',label:'Fiktiver Vergleich',code:'BG-01'};
+  d.listings[1].country='Georgien';
+  d.listings[1].comparison={id:'vergleich-test',label:'Fiktiver Vergleich',code:'GE-01'};
+  assert.deepEqual(validateData(d),[]);
+  assert.equal(selectListings(d.listings,{comparison:'vergleich-test'}).length,2);
+  assert.equal(selectListings(d.listings,{comparison:'andere-gruppe'}).length,0);
+  assert.deepEqual(selectListings(d.listings,{comparison:'vergleich-test',country:'Bulgarien'}).map(l=>l.id),['test-wohnung-eins']);
+  assert.deepEqual(selectListings(d.listings,{query:'GE-01'}).map(l=>l.id),['test-wohnung-zwei']);
+  assert.equal(commentTerm(d.listings[0].id),commentTerm(fixture.listings[0].id));
+  d.listings[1].comparison.code='BG-01';
+  assert.ok(validateData(d).some(e=>e.includes('doppelte Kennung')));
+});
 test('Maps embeds cannot load another origin or a non-embed page',()=>{
   const valid='https://www.google.com/maps/embed?pb=!1m18!5e1';
   assert.equal(safeGoogleMapsEmbedUrl(valid),valid);

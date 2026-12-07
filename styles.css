@@ -7,3 +7,6 @@
 
 /* Bound grid tracks so portrait photos fill the same preview as landscape photos. */
 .gallery{grid-template-rows:repeat(2,minmax(0,195px))}.gallery>button{min-width:0;min-height:0;overflow:hidden}.gallery img{max-height:none;min-height:0}.gallery.single{grid-template-rows:400px}.gallery.single>button:first-child{grid-row:auto}@media(max-width:600px){.gallery{grid-template-rows:repeat(2,minmax(0,140px))}.gallery.single{grid-template-rows:290px}}
+
+/* Vergleichsgruppen und sichtbare, dauerhafte Kennungen. */
+.filter-panel{grid-template-columns:repeat(4,minmax(0,1fr))}.filter-panel .search-label,.filter-panel .comparison-filter{grid-column:span 2}.filter-panel label:last-child{grid-column:auto}.filter-panel label{min-width:0}.filter-panel select{max-width:100%}.comparison-tag{display:inline-block;align-self:flex-start;background:#edf1e4;color:#294c39;border:1px solid #cad6bb;border-radius:8px;padding:6px 9px;margin:0 0 12px;font-size:.72rem;font-weight:650;line-height:1.5;overflow-wrap:anywhere}.comparison-tag:hover{background:#dde8cc}.detail-comparison{display:table;font-size:.8rem;margin-bottom:14px}.facts dd{overflow-wrap:anywhere}@media(max-width:650px){.filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-panel .search-label,.filter-panel .comparison-filter{grid-column:1/-1}.filter-panel label:last-child{grid-column:auto}}
