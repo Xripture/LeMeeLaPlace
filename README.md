@@ -12,7 +12,7 @@ Dem Chat mit Schreibzugriff auf dieses Repository den Anzeigenlink schicken:
 
 ChatGPT/Codex und Claude Code können dasselbe Datenformat bearbeiten. Die jeweilige Verbindung benötigt Schreibzugriff; eine reine Wissens-/Leseintegration reicht zum Veröffentlichen nicht. Claude ist durch die Erstellung dieses Repositories noch nicht verbunden.
 
-Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/wohnungen/<id>/` gespeichert, Bilder der Gegend im Unterordner `umgebung/`. Alle zugänglichen Anzeigenfotos werden mit Quellen- und Nutzungshinweisen archiviert. Jede Wohnung erhält zusätzlich eine geprüfte, realistische Google-Maps-Satellitenansicht oder Street View. Ein Klick darauf öffnet den zugehörigen Gebäudepin bzw. die bekannte Adresse in einem neuen Tab; ungenaue Standorte und nicht verfügbare Ansichten werden ausdrücklich markiert. Die Google-Einbettung lädt beim Scrollen Inhalte von Google; deren Bildnachweise bleiben sichtbar.
+Die Website lädt `data/listings.json`. Verwendbare Bilder werden unter `assets/wohnungen/<id>/` gespeichert, Bilder der Gegend im Unterordner `umgebung/`. Alle zugänglichen Anzeigenfotos werden mit Quellen- und Nutzungshinweisen archiviert. Jede Wohnung erhält zusätzlich eine geprüfte, realistische Google-Maps-Satellitenansicht oder Street View, die direkt in der Detailseite verschoben und vergrößert werden kann und per Tastatur erreichbar bleibt. Ein separater Link öffnet den zugehörigen Gebäudepin bzw. die bekannte Adresse in einem neuen Tab; ungenaue Standorte und nicht verfügbare Ansichten werden ausdrücklich markiert. Die Google-Einbettung lädt beim Scrollen Inhalte von Google; deren Bildnachweise bleiben sichtbar.
 
 ## Funktionen
 

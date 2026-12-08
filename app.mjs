@@ -1,4 +1,4 @@
-import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-comparison';
+import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps';
 const $=id=>document.getElementById(id);
 const state={listings:[],selected:new Set(),gallery:[],image:0};
 const filterParams=[['vergleich','comparison-group',''],['land','country',''],['search','search',''],['city','city',''],['status','status',''],['sort','sort','newest']];
@@ -44,18 +44,15 @@ function locationView(l){
   const preview=el('div','location-preview');
   const frame=el('iframe');
   frame.src=safeGoogleMapsEmbedUrl(view.embedUrl);
-  frame.title=label+' – '+view.address;
-  frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.tabIndex=-1;
-  const overlay=link('',l.mapUrl,'location-open',true);
-  overlay.setAttribute('aria-label',view.address+' auf Google Maps öffnen (neuer Tab)');
-  overlay.append(el('span','location-label',label+' · Google Maps öffnen ↗'));
-  preview.append(frame,overlay);
+  frame.title='Interaktive '+label+' – '+view.address;
+  frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.tabIndex=0;frame.allowFullscreen=true;
+  preview.append(frame);
   const caption=el('figcaption');
   caption.append(el('strong','',view.address),el('span','small-note',view.locationPrecision==='building'?'Gebäudestandort':'Ungefähre Lage – '+(view.locationPrecision==='street'?'Straße':'Gegend')));
   figure.append(preview,caption);
   section.append(figure);
   if(view.note)section.append(el('p','small-note',view.note));
-  section.append(link('In Google Maps öffnen ↗',l.mapUrl,'button',true),el('p','small-note','Öffnet einen neuen Tab. Standort geprüft am '+formatDate(view.verifiedAt)+'.'));
+  section.append(el('p','small-note map-help','Die Karte lässt sich hier direkt verschieben und vergrößern.'),link('In Google Maps öffnen ↗',l.mapUrl,'button',true),el('p','small-note','Der Link öffnet einen neuen Tab. Standort geprüft am '+formatDate(view.verifiedAt)+'.'));
   return section;
 }
 function paragraphs(parent,text){for(const p of (text||'Noch nicht recherchiert.').split(/\n\n+/))parent.append(el('p','',p));}
@@ -78,6 +75,6 @@ async function load(){try{const response=await fetch('data/listings.json',{cache
 $('retry').addEventListener('click',load);
 $('clear-compare').addEventListener('click',()=>{state.selected.clear();syncComparison();});
 $('open-compare').addEventListener('click',()=>{const list=state.listings.filter(l=>state.selected.has(l.id));if(list.length<2)return;const table=el('table','comparison-table');const head=el('thead');const hr=el('tr');hr.append(el('th','','Wohnung'));list.forEach(l=>{const th=el('th');th.scope='col';th.append(listingLink(l,l.title));th.querySelector('a').addEventListener('click',()=>$('compare-dialog').close());hr.append(th);});head.append(hr);table.append(head);const rows=[['Kennung',l=>l.comparison?.code||l.id],['Vergleich',l=>l.comparison?.label||'Einzeln hinzugefügt'],['Ort',l=>[l.city,l.district].filter(Boolean).join(' · ')],['Preis',l=>formatPrice(l)+pricePeriod(l)],['Preisdetails',l=>l.price.note||'Offen'],['Fläche laut Anzeige',l=>l.area===null?'Offen':`${formatNumber(l.area)} m²`],['Zimmer',l=>formatNumber(l.rooms)],['Status',l=>STATUS[l.status]],['Ausstattung',l=>l.features.join(', ')||'Offen'],['Offene Fragen',l=>l.openQuestions.join(' · ')||'Keine notiert'],['Zuletzt geprüft',l=>formatDate(l.checkedAt)]];const body=el('tbody');rows.forEach(([label,fn])=>{const tr=el('tr');const th=el('th','',label);th.scope='row';tr.append(th);list.forEach(l=>tr.append(el('td','',fn(l))));body.append(tr);});table.append(body);const scroll=el('div','comparison-scroll');scroll.append(table);$('comparison').replaceChildren(scroll,el('p','small-note','Preise bleiben in ihrer Originalwährung. Nebenkosten und Zeiträume bitte beachten. Die Vergleichsauswahl wird nur für diese Browsersitzung gespeichert.'));openDialog('compare-dialog');});
-$('add-form').addEventListener('submit',e=>{e.preventDefault();const url=safeUrl($('listing-url').value.trim());if(!url){toast('Bitte einen gültigen HTTPS-Link zur Anzeige eingeben.');return;}const note=$('listing-note').value.trim();$('prompt-text').value=`Bitte füge diese Wohnung zu LeMeeLaPlace hinzu:\n${url}\n\nRepository: https://github.com/Xripture/LeMeeLaPlace\nLies zuerst AGENTS.md und docs/DATA_FORMAT.md. Sichere die zugänglichen Eckdaten, beschreibe die Wohnung und recherchiere die Gegend mit Quellen. Archiviere alle zugänglichen Anzeigenfotos mit Bildnachweisen. Ergänze immer eine realistische Google-Maps-Satellitenansicht oder Street View des geprüften Standorts samt Adresse; ein Klick öffnet den passenden Google-Maps-Eintrag in einem neuen Tab. Halte Quellen und eventuelle Standortunsicherheit fest. Weitere Ortsfotos sind ergänzend. Kennzeichne fehlende Angaben. Ergänze data/listings.json, prüfe die Daten und veröffentliche die Änderung. Bestehende Einträge und Kommentare erhalten.${note?'\n\nUnsere Notiz: '+note:''}`;$('prompt-result').hidden=false;$('prompt-text').focus();});
+$('add-form').addEventListener('submit',e=>{e.preventDefault();const url=safeUrl($('listing-url').value.trim());if(!url){toast('Bitte einen gültigen HTTPS-Link zur Anzeige eingeben.');return;}const note=$('listing-note').value.trim();$('prompt-text').value=`Bitte füge diese Wohnung zu LeMeeLaPlace hinzu:\n${url}\n\nRepository: https://github.com/Xripture/LeMeeLaPlace\nLies zuerst AGENTS.md und docs/DATA_FORMAT.md. Sichere die zugänglichen Eckdaten, beschreibe die Wohnung und recherchiere die Gegend mit Quellen. Archiviere alle zugänglichen Anzeigenfotos mit Bildnachweisen. Ergänze immer eine interaktive Google-Maps-Satellitenansicht oder Street View des geprüften Standorts samt Adresse. Die eingebettete Karte muss direkt verschiebbar und zoombar bleiben; ein separater Link öffnet den passenden Google-Maps-Eintrag in einem neuen Tab. Halte Quellen und eventuelle Standortunsicherheit fest. Weitere Ortsfotos sind ergänzend. Kennzeichne fehlende Angaben. Ergänze data/listings.json, prüfe die Daten und veröffentliche die Änderung. Bestehende Einträge und Kommentare erhalten.${note?'\n\nUnsere Notiz: '+note:''}`;$('prompt-result').hidden=false;$('prompt-text').focus();});
 $('copy-prompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt-text').value);toast('Kopiert. Jetzt in euren Chat einfügen.');}catch{$('prompt-text').focus();$('prompt-text').select();toast('Bitte den markierten Auftrag manuell kopieren.');}});
 load();

@@ -60,7 +60,7 @@ Für technische Weboptimierungen kann `processing` den Verarbeitungsschritt und 
 
 Die Embed-URL muss aus Google Maps „Teilen → Karten einbetten“ stammen und mit `https://www.google.com/maps/embed?pb=` beginnen. Vor dem Kopieren Satellit bzw. Street View auswählen. Keine schematische Straßenkarte als realistische Ansicht ausgeben. Den Pin mit der Anzeige vergleichen, Genauigkeit ehrlich angeben und den Ziellink tatsächlich öffnen. `mapUrl` muss auf den passenden Eintrag zeigen; bei Maps-URLs bevorzugt `query_place_id` verwenden. Niemals einen genaueren Standort erfinden.
 
-Die Vorschau bleibt eine offizielle Einbettung mit sichtbarer Google-/Bildanbieter-Zuordnung. Keine Kartenkacheln herunterladen. Die Bildfläche und der Ersatzlink öffnen `mapUrl` mit `target="_blank" rel="noopener noreferrer"`. Ob der neue Tab den Fokus bekommt, entscheidet der Browser. Die Sammlung bleibt geöffnet.
+Die offizielle Einbettung bleibt direkt interaktiv: Die Karte lässt sich auf der Detailseite verschieben und vergrößern; Street View bleibt bedienbar. Der iframe muss per Tastatur erreichbar sein und sich der verfügbaren Breite anpassen. Keine Klickfläche über die Karte legen und die sichtbare Google-/Bildanbieter-Zuordnung erhalten. Keine Kartenkacheln herunterladen. Ein separater Link öffnet `mapUrl` mit `target="_blank" rel="noopener noreferrer"`. Ob der neue Tab den Fokus bekommt, entscheidet der Browser. Die Sammlung bleibt geöffnet.
 
 Falls keine realistische Ansicht zugänglich ist: `{"status":"unavailable","reason":"Konkrete Einschränkung"}`. Keinen leeren Grund verwenden, nichts vortäuschen und den Nutzer auf das fehlende Bild hinweisen. Zusätzliche Ortsfotos ersetzen diese Ansicht nicht.
 
