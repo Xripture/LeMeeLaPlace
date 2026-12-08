@@ -37,3 +37,7 @@ Der Nutzer beauftragte sechs moderne Luxuswohnungen beziehungsweise Penthouses/M
 ## Währungen
 
 Die Preise erscheinen in ihrer Originalwährung. Nur zur Prüfung der vom Nutzer gesetzten Untergrenze wurde der [EZB-Referenzkurs vom 07.12.2026](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) verwendet: 1 EUR = 1,0865 USD. Damit liegen bereits 2.000 EUR bei rechnerisch 2.173 USD. Dies ist kein verbindlicher Umtausch- oder Zahlungsbetrag. BG-04 ist ausdrücklich zuzüglich Mehrwertsteuer angeboten; dieser Zusatz steht direkt am sichtbaren Preis. Weitere Gebühren und ungeklärte Angaben stehen beim jeweiligen Eintrag.
+
+## Ergänzung: neues Budget
+
+Für das nachträglich genannte Budget von unter 1.800 USD Monatsmiete gibt es einen eigenen [Budgetvergleich mit zwölf weiteren Angeboten](https://xripture.github.io/LeMeeLaPlace/?vergleich=budget-bg-ge-1800-2026-12-08#sammlung). Die [Dokumentation der neuen Auswahl](budget-bg-ge-1800-2026-12-08.md) enthält Originalpreise, Umrechnung, Vertragsangaben und die noch fehlenden Maps-Ansichten. Dieser erste Vergleich und seine Wohnungs-IDs bleiben als frühere Auswahl erhalten.
