@@ -1,4 +1,4 @@
-import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps';
+import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps-2';
 const $=id=>document.getElementById(id);
 const state={listings:[],selected:new Set(),gallery:[],image:0};
 const filterParams=[['vergleich','comparison-group',''],['land','country',''],['search','search',''],['city','city',''],['status','status',''],['sort','sort','newest']];
@@ -42,11 +42,36 @@ function locationView(l){
   const label=view.kind==='satellite'?'Satellitenansicht':'Street View';
   const figure=el('figure','location-view');
   const preview=el('div','location-preview');
+  const toolbar=el('div','map-toolbar');
+  const fullscreenStatus=el('p','map-fullscreen-status');
+  fullscreenStatus.setAttribute('role','status');fullscreenStatus.hidden=true;
+  const supportsFullscreen=typeof preview.requestFullscreen==='function'&&typeof document.exitFullscreen==='function'&&document.fullscreenEnabled!==false;
+  const fullscreenButton=button('Karte im Vollbild','button small map-fullscreen-button',async()=>{
+    fullscreenStatus.hidden=true;fullscreenButton.disabled=true;
+    try{
+      if(document.fullscreenElement===preview)await document.exitFullscreen();
+      else await preview.requestFullscreen();
+    }catch{
+      fullscreenStatus.textContent='Der Browser hat den Vollbildwechsel abgelehnt. Die Karte bleibt bedienbar.';
+      fullscreenStatus.hidden=false;
+    }finally{fullscreenButton.disabled=!supportsFullscreen;}
+  });
+  if(!supportsFullscreen){
+    fullscreenButton.disabled=true;
+    fullscreenStatus.textContent='Vollbild ist in diesem Browser nicht verfügbar. Die Karte bleibt hier bedienbar.';
+    fullscreenStatus.hidden=false;
+  }
+  preview.addEventListener('fullscreenchange',()=>{
+    fullscreenButton.textContent=document.fullscreenElement===preview?'Vollbild schließen':'Karte im Vollbild';
+    fullscreenButton.disabled=!supportsFullscreen;
+    fullscreenButton.focus({preventScroll:true});
+  });
+  toolbar.append(el('span','map-kind',label),fullscreenButton);
   const frame=el('iframe');
   frame.src=safeGoogleMapsEmbedUrl(view.embedUrl);
   frame.title='Interaktive '+label+' – '+view.address;
   frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.tabIndex=0;frame.allowFullscreen=true;
-  preview.append(frame);
+  preview.append(toolbar,fullscreenStatus,frame);
   const caption=el('figcaption');
   caption.append(el('strong','',view.address),el('span','small-note',view.locationPrecision==='building'?'Gebäudestandort':'Ungefähre Lage – '+(view.locationPrecision==='street'?'Straße':'Gegend')));
   figure.append(preview,caption);
