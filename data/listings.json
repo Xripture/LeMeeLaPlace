@@ -4643,7 +4643,7 @@
         "url": "https://www.suprimmo.net/property-134231-four-bedroom-maisonette-in-a-new-brick-building-in-the-heart-of-varna/"
       },
       "summary": "Möblierte Maisonette nahe Kathedrale und Hauptpost mit drei Schlafzimmern beziehungsweise Bürooption, zwei Bädern und großen Terrassen.",
-      "description": "Die erste Ebene umfasst Wohnküche, zwei Schlafzimmer und Bad; oben liegen ein weiteres Zimmer, Bad und Terrasse. Der Anbieter nennt langfristige Vermietung mit mindestens einem Jahr sowie zwei Monatsmieten Kaution.\n\nDie Fotos zeigen moderne Wohnräume und Küche; einzelne Bäder wirken älter. Die veröffentlichten 130 m² sind die Anbieter-Gesamtfläche. Zusätzlich zur Miete werden 10 € monatliches Hausgeld ausgewiesen.\n\nDie Galerie enthält derzeit 44 von 45 Anzeigenfotos; ein weiteres Schlafzimmerfoto ist noch nicht veröffentlicht.",
+      "description": "Die erste Ebene umfasst Wohnküche, zwei Schlafzimmer und Bad; oben liegen ein weiteres Zimmer, Bad und Terrasse. Der Anbieter nennt langfristige Vermietung mit mindestens einem Jahr sowie zwei Monatsmieten Kaution.\n\nDie Fotos zeigen moderne Wohnräume und Küche; einzelne Bäder wirken älter. Die veröffentlichten 130 m² sind die Anbieter-Gesamtfläche. Zusätzlich zur Miete werden 10 € monatliches Hausgeld ausgewiesen.",
       "features": [
         "Maisonette",
         "Drei Schlafzimmer/Bürooption",
@@ -4831,6 +4831,17 @@
           "originalImageUrl": "https://cdn.superimoti.bg/property-images/big/1796399515T134231_16.jpg",
           "archivedAt": "2026-12-08",
           "originalSha256": "40767d729af9b77607e54263888dfc8e3e8458f6f42ab57ad8335e97c77c9433"
+        },
+        {
+          "src": "assets/wohnungen/varna-center-suprimmo-134231/17.jpg",
+          "alt": "Schlafzimmer mit grauem Schrank",
+          "caption": "Anzeigenfoto 17 von 45 · SUPRIMMO",
+          "sourceUrl": "https://www.suprimmo.net/property-134231-four-bedroom-maisonette-in-a-new-brick-building-in-the-heart-of-varna/",
+          "credit": "SUPRIMMO (Anbieter/Wasserzeichen); Fotograf nicht genannt",
+          "rights": "Auf Nutzerauftrag für die gemeinsame Wohnungssammlung archiviert. Keine freie Lizenz oder gesonderte Veröffentlichungserlaubnis des Rechteinhabers nachgewiesen; Rechte verbleiben beim jeweiligen Rechteinhaber. Sichtbare Wasserzeichen unverändert erhalten.",
+          "originalImageUrl": "https://cdn.superimoti.bg/property-images/big/1796399515T134231_17.jpg",
+          "archivedAt": "2026-12-08",
+          "originalSha256": "2cb56002d1c0f0678d44511af6059bf872cc2ea9060f602e13f2a1b5292a5cc3"
         },
         {
           "src": "assets/wohnungen/varna-center-suprimmo-134231/18.jpg",
@@ -5178,11 +5189,11 @@
       },
       "listingPhotoArchive": {
         "sourceCount": 45,
-        "archivedCount": 44,
-        "status": "partial",
+        "archivedCount": 45,
+        "status": "archived",
         "archivedAt": "2026-12-08",
-        "missingCount": 1,
-        "note": "44 der 45 öffentlichen Anzeigenfotos sind veröffentlicht. Foto 17 (Schlafzimmer) wurde lokal gesichert, sein Upload ins öffentliche Repository jedoch von der automatischen Freigabeprüfung wegen fehlender ausdrücklicher Zustimmung für diese einzelne Datei blockiert. Konkrete Nutzerfreigabe ist angefragt; kein erneuter Uploadversuch nach Ablehnung."
+        "missingCount": 0,
+        "note": "Alle in der öffentlichen Galerie ermittelten Bilder in der Reihenfolge der Anzeige als unveränderte JPEG-Dateien gespeichert; Wasserzeichen erhalten."
       },
       "mapUrl": "https://www.google.com/maps/place/Central+post/@43.206419,27.9008378,1628m/data=!3m1!1e3!4m10!1m2!2m1!1sCentral+Post+Office,+Varna,+Bulgaria!3m6!1s0x40a4538ab893cb2d:0xa2a6484395567048!8m2!3d43.206419!4d27.90985!15sCiRDZW50cmFsIFBvc3QgT2ZmaWNlLCBWYXJuYSwgQnVsZ2FyaWGSAQtwb3N0X29mZmljZeABAA!16s%2Fg%2F11bw77xz2l?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
     },
