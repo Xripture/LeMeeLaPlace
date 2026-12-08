@@ -1,9 +1,9 @@
-import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps-2';
+import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps-3';
 const $=id=>document.getElementById(id);
 const state={listings:[],selected:new Set(),gallery:[],image:0};
 const filterParams=[['vergleich','comparison-group',''],['land','country',''],['search','search',''],['city','city',''],['status','status',''],['sort','sort','newest']];
 const config={repo:'Xripture/LeMeeLaPlace',repoId:'R_kgDOWE4NBg',category:'Announcements',categoryId:'DIC_kwDOWE4NBs4DMiBQ'};
-let toastTimer;
+let toastTimer,closeExpandedMap=null;
 function el(tag,classes,text){const node=document.createElement(tag);if(classes)node.className=classes;if(text!==undefined)node.textContent=text;return node;}
 function link(text,url,classes='',external=false){const a=el('a',classes,text);a.href=safeUrl(url)||url.startsWith('?')&&url||'#sammlung';if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
 function button(text,classes,fn){const b=el('button',classes,text);b.type='button';b.addEventListener('click',fn);return b;}
@@ -45,26 +45,50 @@ function locationView(l){
   const toolbar=el('div','map-toolbar');
   const fullscreenStatus=el('p','map-fullscreen-status');
   fullscreenStatus.setAttribute('role','status');fullscreenStatus.hidden=true;
+  let expanded=false,inertBefore=[];
+  function closeExpansion(restoreFocus=true){
+    if(!expanded)return;
+    expanded=false;preview.classList.remove('is-expanded');
+    preview.removeAttribute('role');preview.removeAttribute('aria-modal');preview.removeAttribute('aria-label');
+    for(const [sibling,value]of inertBefore){if(value===null)sibling.removeAttribute('inert');else sibling.setAttribute('inert',value);}
+    inertBefore=[];document.removeEventListener('keydown',expandedKeydown);
+    if(closeExpandedMap===closeExpansion)closeExpandedMap=null;
+    fullscreenStatus.hidden=true;fullscreenButton.textContent='Karte im Vollbild';fullscreenButton.disabled=false;
+    if(restoreFocus&&fullscreenButton.isConnected)fullscreenButton.focus({preventScroll:true});
+  }
+  function expandedKeydown(event){
+    if(expanded&&event.key==='Escape'){event.preventDefault();event.stopPropagation();closeExpansion();}
+  }
+  function expandInPage(){
+    if(expanded||!preview.isConnected)return;
+    closeExpandedMap?.(false);
+    for(let current=preview;current.parentElement;current=current.parentElement){
+      for(const sibling of current.parentElement.children)if(sibling!==current){inertBefore.push([sibling,sibling.getAttribute('inert')]);sibling.setAttribute('inert','');}
+      if(current.parentElement===document.body)break;
+    }
+    expanded=true;closeExpandedMap=closeExpansion;preview.classList.add('is-expanded');
+    preview.setAttribute('role','dialog');preview.setAttribute('aria-modal','true');preview.setAttribute('aria-label','Vergrößerte Kartenansicht');
+    fullscreenStatus.textContent='Vergrößerte Kartenansicht';fullscreenStatus.hidden=false;
+    fullscreenButton.textContent='Vollbild schließen';fullscreenButton.disabled=false;
+    document.addEventListener('keydown',expandedKeydown);fullscreenButton.focus({preventScroll:true});
+  }
   const supportsFullscreen=typeof preview.requestFullscreen==='function'&&typeof document.exitFullscreen==='function'&&document.fullscreenEnabled!==false;
   const fullscreenButton=button('Karte im Vollbild','button small map-fullscreen-button',async()=>{
+    if(expanded){closeExpansion();return;}
     fullscreenStatus.hidden=true;fullscreenButton.disabled=true;
     try{
       if(document.fullscreenElement===preview)await document.exitFullscreen();
-      else await preview.requestFullscreen();
+      else if(supportsFullscreen)await preview.requestFullscreen();
+      else expandInPage();
     }catch{
-      fullscreenStatus.textContent='Der Browser hat den Vollbildwechsel abgelehnt. Die Karte bleibt bedienbar.';
-      fullscreenStatus.hidden=false;
-    }finally{fullscreenButton.disabled=!supportsFullscreen;}
+      if(document.fullscreenElement===preview){fullscreenStatus.textContent='Zum Verlassen des Vollbilds kannst du Esc drücken.';fullscreenStatus.hidden=false;}
+      else expandInPage();
+    }finally{fullscreenButton.disabled=false;}
   });
-  if(!supportsFullscreen){
-    fullscreenButton.disabled=true;
-    fullscreenStatus.textContent='Vollbild ist in diesem Browser nicht verfügbar. Die Karte bleibt hier bedienbar.';
-    fullscreenStatus.hidden=false;
-  }
   preview.addEventListener('fullscreenchange',()=>{
-    fullscreenButton.textContent=document.fullscreenElement===preview?'Vollbild schließen':'Karte im Vollbild';
-    fullscreenButton.disabled=!supportsFullscreen;
-    fullscreenButton.focus({preventScroll:true});
+    fullscreenButton.textContent=expanded||document.fullscreenElement===preview?'Vollbild schließen':'Karte im Vollbild';
+    fullscreenButton.disabled=false;
+    if(fullscreenButton.isConnected)fullscreenButton.focus({preventScroll:true});
   });
   toolbar.append(el('span','map-kind',label),fullscreenButton);
   const frame=el('iframe');
@@ -93,7 +117,7 @@ function renderDetail(l){const d=$('detail');d.replaceChildren();const back=link
   const area=block('Und das Leben drumherum?');paragraphs(area,l.neighborhood.summary);if(l.neighborhood.highlights.length)area.append(bulletList(l.neighborhood.highlights));if(l.neighborhood.photos.length){const photos=el('div','area-photos');l.neighborhood.photos.forEach((p,i)=>{const f=el('figure');const b=button('','',()=>showGallery(l.neighborhood.photos,i));b.setAttribute('aria-label',p.alt);b.append(image(p));f.append(b,el('figcaption','',p.caption||p.alt));photos.append(f);});area.append(photos);}if(l.neighborhood.sources.length){area.append(el('p','small-note','Quellen zur Gegend'));const ul=el('ul','source-list');l.neighborhood.sources.forEach(s=>{const li=el('li');li.append(link(s.title,s.url,'',true));ul.append(li);});area.append(ul);}content.append(area);
   if(l.openQuestions.length){const q=block('Das möchten wir noch wissen.');q.append(bulletList(l.openQuestions));content.append(q);}
   const aside=el('aside');const facts=el('dl','facts');const pairs=[['Wohnungs-ID',l.id],...(l.comparison?[['Vergleichskennung',l.comparison.code],['Vergleich',l.comparison.label]]:[]),[l.areaLabel||'Fläche laut Anzeige',l.area===null?'Nicht angegeben':`${formatNumber(l.area)} m²`],['Zimmer',formatNumber(l.rooms)],['Angebot',l.type==='rent'?'Zur Miete':'Zum Kauf'],['Preisangabe',l.price.note||'Weitere Kosten offen']];pairs.forEach(([k,v])=>{const wrap=el('div');wrap.append(el('dt','',k),el('dd','',v));facts.append(wrap);});aside.append(facts,link('Originalanzeige öffnen',l.source.url,'button primary',true),el('p','small-note',`Quelle: ${l.source.name}\nGespeichert: ${formatDate(l.addedAt)} · Stand: ${formatDate(l.checkedAt)}. Verfügbarkeit und Preis können sich geändert haben.`));const fb=el('section','feedback-box detail-feedback');fb.append(el('h3','','Was denken wir?'),el('p','','Passt die Wohnung zu uns? Teilt eure Eindrücke, Fragen und Reaktionen.'),el('p','privacy-note','Öffentlich · Mit eurem eigenen GitHub-Konto kommentieren.'));const comments=el('div');const load=button('Kommentare & Reaktionen öffnen','button',()=>{mountComments(comments,l.id);load.hidden=true;});fb.append(load,comments,link('Diskussionen auf GitHub',`https://github.com/${config.repo}/discussions`,'small-link',true));aside.append(fb);columns.append(content,aside);d.append(columns);}
-function route(){const params=new URLSearchParams(location.search);for(const [param,controlId,fallback]of filterParams)$(controlId).value=params.get(param)||fallback;const id=params.get('wohnung');$('home').hidden=!!id;$('detail').hidden=!id;if(id){$('board-comments').replaceChildren();$('board-comments').classList.remove('giscus');$('load-board').hidden=false;renderDetail(state.listings.find(l=>l.id===id));}else{document.title='LeMeeLaPlace · Unser nächstes Zuhause';$('detail').replaceChildren();renderCollection();}syncComparison();}
+function route(){closeExpandedMap?.(false);const params=new URLSearchParams(location.search);for(const [param,controlId,fallback]of filterParams)$(controlId).value=params.get(param)||fallback;const id=params.get('wohnung');$('home').hidden=!!id;$('detail').hidden=!id;if(id){$('board-comments').replaceChildren();$('board-comments').classList.remove('giscus');$('load-board').hidden=false;renderDetail(state.listings.find(l=>l.id===id));}else{document.title='LeMeeLaPlace · Unser nächstes Zuhause';$('detail').replaceChildren();renderCollection();}syncComparison();}
 window.addEventListener('popstate',route);
 document.querySelectorAll('[data-home]').forEach(a=>a.addEventListener('click',e=>{if(!$('detail').hidden){e.preventDefault();go();location.hash=a.hash;}}));
 async function load(){try{const response=await fetch('data/listings.json',{cache:'no-cache'});if(!response.ok)throw Error(`HTTP ${response.status}`);const data=await response.json();const problems=validateData(data);if(problems.length)throw Error(problems.join('; '));state.listings=data.listings;$('load-error').hidden=true;$('listing-grid').hidden=false;$('city').replaceChildren(new Option('Alle Orte',''),...[...new Set(state.listings.map(l=>l.city))].sort((a,b)=>a.localeCompare(b,'de')).map(c=>new Option(c,c)));$('country').replaceChildren(new Option('Alle Länder',''),...[...new Set(state.listings.map(l=>l.country))].sort((a,b)=>a.localeCompare(b,'de')).map(c=>new Option(c,c)));const groups=new Map(state.listings.filter(l=>l.comparison).map(l=>[l.comparison.id,l.comparison.label]));$('comparison-group').replaceChildren(new Option('Alle Vergleiche',''),...[...groups].map(([id,label])=>new Option(label,id)));try{const selected=JSON.parse(sessionStorage.getItem('lemeelaplace-compare')||'[]');state.selected=new Set(Array.isArray(selected)?selected.filter(id=>state.listings.some(l=>l.id===id)).slice(0,3):[]);}catch{state.selected.clear();}renderCollection();route();if(new URLSearchParams(location.search).has('giscus')){const detailId=new URLSearchParams(location.search).get('wohnung');if(detailId){$('detail').querySelector('.detail-feedback button')?.click();}else $('load-board').click();}}catch(error){console.error('Sammlung konnte nicht geladen werden:',error);$('load-error').hidden=false;$('home').hidden=false;$('detail').hidden=true;$('empty-state').hidden=true;$('no-results').hidden=true;$('listing-grid').hidden=true;$('results-note').textContent='Die Sammlung ist momentan nicht verfügbar.';}}
