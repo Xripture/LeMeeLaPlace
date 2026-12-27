@@ -1,0 +1,340 @@
+import {FEATURES, RATINGS, STATUS, displayCity, districtOf, formatNumber, indexListing, ranges, selectListings} from './model.mjs?v=20261227-1';
+import {$, button, el, icon, show} from './ui.mjs?v=20261227-1';
+
+const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
+const featureSets = [
+  ['Bad & Wellness',['whirlpool','large','double','tub','free','shower','sauna','pool','spa','gym']],
+  ['Wohnung & Ausblick',['duplex','penthouse','terrace','roof','balcony','sea','mountains']],
+  ['Arbeiten',['office','study','desk','desks']],
+  ['Weitere Ausstattung',['ac','dishwasher','lift','parking','pets']],
+];
+const rangeLabels = {price:'Preis',area:'Fläche',rooms:'Zimmer'};
+const presets = {price:[1500,2000,2200,2800],area:[100,130,150,200],rooms:[2,3,4,5]};
+const rangeKeys = key => [key+'Min',key+'Max'];
+const moods = {...RATINGS,unrated:'Unbewertet',keep:'Ohne „Fliegt raus“'};
+const fixed = {query:'search',comparison:'vergleich',country:'land',city:'city',district:'district',portal:'portal',
+  alternatives:'alternatives',bedroomsMin:'bedroomsMin',
+  status:'status',type:'type',currency:'currency',mood:'mood',features:'features',sort:'sort'};
+for (const k of ranges.flatMap(rangeKeys)) fixed[k]=k;
+const blank = () => ({features:[],sort:'recommended'});
+const unique = list => [...new Set(list.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+const anyRange = (f,key) => rangeKeys(key).some(k=>f[k]!==undefined && f[k]!=='');
+const cities = list => unique(list.map(l=>l.city)).sort((a,b)=> Number(b==='Tbilisi')-Number(a==='Tbilisi'));
+const entries = values => Object.fromEntries(values.map(v=>[v,v]));
+const choice = (options, name, empty, current) => {
+  const select=el('select');
+  select.name=name;
+  select.replaceChildren(new Option(empty,''),...Object.entries(options).map(([val,label])=>new Option(label,val)));
+  select.value=current||'';
+  return select;
+};
+const field = (title, control) => {
+  const label = el('label','field',title);
+  label.append(control);
+  return label;
+};
+
+function rangeText(f,k) {
+  if (!anyRange(f,k)) return rangeLabels[k];
+  const [a,b] = rangeKeys(k).map(key=>f[key]!=='' && f[key]!=null ? formatNumber(Number(f[key])) : '');
+  const unit = k==='area' ? ' m²' : k==='rooms' ? ' Zi.' : f.currency ? ' '+f.currency : '';
+  return (a && b ? a+'–'+b : a ? 'ab '+a : 'bis '+b) + unit;
+}
+function count(f) {
+  return ['query','city','district','country','comparison','portal','status','type','mood','alternatives','bedroomsMin'].filter(k=>f[k]).length +
+    Number(!!f.currency && !anyRange(f,'price')) +
+    ranges.filter(k=>anyRange(f,k)).length + f.features.length;
+}
+
+export function createFilters(list, feedback, changed) {
+  const cityNames = Object.fromEntries(cities(list).map(c=>[c,displayCity(c)]));
+  const countries = entries(unique(list.map(l=>l.country)));
+  const portals = entries(unique(list.map(l=>indexListing(l).site)));
+  const groups = Object.fromEntries(list.filter(l=>l.comparison).reverse().map(l=>[l.comparison.id,l.comparison.label]));
+  const currencies = entries(unique(list.map(l=>l.price.currency)));
+  const types={rent:'Miete',buy:'Kauf'};
+  const values={city:cityNames,country:countries,portal:portals,district:entries(unique(list.map(districtOf))),
+    alternatives:{'1':'Günstigere Zweitangebote'},
+    bedroomsMin:Object.fromEntries([1,2,3,4,5].map(n=>[n,'Ab '+n+' Schlafzimmer'+(n===1?'':'n')])),
+    comparison:groups,currency:currencies,mood:moods,status:STATUS,type:types,sort:entries([...$('sort').options].map(o=>o.value))};
+  const form=$('filter-form'), rangeForm=$('range-form');
+  const rangeButtons = new Map(), chips = new Map();
+  let f=blank(), rangeKey, searchTimer;
+
+  function fromUrl() {
+    const params=new URLSearchParams(location.search);
+    const next=blank();
+    for(const [key,param] of Object.entries(fixed)) {
+      let val=params.get(param);
+      if (!val) continue;
+      if (key==='query') next.query=val.slice(0,180);
+      else if (key==='features') next.features=[...new Set(val.split(',').filter(v=>Object.hasOwn(FEATURES,v)))];
+      else if (values[key]) {
+        if (key==='city' && val.toLowerCase()==='tiflis') val='Tbilisi';
+        if (Object.hasOwn(values[key],val)) next[key]=val;
+      } else if (/^\d{1,9}(?:\.\d{1,2})?$/.test(val)) next[key]=val;
+    }
+    return next;
+  }
+  function toUrl(url) {
+    for (const [k,param] of Object.entries(fixed)) {
+      const val=k==='features' ? f.features.join(',') : f[k];
+      if (!val || (k==='sort' && val==='recommended')) url.searchParams.delete(param);
+      else url.searchParams.set(param,val);
+    }
+    return url;
+  }
+  function commit(next) {
+    clearTimeout(searchTimer);
+    if (next.mood && !feedback.user() && !feedback.connecting) {
+      feedback.requireLogin(()=>commit(next));
+      sync();
+      return;
+    }
+    f=next;
+    sync();
+    history.replaceState(history.state,'',toUrl(new URL(location.href)));
+    changed();
+  }
+  function reset() {
+    commit({...blank(),sort:f.sort});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function renderApplied() {
+    const box=$('applied');
+    box.replaceChildren();
+    box.hidden=!count(f);
+    const remove=(title,keys)=>{
+      const b=button(title,'applied',()=>{
+        const next={...f};
+        keys.forEach(k=>delete next[k]);
+        commit(next);
+      });
+      b.append(icon('close'));
+      b.setAttribute('aria-label',title+' entfernen');
+      box.append(b);
+    };
+    for (const k of ['district','country','comparison','status','type','portal','alternatives','bedroomsMin']) if (f[k]) remove(values[k][f[k]],[k]);
+    if (f.currency && !anyRange(f,'price')) remove(f.currency,['currency']);
+    for (const k of ['city','mood']) if (f[k]) remove(values[k][f[k]],[k,'district'].slice(0,k==='city'?2:1));
+    for (const k of ranges) if (anyRange(f,k)) remove((k==='price'?'Preis ':'')+rangeText(f,k),
+      k==='price'?[...rangeKeys(k),'currency']:rangeKeys(k));
+    for (const k of f.features) {
+      if (quick.includes(k)) continue;
+      const b=button(FEATURES[k],'applied',()=>toggle(k));
+      b.append(icon('close'));
+      b.setAttribute('aria-label',FEATURES[k]+' entfernen');
+      box.append(b);
+    }
+    box.append(button('Alle zurücksetzen','text-action',reset,'reset'));
+  }
+  function sync() {
+    if ($('search').value!==(f.query||'')) $('search').value=f.query||'';
+    for(const key of ['sort','city','mood']) {
+      const s=$(key);
+      s.value=f[key]||'';
+      $(key+'-text').textContent=s.selectedOptions[0]?.textContent || '';
+      $(key+'-box')?.classList.toggle('selected',!!f[key]);
+    }
+    for (const [key,b] of rangeButtons) {
+      b.querySelector('.range-long').textContent=rangeText(f,key);
+      b.setAttribute('aria-label',rangeLabels[key]+(anyRange(f,key)?' '+rangeText(f,key):''));
+      b.classList.toggle('selected',anyRange(f,key));
+    }
+    for (const [id,chip] of chips) chip.setAttribute('aria-pressed',String(f.features.includes(id)));
+    $('filter-count').textContent=count(f);
+    $('filter-count').hidden=!count(f);
+    renderApplied();
+    const hints=[];
+    if ((anyRange(f,'price') || ['price','expensive'].includes(f.sort)) && !f.currency && Object.keys(currencies).length>1)
+      hints.push('Preise je Währung ohne Umrechnung.');
+    if (f.features.includes('large') || f.features.includes('double'))
+      hints.push('Größe nach Fotos und Anzeigen. Sitzplätze und Maße bitte vorab bestätigen.');
+    $('filter-hint').hidden=!hints.length;
+    $('filter-hint').textContent=hints.join(' ');
+  }
+  function toggle(key) {
+    commit({...f,features:f.features.includes(key) ? f.features.filter(k=>k!==key) : [...f.features,key]});
+  }
+  function locationChange(city) {
+    const next={...f,city,district:''};
+    if (city && !list.some(l=>l.city===city && l.country===f.country)) next.country='';
+    commit(next);
+  }
+  function amountFields(key, draft) {
+    const group=el('fieldset','range-fields');
+    const title=key==='price' ? 'Preis pro Monat' : key==='area' ? 'Fläche in m²' : 'Zimmer';
+    group.append(el('legend','',title));
+    const inputs=el('div','two');
+    const [lo,hi] = rangeKeys(key).map((name,i)=>{
+      const input=el('input');
+      input.name=name;
+      input.type='number';
+      input.inputMode=key==='price'?'numeric':'decimal';
+      input.step='any';
+      input.min='0';
+      input.max='999999999';
+      input.placeholder=i?'Kein Limit':'0';
+      input.value=draft[name]??'';
+      inputs.append(field(i?'Bis':'Von',input));
+      return input;
+    });
+    const buttons=el('div','presets');
+    const refresh=()=>{
+      const conflict = lo.value!=='' && hi.value!=='' && lo.valueAsNumber>hi.valueAsNumber;
+      hi.setCustomValidity(conflict?'Der Höchstwert liegt unter dem Mindestwert.':'');
+      for(const b of buttons.children) b.setAttribute('aria-pressed',String((key==='price'?hi:lo).value===b.value));
+    };
+    for(const n of presets[key]) {
+      const b=button((key==='price'?'bis ':'ab ')+formatNumber(n)+(key==='area'?' m²':''),'chip',()=>{
+        const input=key==='price'?hi:lo;
+        input.value=input.value===String(n)?'':n;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+      b.value=n;
+      buttons.append(b);
+    }
+    group.append(inputs,buttons);
+    if (key==='price') {
+      if (Object.keys(currencies).length>1)
+        group.append(field('Währung',choice(currencies,'currency','Alle · ohne Umrechnung',draft.currency)));
+      const alt=el('input');
+      alt.type='checkbox';
+      alt.name='alternatives';
+      alt.value='1';
+      alt.checked=draft.alternatives==='1';
+      const item=el('label','check');
+      item.append(alt,'Günstigere Zweitangebote einbeziehen');
+      group.append(item,el('p','muted small','Dann zählt der günstigste passende Preis für dieselbe Wohnung. Beide Anzeigen sind in den Details verlinkt.'));
+    }
+    if (key==='rooms') {
+      group.append(field('Schlafzimmer',choice(values.bedroomsMin,'bedroomsMin','Beliebig',draft.bedroomsMin)));
+    }
+    group.addEventListener('input',refresh);
+    refresh();
+    return group;
+  }
+  function readForm(source) {
+    const next={...f};
+    if (source===form && form.dataset.reset==='true') delete next.query;
+    const data=new FormData(source);
+    for (const [key,val] of data) if (key!=='features') next[key]=val;
+    if ((source===form || rangeKey==='price') && !data.has('alternatives')) delete next.alternatives;
+    if (source===form) next.features=data.getAll('features');
+    return next;
+  }
+  function preview(source) {
+    const next=readForm(source);
+    const saveButton=source===form?$('apply'):$('range-apply');
+    if (next.mood && !feedback.user()) { saveButton.textContent='Anmelden & filtern'; return; }
+    const n=selectListings(list,next,feedback.ratings).length;
+    saveButton.textContent=n+(n===1?' Wohnung':' Wohnungen')+' anzeigen';
+  }
+  function openRange(key) {
+    rangeKey=key;
+    $('range-title').textContent=rangeLabels[key];
+    $('range-body').replaceChildren(amountFields(key,f));
+    preview(rangeForm);
+    show($('range-dialog'));
+  }
+  function full(draft) {
+    const body=$('filter-body');
+    form.dataset.reset=String(draft!==f);
+    body.replaceChildren();
+    const where=el('div','two');
+    const nation=choice(countries,'country','Alle Länder',draft.country);
+    const city=choice(cityNames,'city','Alle Städte',draft.city);
+    const district=choice(values.district,'district','Alle Viertel',draft.district);
+    const rating=choice(moods,'mood','Alle Bewertungen',draft.mood);
+    function options() {
+      const subset=list.filter(l=>!nation.value || l.country===nation.value);
+      const validCities=cities(subset);
+      const old=city.value;
+      city.replaceChildren(new Option('Alle Städte',''),...validCities.map(c=>new Option(cityNames[c],c)));
+      if (validCities.includes(old)) city.value=old;
+      const districts=unique(subset.filter(l=>!city.value || l.city===city.value).map(districtOf));
+      const before=district.value;
+      district.replaceChildren(new Option('Alle Viertel',''),...districts.map(s=>new Option(s,s)));
+      if (districts.includes(before)) district.value=before;
+    }
+    options();
+    nation.addEventListener('input',options);
+    city.addEventListener('input',options);
+    where.append(field('Land',nation),field('Stadt',city),field('Viertel',district),field('Bewertung',rating));
+    body.append(where,...ranges.map(k=>amountFields(k,draft)));
+    for (const [title,keys] of featureSets) {
+      const group=el('fieldset','checklist');
+      const checks=el('div','two');
+      group.append(el('legend','',title),checks);
+      for(const k of keys) {
+        const c=el('input');
+        c.type='checkbox';
+        c.name='features';
+        c.value=k;
+        c.checked=draft.features.includes(k);
+        const item=el('label','check');
+        item.append(c,FEATURES[k]);
+        checks.append(item);
+      }
+      if (title==='Bad & Wellness') group.append(el('p','muted small','Große Whirlpools umfassen auch breite Düsenwannen. Zugang zu Gemeinschaftsbereichen und Sitzplätze bitte prüfen.'));
+      body.append(group);
+    }
+    const other=el('fieldset','more');
+    const extra=el('div','two');
+    extra.append(field('Auswahl',choice(groups,'comparison','Alle Gruppen',draft.comparison)),
+      field('Portal',choice(portals,'portal','Alle Portale',draft.portal)));
+    if (unique(list.map(l=>l.status)).length>1 || draft.status) extra.append(field('Inseratsstatus',choice(STATUS,'status','Alle Inserate',draft.status)));
+    if (unique(list.map(l=>l.type)).length>1 || draft.type) extra.append(field('Angebot',choice(types,'type','Alle Angebote',draft.type)));
+    other.append(el('legend','','Quelle & Auswahl'),extra);
+    body.append(other);
+    preview(form);
+  }
+  for(const source of [form,rangeForm]) {
+    source.addEventListener('input',()=>preview(source));
+    source.addEventListener('submit',e=>{
+      e.preventDefault();
+      const next=readForm(source);
+      source.closest('dialog').close();
+      commit(next);
+    });
+  }
+  $('open-filters').addEventListener('click',()=>{full(f);show($('filter-dialog'));});
+  $('clear-filters').addEventListener('click',()=>{
+    full(blank());
+    $('filter-body').scrollTop=0;
+  });
+  $('clear-range').addEventListener('click',()=>{
+    $('range-body').replaceChildren(amountFields(rangeKey,blank()));
+    preview(rangeForm);
+  });
+  for(const key of ranges) {
+    const b=button('','picker',()=>openRange(key),key);
+    b.append(el('span','range-long',rangeLabels[key]),el('span','range-short',rangeLabels[key]),icon('down'));
+    b.setAttribute('aria-haspopup','dialog');
+    rangeButtons.set(key,b);
+    $('ranges').append(b);
+  }
+  for(const k of quick) {
+    const chip=button(FEATURES[k],'chip',()=>toggle(k),k);
+    $('quick').append(chip);
+    chips.set(k,chip);
+  }
+  $('city').replaceChildren(...choice(cityNames,'','Alle Städte').children);
+  $('mood').replaceChildren(...choice(moods,'','Bewertung').children);
+  $('city').addEventListener('change',e=>locationChange(e.target.value));
+  $('mood').addEventListener('change',e=>commit({...f,mood:e.target.value}));
+  $('sort').addEventListener('change',e=>commit({...f,sort:e.target.value}));
+  $('search').addEventListener('input',e=>{
+    f.query=e.target.value;
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>commit(f),120);
+  });
+  f=fromUrl();
+  sync();
+  return {reset,sync,toUrl,fromUrl,
+    get current(){return f;},
+    restore(){ f=fromUrl(); sync(); },
+    clearMood(){ if (f.mood) commit({...f,mood:''}); },
+    group(comparison){ commit({...blank(),comparison}); },
+    results(){ return f.mood && !feedback.user() ? [] : selectListings(list,f,feedback.ratings); }};
+}

@@ -1,129 +1,541 @@
-import {STATUS,safeUrl,safeGoogleMapsEmbedUrl,validateData,selectListings,formatNumber,formatPrice,pricePeriod,formatDate,commentTerm} from './model.mjs?v=20261208-interactive-maps-3';
-const $=id=>document.getElementById(id);
-const state={listings:[],selected:new Set(),gallery:[],image:0};
-const filterParams=[['vergleich','comparison-group',''],['land','country',''],['search','search',''],['city','city',''],['status','status',''],['sort','sort','newest']];
-const config={repo:'Xripture/LeMeeLaPlace',repoId:'R_kgDOWE4NBg',category:'Announcements',categoryId:'DIC_kwDOWE4NBs4DMiBQ'};
-let toastTimer,closeExpandedMap=null;
-function el(tag,classes,text){const node=document.createElement(tag);if(classes)node.className=classes;if(text!==undefined)node.textContent=text;return node;}
-function link(text,url,classes='',external=false){const a=el('a',classes,text);a.href=safeUrl(url)||url.startsWith('?')&&url||'#sammlung';if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
-function button(text,classes,fn){const b=el('button',classes,text);b.type='button';b.addEventListener('click',fn);return b;}
-function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
-function openDialog(id){$(id).showModal();}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.open)));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
-function image(photo,classes=''){const img=el('img',classes);img.src=safeUrl(photo.src,{asset:true});img.alt=photo.alt;img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('div','image-placeholder','Bild nicht verfügbar')),{once:true});return img;}
-function detailHref(id){const params=new URLSearchParams(location.search);params.set('wohnung',id);params.delete('giscus');return `?${params}`;}
-function collectionHref(){const params=new URLSearchParams(location.search);params.delete('wohnung');params.delete('giscus');return `?${params}`;}
-function comparisonLink(l,classes='comparison-tag'){
-  const group=l.comparison;if(!group)return null;
-  const a=link(`${group.code} · ${group.label}`,`?vergleich=${encodeURIComponent(group.id)}#sammlung`,classes);
-  a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0){e.preventDefault();const u=new URL(location.href);u.search='';u.searchParams.set('vergleich',group.id);u.hash='sammlung';history.pushState({},'',u);route();$('sammlung').scrollIntoView();}});
+import {FEATURES,RATINGS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
+  pricePeriod,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261227-1';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261227-1';
+import {createFeedback,moodIcons} from './feedback.mjs?v=20261227-1';
+import {createFilters} from './filters.mjs?v=20261227-1';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261227-1';
+
+const detail=$('detail'), grid=$('listing-grid');
+const byId=new Map(), cards=new Map();
+const compareKey='lemeelaplace-compare';
+const selected=new Set();
+const viewKey='lemeelaplace-view';
+const initialTitle=document.title;
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
+let filters, feedback, currentId='', visibleIds, previousUser, afterClose=null;
+let originY=0, originElement=null, reopenCompare=false;
+const base = () => new URL(location.pathname,location.origin);
+const place = l => [displayCity(l.city),districtOf(l)].filter(Boolean).join(' · ');
+const amount = (l,value=l.price.amount) => formatPrice({...l,price:{...l.price,amount:value,qualifier:''}});
+const area = l => l.area==null ? 'Fläche offen' : formatNumber(l.area)+' m²';
+const rooms = l => l.rooms==null ? 'Zimmer offen' : formatNumber(l.rooms)+' Zimmer';
+
+function inline(glyph, text, classes='inline') {
+  const row=el('span',classes);
+  row.append(icon(glyph),text);
+  return row;
+}
+function price(l,value=l.price.amount) {
+  const node=el('span','price',amount(l,value));
+  if (value!=null) node.append(el('span','period',pricePeriod(l)));
+  if (l.price.qualifier) node.title=l.price.qualifier;
+  return node;
+}
+function bullets(items) {
+  const list=el('ul','bullets');
+  for(const item of items) {
+    const li=el('li');
+    li.append(item);
+    list.append(li);
+  }
+  return list;
+}
+function paragraphs(node,text) {
+  for (const line of (text||'').split(/\n\n+/).filter(Boolean)) node.append(el('p','',line));
+}
+function section(title,classes='') {
+  const block=el('section','block '+classes);
+  block.append(el('h3','',title));
+  return block;
+}
+function facts(l) {
+  const row=el('div','facts');
+  const size=inline('area',area(l));
+  size.title=l.areaLabel || 'Fläche laut Anzeige';
+  row.append(size,inline('rooms',rooms(l)));
+  return row;
+}
+function linkTo(l, classes='', title='') {
+  const a=el('a',classes,title);
+  a.href='?wohnung='+encodeURIComponent(l.id);
+  a.setAttribute('aria-label',l.title);
+  a.addEventListener('click',e=>{
+    if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || e.button!==0) return;
+    e.preventDefault();
+    openDetail(l);
+  });
   return a;
 }
-function updateFilterUrl(){const u=new URL(location.href);for(const [param,id,fallback]of filterParams){const value=$(id).value;if(value&&value!==fallback)u.searchParams.set(param,value);else u.searchParams.delete(param);}history.replaceState({},'',u);renderCollection();}
-function go(id){const u=new URL(location.href);u.searchParams.delete('wohnung');if(id)u.searchParams.set('wohnung',id);u.hash='';history.pushState({},'',u);route();window.scrollTo({top:0,behavior:'instant'});}
-function listingLink(l,text,classes=''){const a=link(text,detailHref(l.id),classes);a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0){e.preventDefault();go(l.id);}});return a;}
-function compareControl(l){const label=el('label','compare-toggle');const box=el('input');box.type='checkbox';box.checked=state.selected.has(l.id);box.dataset.compareId=l.id;box.setAttribute('aria-label',`${l.title} vergleichen`);box.addEventListener('change',()=>{if(box.checked&&state.selected.size>=3){box.checked=false;toast('Ihr könnt bis zu drei Wohnungen gleichzeitig vergleichen.');return;}if(box.checked)state.selected.add(l.id);else state.selected.delete(l.id);syncComparison();});label.append(box,document.createTextNode('Vergleichen'));return label;}
-function syncComparison(){document.querySelectorAll('[data-compare-id]').forEach(b=>b.checked=state.selected.has(b.dataset.compareId));$('compare-bar').hidden=state.selected.size===0;$('compare-count').textContent=`${state.selected.size} von 3 ausgewählt`;$('open-compare').disabled=state.selected.size<2;try{sessionStorage.setItem('lemeelaplace-compare',JSON.stringify([...state.selected]));}catch{/* Session storage may be unavailable. */}}
-function card(l){const item=el('article','card');const cover=listingLink(l,'','card-image-link');cover.setAttribute('aria-label',`${l.title} ansehen`);cover.append(l.photos.length?image(l.photos.find(p=>p.src===l.coverPhoto)||l.photos[0]):el('div','image-placeholder','⌂'),el('span','badge',STATUS[l.status]));const body=el('div','card-body');if(l.comparison)body.append(comparisonLink(l));body.append(el('p','card-location',[l.city,l.district].filter(Boolean).join(' · ')));const title=el('h3');title.append(listingLink(l,l.title));const price=el('div','price',formatPrice(l));price.append(el('small','',pricePeriod(l)));const facts=el('div','card-facts');facts.append(el('span','',l.area===null?'Fläche offen':`${formatNumber(l.area)} m²`),el('span','',l.rooms===null?'Zimmer offen':`${formatNumber(l.rooms)} Zimmer`));const foot=el('div','card-footer');foot.append(compareControl(l),listingLink(l,'Details ansehen'));body.append(title,price,facts,foot);item.append(cover,body);return item;}
-function renderCollection(){const filters={query:$('search').value,city:$('city').value,country:$('country').value,comparison:$('comparison-group').value,status:$('status').value,sort:$('sort').value};const visible=selectListings(state.listings,filters);$('listing-grid').replaceChildren(...visible.map(card));$('total-count').textContent=state.listings.length;$('empty-state').hidden=state.listings.length!==0;$('no-results').hidden=!state.listings.length||!!visible.length;$('results-note').textContent=state.listings.length?`${visible.length} von ${state.listings.length} Wohnungen${filters.sort==='price'?' · Nach Währung und Preiszeitraum gruppiert; keine Währungsumrechnung.':''}`:'Noch keine Wohnungen – hier beginnt unsere Sammlung.';}
-for(const id of ['search','city','country','comparison-group','status','sort'])$(id).addEventListener(id==='search'?'input':'change',updateFilterUrl);
-$('reset-filters').addEventListener('click',()=>{for(const id of ['search','city','country','comparison-group','status'])$(id).value='';$('sort').value='newest';updateFilterUrl();});
-function block(title){const s=el('section','detail-block');s.append(el('h2','',title));return s;}
-function locationView(l){
-  const section=block('Der Standort in echt.');
-  const view=l.mapsView;
-  if(view.status==='unavailable'){
-    section.append(el('p','small-note','Google-Maps-Ansicht fehlt: '+view.reason));
-    if(l.mapUrl)section.append(link('Standort auf der Karte öffnen',l.mapUrl,'button',true));
-    return section;
-  }
-  const label=view.kind==='satellite'?'Satellitenansicht':'Street View';
-  const figure=el('figure','location-view');
-  const preview=el('div','location-preview');
-  const toolbar=el('div','map-toolbar');
-  const fullscreenStatus=el('p','map-fullscreen-status');
-  fullscreenStatus.setAttribute('role','status');fullscreenStatus.hidden=true;
-  let expanded=false,inertBefore=[];
-  function closeExpansion(restoreFocus=true){
-    if(!expanded)return;
-    expanded=false;preview.classList.remove('is-expanded');
-    preview.removeAttribute('role');preview.removeAttribute('aria-modal');preview.removeAttribute('aria-label');
-    for(const [sibling,value]of inertBefore){if(value===null)sibling.removeAttribute('inert');else sibling.setAttribute('inert',value);}
-    inertBefore=[];document.removeEventListener('keydown',expandedKeydown);
-    if(closeExpandedMap===closeExpansion)closeExpandedMap=null;
-    fullscreenStatus.hidden=true;fullscreenButton.textContent='Karte im Vollbild';fullscreenButton.disabled=false;
-    if(restoreFocus&&fullscreenButton.isConnected)fullscreenButton.focus({preventScroll:true});
-  }
-  function expandedKeydown(event){
-    if(expanded&&event.key==='Escape'){event.preventDefault();event.stopPropagation();closeExpansion();}
-  }
-  function expandInPage(){
-    if(expanded||!preview.isConnected)return;
-    closeExpandedMap?.(false);
-    for(let current=preview;current.parentElement;current=current.parentElement){
-      for(const sibling of current.parentElement.children)if(sibling!==current){inertBefore.push([sibling,sibling.getAttribute('inert')]);sibling.setAttribute('inert','');}
-      if(current.parentElement===document.body)break;
-    }
-    expanded=true;closeExpandedMap=closeExpansion;preview.classList.add('is-expanded');
-    preview.setAttribute('role','dialog');preview.setAttribute('aria-modal','true');preview.setAttribute('aria-label','Vergrößerte Kartenansicht');
-    fullscreenStatus.textContent='Vergrößerte Kartenansicht';fullscreenStatus.hidden=false;
-    fullscreenButton.textContent='Vollbild schließen';fullscreenButton.disabled=false;
-    document.addEventListener('keydown',expandedKeydown);fullscreenButton.focus({preventScroll:true});
-  }
-  const supportsFullscreen=typeof preview.requestFullscreen==='function'&&typeof document.exitFullscreen==='function'&&document.fullscreenEnabled!==false;
-  const fullscreenButton=button('Karte im Vollbild','button small map-fullscreen-button',async()=>{
-    if(expanded){closeExpansion();return;}
-    fullscreenStatus.hidden=true;fullscreenButton.disabled=true;
-    try{
-      if(document.fullscreenElement===preview)await document.exitFullscreen();
-      else if(supportsFullscreen)await preview.requestFullscreen();
-      else expandInPage();
-    }catch{
-      if(document.fullscreenElement===preview){fullscreenStatus.textContent='Zum Verlassen des Vollbilds kannst du Esc drücken.';fullscreenStatus.hidden=false;}
-      else expandInPage();
-    }finally{fullscreenButton.disabled=false;}
-  });
-  preview.addEventListener('fullscreenchange',()=>{
-    fullscreenButton.textContent=expanded||document.fullscreenElement===preview?'Vollbild schließen':'Karte im Vollbild';
-    fullscreenButton.disabled=false;
-    if(fullscreenButton.isConnected)fullscreenButton.focus({preventScroll:true});
-  });
-  toolbar.append(el('span','map-kind',label),fullscreenButton);
-  const frame=el('iframe');
-  frame.src=safeGoogleMapsEmbedUrl(view.embedUrl);
-  frame.title='Interaktive '+label+' – '+view.address;
-  frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.tabIndex=0;frame.allowFullscreen=true;
-  preview.append(toolbar,fullscreenStatus,frame);
-  const caption=el('figcaption');
-  caption.append(el('strong','',view.address),el('span','small-note',view.locationPrecision==='building'?'Gebäudestandort':'Ungefähre Lage – '+(view.locationPrecision==='street'?'Straße':'Gegend')));
-  figure.append(preview,caption);
-  section.append(figure);
-  if(view.note)section.append(el('p','small-note',view.note));
-  section.append(el('p','small-note map-help','Die Karte lässt sich hier direkt verschieben und vergrößern.'),link('In Google Maps öffnen ↗',l.mapUrl,'button',true),el('p','small-note','Der Link öffnet einen neuen Tab. Standort geprüft am '+formatDate(view.verifiedAt)+'.'));
-  return section;
+function goGroup(l,fromDetail=false) {
+  const run=()=>{ filters.group(l.comparison.id); window.scrollTo({top:0,behavior:'instant'}); };
+  if (fromDetail) { afterClose=run; detail.close(); }
+  else run();
 }
-function paragraphs(parent,text){for(const p of (text||'Noch nicht recherchiert.').split(/\n\n+/))parent.append(el('p','',p));}
-function bulletList(items){const list=el('ul','bullet-list');items.forEach(v=>list.append(el('li','',v)));return list;}
-function mountComments(target,id){target.replaceChildren();const script=document.createElement('script');script.src='https://giscus.app/client.js';const attrs={'repo':config.repo,'repo-id':config.repoId,'category':config.category,'category-id':config.categoryId,'mapping':'specific','term':commentTerm(id),'strict':'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top','theme':'light','lang':'de'};for(const [k,v]of Object.entries(attrs))script.setAttribute('data-'+k,v);script.crossOrigin='anonymous';script.async=true;script.addEventListener('error',()=>{target.append(el('p','error','Kommentare konnten nicht geladen werden. Nutzt den Link zu GitHub oder versucht es später erneut.'));});target.classList.add('giscus');target.append(script);}
-$('load-board').addEventListener('click',()=>{mountComments($('board-comments'));$('load-board').hidden=true;});
-function gallery(photos,coverPhoto){const g=el('div',`gallery${photos.length===1?' single':''}`);if(!photos.length){g.classList.add('single');g.append(el('div','image-placeholder','Noch keine Bilder gespeichert'));return g;}const coverIndex=Math.max(0,photos.findIndex(p=>p.src===coverPhoto));const preview=[coverIndex,...photos.map((_,i)=>i).filter(i=>i!==coverIndex)].slice(0,5);preview.forEach((i,position)=>{const p=photos[i];const b=button('','',()=>showGallery(photos,i));b.setAttribute('aria-label',`Bild ${i+1}: ${p.alt}`);b.append(image(p));if(position===0)b.append(el('span','gallery-label',`${photos.length} ${photos.length===1?'Bild':'Bilder'} ansehen`));g.append(b);});return g;}
-function showGallery(photos,index){state.gallery=photos;state.image=index;renderImage();openDialog('lightbox');}
-function renderImage(){const p=state.gallery[state.image];$('large-image').src=safeUrl(p.src,{asset:true});$('large-image').alt=p.alt;$('image-counter').textContent=`${state.image+1} / ${state.gallery.length}`;$('image-caption').replaceChildren(document.createTextNode(`${p.caption||p.alt} · ${p.credit} · `),link('Bildquelle',p.sourceUrl,'',true));if(p.originalImageUrl)$('image-caption').append(document.createTextNode(' · '),link('Originaldatei',p.originalImageUrl,'',true));$('previous-image').disabled=state.gallery.length<2;$('next-image').disabled=state.gallery.length<2;}
-function moveImage(delta){state.image=(state.image+delta+state.gallery.length)%state.gallery.length;renderImage();}
-$('previous-image').addEventListener('click',()=>moveImage(-1));$('next-image').addEventListener('click',()=>moveImage(1));$('lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();moveImage(-1);}if(e.key==='ArrowRight'){e.preventDefault();moveImage(1);}});
-function renderDetail(l){const d=$('detail');d.replaceChildren();const back=link('‹ Zur Sammlung',collectionHref(),'back-link');back.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0){e.preventDefault();go();}});d.append(back);if(!l){d.append(el('h1','','Diese Wohnung ist nicht in der Sammlung.'),el('p','','Vielleicht wurde der Link geändert. In der Übersicht findet ihr alle gespeicherten Wohnungen.'));return;}document.title=`${l.title} · LeMeeLaPlace`;const head=el('div','detail-head');const intro=el('div');if(l.comparison)intro.append(comparisonLink(l,'comparison-tag detail-comparison'));intro.append(el('span','badge',STATUS[l.status]),el('h1','',l.title),el('p','',[l.district,l.city,l.country].filter(Boolean).join(' · ')));const pr=el('div','detail-price');const price=el('p','price',formatPrice(l));price.append(el('small','',pricePeriod(l)));pr.append(price,compareControl(l));head.append(intro,pr);d.append(head,gallery(l.photos,l.coverPhoto));const columns=el('div','detail-columns');const content=el('div');const description=block('Ein erster Eindruck.');paragraphs(description,l.summary);if(l.description)paragraphs(description,l.description);const tags=el('div','tags');l.features.forEach(f=>tags.append(el('span','',f)));description.append(tags);if(l.originalDescription){const details=el('details');details.append(el('summary','','Originalbeschreibung der Anzeige'),el('div','original',l.originalDescription));description.append(details);}content.append(description,locationView(l));
-  const area=block('Und das Leben drumherum?');paragraphs(area,l.neighborhood.summary);if(l.neighborhood.highlights.length)area.append(bulletList(l.neighborhood.highlights));if(l.neighborhood.photos.length){const photos=el('div','area-photos');l.neighborhood.photos.forEach((p,i)=>{const f=el('figure');const b=button('','',()=>showGallery(l.neighborhood.photos,i));b.setAttribute('aria-label',p.alt);b.append(image(p));f.append(b,el('figcaption','',p.caption||p.alt));photos.append(f);});area.append(photos);}if(l.neighborhood.sources.length){area.append(el('p','small-note','Quellen zur Gegend'));const ul=el('ul','source-list');l.neighborhood.sources.forEach(s=>{const li=el('li');li.append(link(s.title,s.url,'',true));ul.append(li);});area.append(ul);}content.append(area);
-  if(l.openQuestions.length){const q=block('Das möchten wir noch wissen.');q.append(bulletList(l.openQuestions));content.append(q);}
-  const aside=el('aside');const facts=el('dl','facts');const pairs=[['Wohnungs-ID',l.id],...(l.comparison?[['Vergleichskennung',l.comparison.code],['Vergleich',l.comparison.label]]:[]),[l.areaLabel||'Fläche laut Anzeige',l.area===null?'Nicht angegeben':`${formatNumber(l.area)} m²`],['Zimmer',formatNumber(l.rooms)],['Angebot',l.type==='rent'?'Zur Miete':'Zum Kauf'],['Preisangabe',l.price.note||'Weitere Kosten offen']];pairs.forEach(([k,v])=>{const wrap=el('div');wrap.append(el('dt','',k),el('dd','',v));facts.append(wrap);});aside.append(facts,link('Originalanzeige öffnen',l.source.url,'button primary',true),el('p','small-note',`Quelle: ${l.source.name}\nGespeichert: ${formatDate(l.addedAt)} · Stand: ${formatDate(l.checkedAt)}. Verfügbarkeit und Preis können sich geändert haben.`));const fb=el('section','feedback-box detail-feedback');fb.append(el('h3','','Was denken wir?'),el('p','','Passt die Wohnung zu uns? Teilt eure Eindrücke, Fragen und Reaktionen.'),el('p','privacy-note','Öffentlich · Mit eurem eigenen GitHub-Konto kommentieren.'));const comments=el('div');const load=button('Kommentare & Reaktionen öffnen','button',()=>{mountComments(comments,l.id);load.hidden=true;});fb.append(load,comments,link('Diskussionen auf GitHub',`https://github.com/${config.repo}/discussions`,'small-link',true));aside.append(fb);columns.append(content,aside);d.append(columns);}
-function route(){closeExpandedMap?.(false);const params=new URLSearchParams(location.search);for(const [param,controlId,fallback]of filterParams)$(controlId).value=params.get(param)||fallback;const id=params.get('wohnung');$('home').hidden=!!id;$('detail').hidden=!id;if(id){$('board-comments').replaceChildren();$('board-comments').classList.remove('giscus');$('load-board').hidden=false;renderDetail(state.listings.find(l=>l.id===id));}else{document.title='LeMeeLaPlace · Unser nächstes Zuhause';$('detail').replaceChildren();renderCollection();}syncComparison();}
-window.addEventListener('popstate',route);
-document.querySelectorAll('[data-home]').forEach(a=>a.addEventListener('click',e=>{if(!$('detail').hidden){e.preventDefault();go();location.hash=a.hash;}}));
-async function load(){try{const response=await fetch('data/listings.json',{cache:'no-cache'});if(!response.ok)throw Error(`HTTP ${response.status}`);const data=await response.json();const problems=validateData(data);if(problems.length)throw Error(problems.join('; '));state.listings=data.listings;$('load-error').hidden=true;$('listing-grid').hidden=false;$('city').replaceChildren(new Option('Alle Orte',''),...[...new Set(state.listings.map(l=>l.city))].sort((a,b)=>a.localeCompare(b,'de')).map(c=>new Option(c,c)));$('country').replaceChildren(new Option('Alle Länder',''),...[...new Set(state.listings.map(l=>l.country))].sort((a,b)=>a.localeCompare(b,'de')).map(c=>new Option(c,c)));const groups=new Map(state.listings.filter(l=>l.comparison).map(l=>[l.comparison.id,l.comparison.label]));$('comparison-group').replaceChildren(new Option('Alle Vergleiche',''),...[...groups].map(([id,label])=>new Option(label,id)));try{const selected=JSON.parse(sessionStorage.getItem('lemeelaplace-compare')||'[]');state.selected=new Set(Array.isArray(selected)?selected.filter(id=>state.listings.some(l=>l.id===id)).slice(0,3):[]);}catch{state.selected.clear();}renderCollection();route();if(new URLSearchParams(location.search).has('giscus')){const detailId=new URLSearchParams(location.search).get('wohnung');if(detailId){$('detail').querySelector('.detail-feedback button')?.click();}else $('load-board').click();}}catch(error){console.error('Sammlung konnte nicht geladen werden:',error);$('load-error').hidden=false;$('home').hidden=false;$('detail').hidden=true;$('empty-state').hidden=true;$('no-results').hidden=true;$('listing-grid').hidden=true;$('results-note').textContent='Die Sammlung ist momentan nicht verfügbar.';}}
-$('retry').addEventListener('click',load);
-$('clear-compare').addEventListener('click',()=>{state.selected.clear();syncComparison();});
-$('open-compare').addEventListener('click',()=>{const list=state.listings.filter(l=>state.selected.has(l.id));if(list.length<2)return;const table=el('table','comparison-table');const head=el('thead');const hr=el('tr');hr.append(el('th','','Wohnung'));list.forEach(l=>{const th=el('th');th.scope='col';th.append(listingLink(l,l.title));th.querySelector('a').addEventListener('click',()=>$('compare-dialog').close());hr.append(th);});head.append(hr);table.append(head);const rows=[['Kennung',l=>l.comparison?.code||l.id],['Vergleich',l=>l.comparison?.label||'Einzeln hinzugefügt'],['Ort',l=>[l.city,l.district].filter(Boolean).join(' · ')],['Preis',l=>formatPrice(l)+pricePeriod(l)],['Preisdetails',l=>l.price.note||'Offen'],['Fläche laut Anzeige',l=>l.area===null?'Offen':`${formatNumber(l.area)} m²`],['Zimmer',l=>formatNumber(l.rooms)],['Status',l=>STATUS[l.status]],['Ausstattung',l=>l.features.join(', ')||'Offen'],['Offene Fragen',l=>l.openQuestions.join(' · ')||'Keine notiert'],['Zuletzt geprüft',l=>formatDate(l.checkedAt)]];const body=el('tbody');rows.forEach(([label,fn])=>{const tr=el('tr');const th=el('th','',label);th.scope='row';tr.append(th);list.forEach(l=>tr.append(el('td','',fn(l))));body.append(tr);});table.append(body);const scroll=el('div','comparison-scroll');scroll.append(table);$('comparison').replaceChildren(scroll,el('p','small-note','Preise bleiben in ihrer Originalwährung. Nebenkosten und Zeiträume bitte beachten. Die Vergleichsauswahl wird nur für diese Browsersitzung gespeichert.'));openDialog('compare-dialog');});
-$('add-form').addEventListener('submit',e=>{e.preventDefault();const url=safeUrl($('listing-url').value.trim());if(!url){toast('Bitte einen gültigen HTTPS-Link zur Anzeige eingeben.');return;}const note=$('listing-note').value.trim();$('prompt-text').value=`Bitte füge diese Wohnung zu LeMeeLaPlace hinzu:\n${url}\n\nRepository: https://github.com/Xripture/LeMeeLaPlace\nLies zuerst AGENTS.md und docs/DATA_FORMAT.md. Sichere die zugänglichen Eckdaten, beschreibe die Wohnung und recherchiere die Gegend mit Quellen. Archiviere alle zugänglichen Anzeigenfotos mit Bildnachweisen. Ergänze immer eine interaktive Google-Maps-Satellitenansicht oder Street View des geprüften Standorts samt Adresse. Die eingebettete Karte muss direkt verschiebbar und zoombar bleiben; ein separater Link öffnet den passenden Google-Maps-Eintrag in einem neuen Tab. Halte Quellen und eventuelle Standortunsicherheit fest. Weitere Ortsfotos sind ergänzend. Kennzeichne fehlende Angaben. Ergänze data/listings.json, prüfe die Daten und veröffentliche die Änderung. Bestehende Einträge und Kommentare erhalten.${note?'\n\nUnsere Notiz: '+note:''}`;$('prompt-result').hidden=false;$('prompt-text').focus();});
-$('copy-prompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt-text').value);toast('Kopiert. Jetzt in euren Chat einfügen.');}catch{$('prompt-text').focus();$('prompt-text').select();toast('Bitte den markierten Auftrag manuell kopieren.');}});
-load();
+function compareButton(l, full=false) {
+  const b=button('','compare-btn'+(full?' btn secondary compact':''),()=>toggleCompare(l),'compare');
+  if (full) b.append(el('span','','Vergleichen'));
+  b.dataset.compareId=l.id;
+  return b;
+}
+function toggleCompare(l) {
+  if (selected.has(l.id)) selected.delete(l.id);
+  else {
+    if (selected.size>=3) { toast('Es sind schon drei Wohnungen im Vergleich.'); return; }
+    selected.add(l.id);
+    if (!detail.open && !$('compare').open) toast('Zum Vergleich hinzugefügt · '+selected.size+' von 3');
+  }
+  syncComparison();
+  if ($('compare').open) renderComparison();
+}
+function syncComparison() {
+  for (const b of document.querySelectorAll('[data-compare-id]')) {
+    const id=b.dataset.compareId, checked=selected.has(id);
+    label(b,(checked?'Aus Vergleich entfernen':'Vergleichen')+' · '+byId.get(id).title);
+    b.setAttribute('aria-pressed',String(checked));
+    if (b.querySelector('span')) b.querySelector('span').textContent=checked?'Im Vergleich':'Vergleichen';
+  }
+  $('compare-count').hidden=!selected.size;
+  $('compare-count').textContent=selected.size;
+  save(compareKey,[...selected],'sessionStorage');
+}
+function renderComparison() {
+  const root=$('comparison');
+  root.replaceChildren();
+  const list=[...selected].map(id=>byId.get(id));
+  if(list.length<2) {
+    const help=el('div','compare-help');
+    help.append(icon('compare'),el('p','',list.length?'Wähle noch mindestens eine Wohnung aus.':'Wähle mit diesem Symbol zwei oder drei Wohnungen aus, um ihre Ausstattung direkt zu vergleichen.'),
+      button('Zur Sammlung','btn secondary compact',()=>$('compare').close()));
+    root.append(help);
+    if(!list.length) return;
+  }
+  const table=el('table','compare-table');
+  table.dataset.columns=list.length;
+  const tr=el('tr');
+  tr.append(el('th','',list.length+' von 3'));
+  for(const l of list) {
+    const th=el('th');
+    th.scope='col';
+    const a=linkTo(l,'compare-card');
+    a.append(image(l.photos[coverIndex(l)]),el('span','',[l.comparison?.code,l.title].filter(Boolean).join(' · ')));
+    th.append(a,button('Entfernen','text-action small',()=>toggleCompare(l),'close'));
+    tr.append(th);
+  }
+  table.append(tr);
+  const fields = [
+    ['Standort',place],['Preis',l=>amount(l)+(l.price.amount!=null?pricePeriod(l):'')+(l.price.qualifier?' · '+l.price.qualifier:'')],
+    ['Fläche',area],['Zimmer',rooms],['Schlafzimmer',l=>l.bedrooms ?? '–'],
+    ['Bewertung',l=>RATINGS[feedback.ratings.get(l.id)?.rating] || '–'],
+    ['Preis pro m²',l=>l.area && l.price.amount!=null ? formatNumber(l.price.amount/l.area)+' '+l.price.currency : '–'],
+    ['Bilder',l=>button(l.photos.length+' Fotos','text-action',()=>openGrid(l.photos),'camera')],
+  ];
+  for (const key of ['whirlpool','large','tub','duplex','office','desks','terrace','sea','pool','gym','sauna']) {
+    if (list.some(l=>indexListing(l).features.has(key))) fields.push([FEATURES[key],l=>indexListing(l).features.has(key) ? inline('check','Ja','inline green') : '–']);
+  }
+  fields.push(['Ausstattung',l=>bullets(l.features)],['Preisdetails',l=>l.price.note||'–'],
+    ['Quelle',l=>external(l.source.name,l.source.url)]);
+  if (list.some(l=>l.alternativeSources?.length)) fields.push(['Weitere Angebote',l=>
+    l.alternativeSources?.length ? bullets(l.alternativeSources.map(s=>external(s.title,s.url))) : '–']);
+  for (const [name,fn] of fields) {
+    const row=el('tr'), key=el('th','',name);
+    key.scope='row';
+    row.append(key);
+    for (const l of list) {
+      const cell=el('td');
+      cell.append(fn(l));
+      row.append(cell);
+    }
+    table.append(row);
+  }
+  root.append(el('p','small muted','Ein Strich bedeutet, dass die Angabe fehlt. Preise pro m² beziehen sich auf die Hauptanzeige.'));
+  if(list.length===3) root.append(el('p','compare-tip small muted','Seitlich wischen, um alle drei Wohnungen zu sehen.'));
+  root.append(table);
+}
+
+function setView(view) {
+  grid.className=view==='list'?'list':'grid';
+  for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===grid.className));
+  save(viewKey,grid.className);
+}
+function createCard(l,eager) {
+  const card=el('article','card');
+  const media=cardMedia(l,linkTo(l,'cover'),eager);
+  const rate=iconButton('Bewerten · '+l.title,'heart',()=>feedback.openRating(l),'round rate');
+  const status=button('','status',()=>feedback.openRating(l));
+  media.append(rate,status);
+  if(l.status!=='new') media.append(el('span','listing-status',STATUS[l.status]));
+  const body=el('div','card-body');
+  const first=el('div','card-top');
+  const tools=el('div','actions');
+  const count=button('','comment-count',()=>openDetail(l,true));
+  count.hidden=true;
+  tools.append(count,compareButton(l));
+  const value=filteredPrice(l,filters.current);
+  first.append(price(l,value),tools);
+  const title=el('h2','card-title');
+  title.append(linkTo(l,'',l.title));
+  title.title=l.title;
+  const location=el('div','place');
+  location.append(inline('pin',place(l)));
+  if(l.comparison) {
+    const id = button(l.comparison.code,'code',()=>goGroup(l));
+    id.title=l.comparison.label;
+    id.setAttribute('aria-label',l.comparison.code+' · Gruppe anzeigen');
+    location.append(id);
+  }
+  const line=facts(l);
+  const tags=el('div','card-tags');
+  const available=indexListing(l).features;
+  for(const name of ['whirlpool','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
+    if (!available.has(name) || (name==='tub' && available.has('whirlpool')) ||
+        (name==='office' && (available.has('study')||available.has('desks')))) continue;
+    const tag=el('span','tag',name==='whirlpool' && available.has('large')?'Großer Whirlpool':FEATURES[name]);
+    tags.append(tag);
+    if (tags.children.length===2) break;
+  }
+  body.append(first,location,title,line);
+  const note=value!==l.price.amount ? 'Zweitangebot · Hauptanzeige '+amount(l) : l.price.qualifier;
+  if (note) body.append(el('p','qualifier small',note));
+  body.append(tags);
+  card.append(media,body);
+  card.addEventListener('click',e=>{
+    if (!e.target.closest('button,a') && !window.getSelection()?.toString()) openDetail(l);
+  });
+  const entry={card,rate,status,count,value};
+  cards.set(l.id,entry);
+  updateCard(l,entry);
+  return card;
+}
+function updateCard(l,{rate,status,count}) {
+  const rating=feedback.ratings.get(l.id)?.rating;
+  const total=feedback.counts.get(l.id)||0;
+  if(rate.dataset.value!==(rating||'')) {
+    rate.dataset.value=rating||'';
+    rate.replaceChildren(icon(moodIcons[rating]||'heart'));
+    label(rate,(RATINGS[rating]||'Bewerten')+' · '+l.title);
+    status.hidden=!rating;
+    status.className='status '+(rating||'');
+    status.textContent=RATINGS[rating]||'';
+  }
+  if(count.dataset.value!==String(total)) {
+    count.dataset.value=total;
+    count.hidden=!total;
+    if (total) label(count,total+(total===1?' Kommentar':' Kommentare')+' öffnen').replaceChildren(icon('chat'),String(total));
+  }
+}
+function feedbackChanged() {
+  if (!filters) return;
+  const name=feedback.user();
+  if (name!==previousUser) {
+    if (!name && previousUser) filters.clearMood();
+    previousUser=name;
+    filters.sync();
+  }
+  for(const [id,entry] of cards) updateCard(byId.get(id),entry);
+  for (const box of document.querySelectorAll('[data-rate]')) {
+    feedback.updateRatingBox(box,byId.get(box.dataset.rate),!!box.closest('#rating-dialog'));
+  }
+  if (currentId && $('jump-comments')) {
+    const n=feedback.counts.get(currentId)||0;
+    $('jump-comments').replaceChildren(icon('chat'),el('span','',n ? 'Kommentare ('+n+')' : 'Kommentare'));
+  }
+  if (filters.current.mood && !detail.open) renderCollection();
+}
+function renderCollection() {
+  const list=filters.results();
+  const locked=filters.current.mood && !feedback.user();
+  const ids=locked ? 'login' : list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
+  if (visibleIds===ids) return;
+  visibleIds=ids;
+  const total=byId.size;
+  $('results').textContent=locked?'–':list.length;
+  $('results').setAttribute('aria-label',locked?'Anmeldung erforderlich':list.length+' von '+total+' Wohnungen');
+  const empty=$('empty');
+  empty.hidden=!!list.length;
+  if (locked) {
+    empty.replaceChildren(icon('user'),el('h2','','Eure Bewertungen'),
+      el('p','muted','Melde dich an, um nach eurer gemeinsamen Bewertung zu filtern.'),
+      button('Anmelden','btn primary',()=>feedback.requireLogin(renderCollection),'user'),
+      button('Ohne Bewertung filtern','text-action',filters.clearMood));
+  } else if(!list.length) {
+    empty.replaceChildren(icon('search'),el('h2','',total?'Keine passenden Wohnungen':'Noch keine Wohnungen'),
+      el('p','muted',total?'Versuche es mit weniger Filtern oder einem anderen Suchbegriff.':'Füge eine Anzeige hinzu, um loszulegen.'),
+      total?button('Filter zurücksetzen','btn secondary',filters.reset,'reset'):button('Wohnung hinzufügen','btn primary',()=>show($('add')),'plus'));
+  }
+  grid.replaceChildren(...list.map((l,i)=>{
+    const entry=cards.get(l.id);
+    return entry && entry.value===filteredPrice(l,filters.current) ? entry.card : createCard(l,i<4);
+  }));
+  syncComparison();
+}
+
+function mapFrame(l,expanded=false) {
+  const view=l.mapsView;
+  const frame=el('iframe','satellite');
+  frame.title=(view.kind==='streetview'?'Street View':'Satellitenbild')+' · '+view.address;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.loading=expanded?'eager':'lazy';
+  frame.allowFullscreen=true;
+  frame.src=safeGoogleMapsEmbedUrl(view.embedUrl);
+  return frame;
+}
+function mapBlock(l) {
+  const block=section('Lage & Umgebung','location');
+  const v=l.mapsView;
+  if (v.status==='available' && safeGoogleMapsEmbedUrl(v.embedUrl)) {
+    const precision={building:'Gebäude',street:'Ungefährer Standort · Straße',neighborhood:'Ungefährer Standort · Viertel'};
+    const actions=el('div','map-actions');
+    const title=inline('pin',v.address);
+    block.append(title,el('p','muted small',precision[v.locationPrecision]+' · geprüft am '+formatDate(v.verifiedAt)));
+    if (v.note) block.append(el('p','muted small',v.note));
+    const expand=button('Karte vergrößern','text-action',()=>{
+      $('map-title').textContent=v.address;
+      $('map-display').replaceChildren(mapFrame(l,true),external('In Google Maps öffnen',safeGoogleMapsUrl(l.mapUrl),'text-action'));
+      show($('map'));
+    },'expand');
+    actions.append(expand,external('Google Maps',safeGoogleMapsUrl(l.mapUrl),'text-action'));
+    block.append(mapFrame(l),actions);
+  } else {
+    block.append(el('p','muted',v.reason||'Keine Karte verfügbar.'));
+    if (safeGoogleMapsUrl(l.mapUrl)) block.append(external('Google Maps',l.mapUrl));
+  }
+  const a=l.neighborhood;
+  paragraphs(block,a.summary);
+  if (a.highlights.length) block.append(bullets(a.highlights));
+  if (a.photos.length) block.append(button('Bilder aus der Umgebung','btn secondary',()=>openGrid(a.photos,'Umgebung'),'camera'));
+  if (a.sources.length) {
+    const sources=el('details','sources');
+    sources.append(el('summary','','Quellen zur Umgebung'));
+    for (const item of a.sources) sources.append(external(item.title,item.url));
+    block.append(sources);
+  }
+  return block;
+}
+async function copyLink(l) {
+  const url=base();
+  url.searchParams.set('wohnung',l.id);
+  try { await navigator.clipboard.writeText(url.href); toast('Wohnungslink kopiert'); }
+  catch {
+    const field=el('input','copy-fallback');
+    field.readOnly=true;
+    field.value=url.href;
+    field.setAttribute('aria-label','Wohnungslink zum Kopieren');
+    detail.querySelector('.scroll').prepend(field);
+    field.focus();
+    field.select();
+    field.addEventListener('blur',()=>field.remove(),{once:true});
+  }
+}
+
+function listingInfo(l) {
+  const info=section('Zur Wohnung','description');
+  paragraphs(info,l.summary);
+  const features=indexListing(l).features;
+  if (features.has('whirlpool') || features.has('tub')) {
+    const i=spaPhoto(l);
+    if(i>=0) info.append(button((features.has('whirlpool')?'Whirlpool':'Badewanne')+' ansehen · Bild '+(i+1),
+      'btn subtle compact',()=>openLarge(l.photos,i),features.has('whirlpool')?'whirlpool':'tub'));
+  }
+  if (l.description && l.description!==l.summary) paragraphs(info,l.description);
+  if (l.features.length) {
+    const list=el('ul','feature-list');
+    for (const feature of l.features) {
+      const item=el('li');
+      item.append(icon('check'),feature);
+      list.append(item);
+    }
+    info.append(el('h3','','Ausstattung'),list);
+  }
+  if (l.originalDescription) {
+    const d=el('details','sources');
+    d.append(el('summary','','Originalbeschreibung'),el('p','',l.originalDescription));
+    info.append(d);
+  }
+  return info;
+}
+function listingSource(l) {
+  const box=el('div','source-box');
+  box.append(price(l),facts(l),el('p','small muted',[l.bedrooms!=null?l.bedrooms+' Schlafzimmer':'',l.areaLabel||'Fläche laut Anzeige'].filter(Boolean).join(' · ')));
+  if (l.price.qualifier) box.append(el('strong','small',l.price.qualifier));
+  if (l.price.note) box.append(el('p','small',l.price.note));
+  box.append(external('Originalanzeige',l.source.url,'btn primary'));
+  for (const s of l.alternativeSources||[]) box.append(external(s.title,s.url,'small alternative'));
+  box.append(el('p','small muted',l.source.name+' · Stand '+formatDate(l.checkedAt)));
+  return box;
+}
+function renderDetail(l) {
+  currentId=l.id;
+  originY=window.scrollY;
+  originElement=document.activeElement;
+  document.title=l.title+' · LeMeeLaPlace';
+  const header=el('div','modal-head detail-head');
+  const loc=el('div','inline');
+  if (l.comparison) loc.append(button(l.comparison.code,'code',()=>goGroup(l,true)));
+  loc.append(inline('pin',place(l)));
+  const actions=el('div','actions');
+  const comments=section('Kommentare & Reaktionen','feedback-block');
+  const target=el('div');
+  comments.append(target);
+  const jump=button('','btn compact quiet',()=>comments.scrollIntoView({block:'start',behavior:smooth()}));
+  jump.id='jump-comments';
+  jump.setAttribute('aria-label','Zu den Kommentaren');
+  const total=feedback.counts.get(currentId);
+  jump.append(icon('chat'),el('span','',total?'Kommentare ('+total+')':'Kommentare'));
+  actions.append(jump,compareButton(l,true),iconButton('Link kopieren','link',()=>copyLink(l)),closeButton(detail,'Wohnung schließen'));
+  header.append(loc,actions);
+  const content=el('div','scroll detail-scroll');
+  const title=el('h2','',l.title);
+  title.id='detail-title';
+  const intro=el('div','intro');
+  intro.append(title,el('p','muted',[l.district,displayCity(l.city),l.country].filter(Boolean).join(', ')));
+  if (l.status!=='new') intro.append(el('span','tag',STATUS[l.status]));
+  const columns=el('div','columns');
+  const left=el('div','details-copy');
+  const right=el('aside');
+  const rating=section('Unsere Bewertung','detail-rating');
+  rating.append(feedback.ratingControls(l));
+  left.append(listingInfo(l),mapBlock(l));
+  if (l.openQuestions.length) {
+    const questions=section('Offene Fragen');
+    questions.append(bullets(l.openQuestions));
+    left.append(questions);
+  }
+  const meta=el('div','more-data small muted');
+  if (l.comparison) meta.append(button(l.comparison.label,'text-action',()=>goGroup(l,true)));
+  meta.append(el('p','','Gespeichert am '+formatDate(l.addedAt)+' · '+l.id));
+  left.append(meta);
+  right.append(listingSource(l),rating,comments);
+  columns.append(left,right);
+  content.append(intro,collage(l),columns);
+  detail.replaceChildren(header,content);
+  syncComparison();
+  show(detail);
+  feedback.mount(l.id,target);
+}
+function openDetail(l,jump=false) {
+  if (detail.open) return;
+  reopenCompare=$('compare').open;
+  if (reopenCompare) $('compare').close();
+  const url=filters.toUrl(base());
+  url.searchParams.set('wohnung',l.id);
+  history.pushState({fromGrid:true},'',url);
+  renderDetail(l);
+  if(jump) detail.querySelector('.feedback-block').scrollIntoView({block:'start'});
+}
+function clearDetail() {
+  if (!currentId) return;
+  const id=currentId;
+  currentId='';
+  feedback.unmount(id);
+  detail.replaceChildren();
+  document.title=initialTitle;
+  if (originElement?.isConnected) originElement.focus({preventScroll:true});
+  window.scrollTo({top:originY,behavior:'instant'});
+}
+function backToCollection() {
+  if (afterClose) {
+    const next=afterClose;
+    afterClose=null;
+    next();
+  } else if (reopenCompare) {
+    renderComparison();
+    show($('compare'));
+  } else if (filters.current.mood) renderCollection();
+  reopenCompare=false;
+}
+function route() {
+  const params=new URLSearchParams(location.search);
+  const id=params.get('wohnung');
+  if (currentId && currentId!==id) {
+    for (const d of document.querySelectorAll('dialog[open]:not(#detail)')) d.close();
+    detail.close();
+    clearDetail();
+  }
+  filters.restore();
+  renderCollection();
+  if (id && byId.has(id)) {
+    if (!currentId) renderDetail(byId.get(id));
+  } else {
+    if (id) {
+      toast('Diese Wohnung ist nicht in der Sammlung.');
+      history.replaceState({},'',filters.toUrl(base()));
+    }
+    backToCollection();
+    if (location.hash==='#austausch' && !$('board').open) openBoard();
+  }
+}
+detail.addEventListener('close',()=>{
+  if (!currentId || detail.open) return;
+  clearDetail();
+  if (history.state?.fromGrid) history.back();
+  else {
+    history.replaceState({},'',filters.toUrl(base()));
+    backToCollection();
+  }
+});
+function openBoard() {
+  show($('board'));
+  feedback.mount('board',$('board-body'));
+}
+function setupActions() {
+  $('open-board').addEventListener('click',openBoard);
+  $('board').addEventListener('close',()=>{
+    feedback.unmount('board');
+    $('board-body').replaceChildren();
+    if (location.hash==='#austausch') history.replaceState({},'',filters.toUrl(base()));
+  });
+  $('map').addEventListener('close',()=>$('map-display').replaceChildren());
+  $('open-compare').addEventListener('click',()=>{renderComparison();show($('compare'));});
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  $('open-add').addEventListener('click',()=>show($('add')));
+  $('add-form').addEventListener('input',()=>{$('prompt-result').hidden=true;});
+  $('add-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const url=safeUrl($('listing-url').value.trim());
+    if (!url) { toast('Bitte einen gültigen HTTPS-Link eingeben.'); return; }
+    const note=$('listing-note').value.trim();
+    $('prompt-text').value=[
+      'Bitte füge diese Wohnung zu LeMeeLaPlace hinzu.',url,'',
+      'Öffne https://github.com/Xripture/LeMeeLaPlace und lies AGENTS.md sowie docs/DATA_FORMAT.md.',
+      'Prüfe die Anzeige, die Ausstattung und die Umgebung. Archiviere alle verfügbaren Fotos mit Bildnachweisen und prüfe jedes Foto.',
+      'Ergänze eine verschiebbare und zoombare Google-Maps-Satellitenansicht oder Street View des geprüften Standorts sowie den direkten Link in einem neuen Tab.',
+      'Belege Quellen, benenne Unsicherheiten und erhalte alle bisherigen Einträge, IDs und Kommentare. Prüfe und veröffentliche die Änderung.',
+      note?'\nUnsere Notiz\n'+note:'',
+    ].join('\n');
+    $('prompt-result').hidden=false;
+    $('prompt-text').focus();
+  });
+  $('copy-prompt').addEventListener('click',async()=>{
+    try { await navigator.clipboard.writeText($('prompt-text').value); toast('Kopiert. Jetzt im Chat einfügen.'); }
+    catch { $('prompt-text').select(); toast('Bitte den markierten Auftrag kopieren.'); }
+  });
+  $('to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:smooth()}));
+  window.addEventListener('scroll',()=>{ $('to-top').hidden=window.scrollY<800; },{passive:true});
+  window.addEventListener('popstate',route);
+}
+
+async function load() {
+  setupUI();
+  setupPhotos();
+  const response=await fetch('data/listings.json',{cache:'no-cache'});
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const errors=validateData(data);
+  if (errors.length) throw new Error(errors.join('\n'));
+  for(const l of data.listings) byId.set(l.id,l);
+  const restored=read(compareKey,[],'sessionStorage');
+  if(Array.isArray(restored)) for(const id of restored) if(byId.has(id) && selected.size<3) selected.add(id);
+  feedback=createFeedback(feedbackChanged);
+  filters=createFilters(data.listings,feedback,renderCollection);
+  setupActions();
+  setView(read(viewKey,'grid'));
+  $('loading').hidden=true;
+  route();
+  if(!currentId && !$('board').open) feedback.refresh();
+}
+load().catch(error=>{
+  console.error('Sammlung konnte nicht geladen werden',error);
+  $('loading').hidden=true;
+  $('empty').hidden=false;
+  $('empty').replaceChildren(el('h2','','Sammlung konnte nicht geladen werden'),button('Erneut versuchen','btn primary',()=>location.reload(),'reset'));
+});

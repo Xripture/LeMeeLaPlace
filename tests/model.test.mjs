@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
+import {RATINGS,featuresOf,filteredPrice,indexListing,spaPhoto} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
 test('empty collection and listings with genuinely missing values are supported',()=>{assert.deepEqual(validateData({version:1,listings:[]}),[]);assert.deepEqual(validateData(fixture),[]);assert.equal(formatPrice(fixture.listings[1]),'Preis offen');});
 test('reject executable, credential-bearing and path-traversal URLs',()=>{for(const src of ['javascript:alert(1)','data:text/html,hi','//evil.test/x','http://insecure.test','https://user:secret@host.test','assets/../secret','assets/../../token','assets/\\secret','assets/a\nb','https://good.test/\nscript'])assert.equal(safeUrl(src,{asset:true}),'',src);assert.equal(safeUrl('assets/wohnungen/id/01.webp',{asset:true}),'assets/wohnungen/id/01.webp');});
@@ -43,4 +44,85 @@ test('a realistic location view or a concrete reason is mandatory',()=>{
   assert.ok(validateData(d).some(e=>e.includes('realistische')));
   d.listings[0].mapsView.kind='satellite';d.listings[0].mapUrl='https://evil.test';
   assert.ok(validateData(d).some(e=>e.includes('Ziellink')));
+});
+test('price, area, rooms and bedrooms filter inclusively and omit unknown values',()=>{
+  const d=structuredClone(fixture.listings);
+  d[0].bedrooms=2;
+  Object.assign(d[1],{area:null,rooms:null});
+  const f={priceMin:'1200',priceMax:'1200',roomsMin:'3',roomsMax:'3',areaMin:'80',areaMax:'80',bedroomsMin:'2'};
+  assert.deepEqual(selectListings(d,f),[d[0]]);
+  for (const [field,value] of Object.entries({priceMax:1199,priceMin:1201,areaMax:79,areaMin:81,roomsMin:4,roomsMax:2,bedroomsMin:3})) {
+    assert.deepEqual(selectListings(d,{[field]:String(value)}),[],field);
+  }
+  assert.deepEqual(selectListings(d,{priceMin:'0'}),[d[0]]);
+  assert.equal(selectListings(d,{priceMin:'',currency:'EUR'}).length,2);
+  assert.equal(selectListings(d,{currency:'USD'}).length,0);
+  const invalid=structuredClone(fixture);
+  invalid.listings[0].bedrooms=1.5;
+  assert.ok(validateData(invalid).some(s=>s.includes('Schlafzimmerzahl')));
+});
+test('optional alternative prices are sourced, sorted, and clipped to the requested price range',()=>{
+  const d=structuredClone(fixture), [a,b]=d.listings;
+  a.price.alternativeAmount=900;
+  b.price.amount=1000;
+  assert.ok(validateData(d).some(s=>s.includes('Zweitangebot')));
+  a.alternativeSources=[{title:'Zweitanzeige',url:a.source.url}];
+  assert.ok(validateData(d).some(s=>s.includes('Zweitangebot')));
+  a.alternativeSources[0].url='https://example.com/alternative';
+  assert.deepEqual(validateData(d),[]);
+  const enabled={alternatives:'1'};
+  assert.equal(filteredPrice(a),1200);
+  assert.equal(filteredPrice(a,enabled),900);
+  assert.equal(filteredPrice(a,{...enabled,priceMin:'1100'}),1200);
+  assert.deepEqual(selectListings(d.listings,{priceMax:950}),[]);
+  assert.deepEqual(selectListings(d.listings,{...enabled,priceMax:950}),[a]);
+  assert.deepEqual(selectListings(d.listings,{sort:'price'}),[b,a]);
+  assert.deepEqual(selectListings(d.listings,{...enabled,sort:'price'}),[a,b]);
+  assert.deepEqual(selectListings(d.listings,{...enabled,sort:'expensive'}),[b,a]);
+  assert.deepEqual(selectListings(d.listings,{...enabled,priceMin:950,priceMax:1100}),[b]);
+  for(const bad of [-1,null,Infinity,'900',1200,1300]) {
+    a.price.alternativeAmount=bad;
+    assert.ok(validateData(d).some(s=>s.includes('Zweitangebot')));
+  }
+});
+test('features distinguish private jets, broad tubs and shared amenities and point to the right photo',()=>{
+  const a=structuredClone(fixture.listings[0]);
+  a.features=['Penthouse auf zwei Wohnebenen','Separates Büro','Schwimmbad im Haus','Zwei eingerichtete Arbeitsplätze auf Fotos 2 und 5'];
+  a.photos.push({alt:'Eckwanne mit Düsen'},{alt:'Weiße Whirlpoolwanne mit zwei schwarzen Kopfstützen'});
+  const tags=featuresOf(a);
+  for (const key of ['whirlpool','large','double','tub','study','office','desks','pool','duplex','penthouse']) assert.ok(tags.has(key),key);
+  assert.equal(spaPhoto(a),2);
+  assert.equal(selectListings([a],{features:['double','duplex','office']}).length,1);
+  assert.equal(selectListings([a],{features:['double','duplex','sea']}).length,0);
+  assert.deepEqual(selectListings([a],{portal:'example.com',district:a.district,query:'buro'}),[a]);
+  assert.equal(indexListing(a).site,'example.com');
+  assert.ok(!featuresOf({...a,features:[]}).has('pool'));
+  a.features=['11. von 13 Etagen','Kein Whirlpool','Sauna im Bau','Jacuzzi laut Anzeige · Düsen unbestätigt','Whirlpool im Gemeinschaftsbereich'];
+  a.photos=[{alt:'Freistehende Wanne am Fenster'}];
+  const plain=featuresOf(a);
+  assert.ok(plain.has('tub')&&plain.has('free'));
+  for (const key of ['whirlpool','large','double','pool','duplex','sauna']) assert.ok(!plain.has(key),key);
+  assert.equal(spaPhoto(a),0);
+});
+test('personal actions affect a shared rating independent of the editorial status',()=>{
+  const [a,b]=fixture.listings;
+  assert.deepEqual(Object.values(RATINGS),['Gefällt uns sehr','Mittelmäßig','Fliegt raus']);
+  for (const rating of Object.keys(RATINGS)){
+    const state=new Map([[a.id,{rating}]]);
+    assert.deepEqual(selectListings([a,b],{mood:rating},state),[a]);
+    assert.deepEqual(selectListings([a,b],{mood:'unrated'},state),[b]);
+    assert.equal(selectListings([a,b],{mood:'keep'},state).length,rating==='no'?1:2);
+    assert.equal(selectListings([a,b],{mood:rating,status:'favorite'},state).length,0);
+  }
+});
+test('versioned imports have one revision and the client contains no legacy comment widget',async()=>{
+  const source=async path=>readFile(new URL('../'+path,import.meta.url),'utf8');
+  const html=await source('index.html');
+  const version=html.match(/styles\.css\?v=([\w-]+)/)[1];
+  assert.ok(html.includes('app.mjs?v='+version));
+  for(const mod of ['app','feedback','filters','ui','photos']) {
+    const code=await source(mod+'.mjs');
+    for(const [,path] of code.matchAll(/from '(\.\/[^']+)'/g)) assert.ok(path.endsWith('.mjs?v='+version),path);
+    assert.doesNotMatch(code+html,/giscus\.app|innerHTML\s*=|PROFILE_PIN/);
+  }
 });

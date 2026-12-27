@@ -21,6 +21,9 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | `price` | `{ "amount": 1200, "currency": "EUR", "period": "month", "note": "…" }`; Zahlenbeispiel ist fiktiv. Betrag unbekannt: `null`. Zeitraum `month` oder `total`. Bei Tages-/Wochenmiete zunächst nicht in eine erfundene Monatsmiete umrechnen. |
 | `price.qualifier` | Optionaler kurzer Preiszusatz, z.B. `zzgl. MwSt.`; erscheint auf Karten, Detailseiten und im Vergleich direkt beim Betrag. |
 | `area`, `rooms` | Zahlen oder `null`, Fläche in m². Null ist nicht 0. |
+| `bedrooms` | Optionale ganze Anzahl der Schlafzimmer laut Anzeige. Bei unklarer Aufteilung weglassen. |
+| `price.alternativeAmount` | Optionaler niedrigerer Betrag einer bildgleichen Zweitanzeige in derselben Währung für denselben Zeitraum. Die Hauptanzeige bleibt unverändert. Quelle, Preis und abweichende Konditionen dokumentieren. |
+| `alternativeSources` | Optionale Liste mit `{ "title": "…", "url": "https://…" }` für dieselbe Wohnung. Ein niedrigerer Zweitpreis erfordert einen eigenen Beleg. Keine geschätzten Verhandlungspreise. |
 | `areaLabel` | Optionaler präziser Flächenbegriff, z.B. `Gesamtfläche laut Anzeige`. Balkon-/Terrassenanteile zusätzlich im Text erläutern. |
 | `source` | `{ "name": "Anbieter", "url": "https://…" }`. Kanonischer Anzeigenlink ohne Trackingparameter. |
 | `summary` | Eigene kurze Zusammenfassung. |

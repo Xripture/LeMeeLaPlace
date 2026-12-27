@@ -13,17 +13,17 @@ This is a public, German-language shared apartment collection. Keep all existing
 7. Research the actual neighborhood using current, attributable sources. Separate facts from impressions; no fabricated travel times, safety assessments or coordinates. Include location/transport/shopping/leisure where substantiated and record open questions.
 8. Use the current real date for `addedAt` (first save, never overwrite) and `checkedAt` (last verification). Append the entry without overwriting other work. Keep IDs permanently stable because comments depend on them.
 9. Run `node scripts/validate.mjs` and `node --test tests/model.test.mjs`; inspect changed files. Visually check the full photo gallery, real Maps imagery/attribution and the link destination. For data-only changes, no redesign or new dependencies.
-10. Commit/push the intended change. Recheck branch head before updating; use expected-head / fast-forward protection. If it changed, merge the current data before retrying. Do not force push. Existing comments live in GitHub Discussions and must not be deleted or regenerated.
+10. Commit/push the intended change. Recheck branch head before updating. Only update the expected head with a fast-forward. If it changed, merge the current data before retrying. Preserve existing comments and archived discussions.
 11. Report the exact apartment URL: `https://xripture.github.io/LeMeeLaPlace/?wohnung=<id>`. Distinguish saved source from completed Pages deployment. Mention missing data or assets plainly.
 
 ## UI and feedback
 
 - Static HTML/CSS/ES modules, no dependencies/build step. GitHub Pages: `main` root. Preserve relative paths for the `/LeMeeLaPlace/` project prefix.
-- When changing CSS or JS, update the asset version query in `index.html` and the model import in `app.mjs` together so cached modules cannot mix old and new releases.
+- When changing CSS or JS, update the asset versions in `index.html` and all versioned ES module imports together so cached modules cannot mix old and new releases.
 - User/listing content must be rendered with `textContent` or safe DOM nodes, never interpolated as executable HTML.
 - Do not commit tokens, API keys, private messages or personal contact details. This repo is public; noindex is not authentication.
-- giscus lives in `app.mjs`, uses `specific` mapping and stable keys from `model.mjs`. Its selected category is Announcements. Do not change existing discussion keys.
-- Comments/reactions are shared across devices. Comparison selection is session-only. Never represent local state as shared feedback.
+- Comments, reactions and the shared rating use the separate password-protected service in `feedback.mjs`. Preserve apartment IDs and historical GitHub Discussion keys. Never commit credentials, sessions or feedback to this repository.
+- Comparison selection is session-only. Never represent local state as shared feedback. The server rating (love, maybe, no) is independent of the listing status below.
 - Status values: `new`, `favorite`, `viewing`, `rejected`, `unavailable`. Update them only on the user's request or verified source unavailability. Do not remove an old listing just because its source disappeared.
 - The add dialog makes a prompt for an agent; it does not claim a listing has already been imported.
 - Keep the real collection empty until a genuine apartment is supplied. Local QA fixtures must remain outside `data/listings.json`.
