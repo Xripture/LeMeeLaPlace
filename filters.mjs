@@ -1,5 +1,5 @@
-import {FEATURES, RATINGS, STATUS, displayCity, districtOf, formatNumber, indexListing, ranges, selectListings} from './model.mjs?v=20261227-1';
-import {$, button, el, icon, show} from './ui.mjs?v=20261227-1';
+import {FEATURES, MOODS, PROFILES, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, selectListings} from './model.mjs?v=20261227-2';
+import {$, button, el, icon, show} from './ui.mjs?v=20261227-2';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
@@ -11,8 +11,8 @@ const featureSets = [
 const rangeLabels = {price:'Preis',area:'Fläche',rooms:'Zimmer'};
 const presets = {price:[1500,2000,2200,2800],area:[100,130,150,200],rooms:[2,3,4,5]};
 const rangeKeys = key => [key+'Min',key+'Max'];
-const moods = {...RATINGS,unrated:'Unbewertet',keep:'Ohne „Fliegt raus“'};
 const fixed = {query:'search',comparison:'vergleich',country:'land',city:'city',district:'district',portal:'portal',
+  jameel:'jameel',leonora:'leonora',
   alternatives:'alternatives',bedroomsMin:'bedroomsMin',
   status:'status',type:'type',currency:'currency',mood:'mood',features:'features',sort:'sort'};
 for (const k of ranges.flatMap(rangeKeys)) fixed[k]=k;
@@ -41,7 +41,7 @@ function rangeText(f,k) {
   return (a && b ? a+'–'+b : a ? 'ab '+a : 'bis '+b) + unit;
 }
 function count(f) {
-  return ['query','city','district','country','comparison','portal','status','type','mood','alternatives','bedroomsMin'].filter(k=>f[k]).length +
+  return ['query','city','district','country','comparison','portal','status','type','mood','jameel','leonora','alternatives','bedroomsMin'].filter(k=>f[k]).length +
     Number(!!f.currency && !anyRange(f,'price')) +
     ranges.filter(k=>anyRange(f,k)).length + f.features.length;
 }
@@ -56,7 +56,8 @@ export function createFilters(list, feedback, changed) {
   const values={city:cityNames,country:countries,portal:portals,district:entries(unique(list.map(districtOf))),
     alternatives:{'1':'Günstigere Zweitangebote'},
     bedroomsMin:Object.fromEntries([1,2,3,4,5].map(n=>[n,'Ab '+n+' Schlafzimmer'+(n===1?'':'n')])),
-    comparison:groups,currency:currencies,mood:moods,status:STATUS,type:types,sort:entries([...$('sort').options].map(o=>o.value))};
+    comparison:groups,currency:currencies,mood:MOODS,jameel:VOTE_LABELS,leonora:VOTE_LABELS,
+    status:STATUS,type:types,sort:entries([...$('sort').options].map(o=>o.value))};
   const form=$('filter-form'), rangeForm=$('range-form');
   const rangeButtons = new Map(), chips = new Map();
   let f=blank(), rangeKey, searchTimer;
@@ -86,7 +87,7 @@ export function createFilters(list, feedback, changed) {
   }
   function commit(next) {
     clearTimeout(searchTimer);
-    if (next.mood && !feedback.user() && !feedback.connecting) {
+    if (needsRatings(next) && !feedback.user() && !feedback.connecting) {
       feedback.requireLogin(()=>commit(next));
       sync();
       return;
@@ -117,6 +118,10 @@ export function createFilters(list, feedback, changed) {
     for (const k of ['district','country','comparison','status','type','portal','alternatives','bedroomsMin']) if (f[k]) remove(values[k][f[k]],[k]);
     if (f.currency && !anyRange(f,'price')) remove(f.currency,['currency']);
     for (const k of ['city','mood']) if (f[k]) remove(values[k][f[k]],[k,'district'].slice(0,k==='city'?2:1));
+    for (const name of PROFILES) {
+      const k=name.toLowerCase();
+      if (f[k]) remove(name+' · '+VOTE_LABELS[f[k]],[k]);
+    }
     for (const k of ranges) if (anyRange(f,k)) remove((k==='price'?'Preis ':'')+rangeText(f,k),
       k==='price'?[...rangeKeys(k),'currency']:rangeKeys(k));
     for (const k of f.features) {
@@ -226,8 +231,8 @@ export function createFilters(list, feedback, changed) {
   function preview(source) {
     const next=readForm(source);
     const saveButton=source===form?$('apply'):$('range-apply');
-    if (next.mood && !feedback.user()) { saveButton.textContent='Anmelden & filtern'; return; }
-    const n=selectListings(list,next,feedback.ratings).length;
+    if (needsRatings(next) && !feedback.user()) { saveButton.textContent='Anmelden & filtern'; return; }
+    const n=selectListings(list,next,feedback.ratings,feedback.user()).length;
     saveButton.textContent=n+(n===1?' Wohnung':' Wohnungen')+' anzeigen';
   }
   function openRange(key) {
@@ -245,7 +250,7 @@ export function createFilters(list, feedback, changed) {
     const nation=choice(countries,'country','Alle Länder',draft.country);
     const city=choice(cityNames,'city','Alle Städte',draft.city);
     const district=choice(values.district,'district','Alle Viertel',draft.district);
-    const rating=choice(moods,'mood','Alle Bewertungen',draft.mood);
+    const rating=choice(MOODS,'mood','Alle Bewertungen',draft.mood);
     function options() {
       const subset=list.filter(l=>!nation.value || l.country===nation.value);
       const validCities=cities(subset);
@@ -260,7 +265,11 @@ export function createFilters(list, feedback, changed) {
     options();
     nation.addEventListener('input',options);
     city.addEventListener('input',options);
-    where.append(field('Land',nation),field('Stadt',city),field('Viertel',district),field('Bewertung',rating));
+    where.append(field('Land',nation),field('Stadt',city),field('Viertel',district),field('Bewertungen',rating));
+    for (const name of PROFILES) {
+      const k=name.toLowerCase();
+      where.append(field(name,choice(VOTE_LABELS,k,'Beliebig',draft[k])));
+    }
     body.append(where,...ranges.map(k=>amountFields(k,draft)));
     for (const [title,keys] of featureSets) {
       const group=el('fieldset','checklist');
@@ -320,7 +329,7 @@ export function createFilters(list, feedback, changed) {
     chips.set(k,chip);
   }
   $('city').replaceChildren(...choice(cityNames,'','Alle Städte').children);
-  $('mood').replaceChildren(...choice(moods,'','Bewertung').children);
+  $('mood').replaceChildren(...choice(MOODS,'','Bewertung').children);
   $('city').addEventListener('change',e=>locationChange(e.target.value));
   $('mood').addEventListener('change',e=>commit({...f,mood:e.target.value}));
   $('sort').addEventListener('change',e=>commit({...f,sort:e.target.value}));
@@ -334,7 +343,8 @@ export function createFilters(list, feedback, changed) {
   return {reset,sync,toUrl,fromUrl,
     get current(){return f;},
     restore(){ f=fromUrl(); sync(); },
-    clearMood(){ if (f.mood) commit({...f,mood:''}); },
+    get rated(){return needsRatings(f);},
+    clearMood(){ if (needsRatings(f)) commit({...f,mood:'',jameel:'',leonora:''}); },
     group(comparison){ commit({...blank(),comparison}); },
-    results(){ return f.mood && !feedback.user() ? [] : selectListings(list,f,feedback.ratings); }};
+    results(){ return needsRatings(f) && !feedback.user() ? [] : selectListings(list,f,feedback.ratings,feedback.user()); }};
 }

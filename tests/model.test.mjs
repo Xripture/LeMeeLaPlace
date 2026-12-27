@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
-import {RATINGS,featuresOf,filteredPrice,indexListing,spaPhoto} from '../model.mjs';
+import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,featuresOf,filteredPrice,indexListing,spaPhoto} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
 test('empty collection and listings with genuinely missing values are supported',()=>{assert.deepEqual(validateData({version:1,listings:[]}),[]);assert.deepEqual(validateData(fixture),[]);assert.equal(formatPrice(fixture.listings[1]),'Preis offen');});
 test('reject executable, credential-bearing and path-traversal URLs',()=>{for(const src of ['javascript:alert(1)','data:text/html,hi','//evil.test/x','http://insecure.test','https://user:secret@host.test','assets/../secret','assets/../../token','assets/\\secret','assets/a\nb','https://good.test/\nscript'])assert.equal(safeUrl(src,{asset:true}),'',src);assert.equal(safeUrl('assets/wohnungen/id/01.webp',{asset:true}),'assets/wohnungen/id/01.webp');});
@@ -104,16 +104,49 @@ test('features distinguish private jets, broad tubs and shared amenities and poi
   for (const key of ['whirlpool','large','double','pool','duplex','sauna']) assert.ok(!plain.has(key),key);
   assert.equal(spaPhoto(a),0);
 });
-test('personal actions affect a shared rating independent of the editorial status',()=>{
+test('profiles have independent ratings, separate from the editorial listing status',()=>{
   const [a,b]=fixture.listings;
-  assert.deepEqual(Object.values(RATINGS),['Gefällt uns sehr','Mittelmäßig','Fliegt raus']);
+  assert.deepEqual(Object.values(RATINGS),['Gefällt mir sehr','Mittelmäßig','Gefällt mir nicht']);
   for (const rating of Object.keys(RATINGS)){
-    const state=new Map([[a.id,{rating}]]);
+    const state=groupRatings([{home:a.id,author:'Jameel',rating},{home:a.id,author:'Leonora',rating}]);
     assert.deepEqual(selectListings([a,b],{mood:rating},state),[a]);
     assert.deepEqual(selectListings([a,b],{mood:'unrated'},state),[b]);
     assert.equal(selectListings([a,b],{mood:'keep'},state).length,rating==='no'?1:2);
     assert.equal(selectListings([a,b],{mood:rating,status:'favorite'},state).length,0);
   }
+});
+test('joint filters distinguish a missing vote, two missing votes, and different votes',()=>{
+  const options=[undefined,...Object.keys(RATINGS)];
+  for(const a of options) for(const b of options) {
+    const votes=groupRatings([{home:'x',author:'Leonora',rating:b},{home:'x',author:'Jameel',rating:a}]).get('x');
+    for (const [user,mine] of [['Jameel',a],['Leonora',b]]) {
+      const expected={
+        love:a==='love'&&b==='love', maybe:a==='maybe'&&b==='maybe', no:a==='no'&&b==='no',
+        mine:mine==='love',todo:!mine,keep:a!=='no'&&b!=='no',unrated:!a&&!b,
+        different:!!a&&!!b&&a!==b,pending:!!a!==!!b,
+      };
+      for (const mood of Object.keys(MOODS)) {
+        assert.equal(matchesRatings(votes,{mood},user),expected[mood],[user,a,b,mood].join(' '));
+      }
+      assert.equal(matchesRatings(votes,{jameel:a||'unrated',leonora:b||'unrated'},user),true);
+    }
+  }
+});
+test('named votes can be combined with other filters and only valid accounts are indexed',()=>{
+  const [a,b]=fixture.listings;
+  const votes=groupRatings([{home:a.id,author:'Jameel',rating:'love'},{home:a.id,author:'unknown',rating:'no'},
+    {home:b.id,author:'Leonora',rating:'maybe'},{home:b.id,author:'Jameel',rating:'no'}]);
+  const view=f=>selectListings([a,b],f,votes,'Leonora');
+  assert.deepEqual(view({jameel:'love',leonora:'unrated',features:['balcony']}),[a]);
+  assert.deepEqual(view({jameel:'no',leonora:'maybe',mood:'different'}),[b]);
+  assert.deepEqual(view({mood:'todo'}),[a]);
+  assert.deepEqual(view({mood:'mine'}),[]);
+  assert.deepEqual(view({mood:'love'}),[]);
+  assert.deepEqual(view({leonora:'maybe',jameel:'love'}),[]);
+  assert.deepEqual(view({mood:'pending',leonora:'unrated'}),[a]);
+  assert.equal(Object.keys(votes.get(a.id)).length,1);
+  assert.equal(needsRatings({}),false);
+  for(const k of ['mood','jameel','leonora']) assert.equal(needsRatings({[k]:'love'}),true);
 });
 test('versioned imports have one revision and the client contains no legacy comment widget',async()=>{
   const source=async path=>readFile(new URL('../'+path,import.meta.url),'utf8');

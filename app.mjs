@@ -1,9 +1,9 @@
-import {FEATURES,RATINGS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  pricePeriod,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261227-1';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261227-1';
-import {createFeedback,moodIcons} from './feedback.mjs?v=20261227-1';
-import {createFilters} from './filters.mjs?v=20261227-1';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261227-1';
+import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
+  pricePeriod,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261227-2';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261227-2';
+import {createFeedback,moodIcons} from './feedback.mjs?v=20261227-2';
+import {createFilters} from './filters.mjs?v=20261227-2';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261227-2';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();
@@ -125,7 +125,13 @@ function renderComparison() {
   const fields = [
     ['Standort',place],['Preis',l=>amount(l)+(l.price.amount!=null?pricePeriod(l):'')+(l.price.qualifier?' · '+l.price.qualifier:'')],
     ['Fläche',area],['Zimmer',rooms],['Schlafzimmer',l=>l.bedrooms ?? '–'],
-    ['Bewertung',l=>RATINGS[feedback.ratings.get(l.id)?.rating] || '–'],
+    ...(feedback.user()?PROFILES:[]).map(name=>[name,l=>{
+      const cell=el('span','comparison-vote');
+      cell.dataset.home=l.id;
+      cell.dataset.profile=name;
+      renderVote(cell);
+      return cell;
+    }]),
     ['Preis pro m²',l=>l.area && l.price.amount!=null ? formatNumber(l.price.amount/l.area)+' '+l.price.currency : '–'],
     ['Bilder',l=>button(l.photos.length+' Fotos','text-action',()=>openGrid(l.photos),'camera')],
   ];
@@ -148,8 +154,22 @@ function renderComparison() {
     table.append(row);
   }
   root.append(el('p','small muted','Ein Strich bedeutet, dass die Angabe fehlt. Preise pro m² beziehen sich auf die Hauptanzeige.'));
+  if (!feedback.user()) root.append(button('Für Bewertungen anmelden','text-action',()=>feedback.requireLogin(),'user'));
   if(list.length===3) root.append(el('p','compare-tip small muted','Seitlich wischen, um alle drei Wohnungen zu sehen.'));
   root.append(table);
+}
+function renderVote(cell) {
+  const {home,profile}=cell.dataset;
+  const rating=feedback.ratings.get(home)?.[profile]?.rating;
+  const value=feedback.user() ? (rating||'unrated') : 'hidden';
+  if (cell.dataset.value===value) return;
+  cell.dataset.value=value;
+  if (value==='hidden') cell.replaceChildren();
+  else {
+    const badge=el('span','vote-label '+value,VOTE_LABELS[value]);
+    if (rating) badge.prepend(icon(moodIcons[value]));
+    cell.replaceChildren(badge);
+  }
 }
 
 function setView(view) {
@@ -207,15 +227,31 @@ function createCard(l,eager) {
   return card;
 }
 function updateCard(l,{rate,status,count}) {
-  const rating=feedback.ratings.get(l.id)?.rating;
+  const votes=feedback.ratings.get(l.id);
+  const rating=votes?.[feedback.user()]?.rating;
   const total=feedback.counts.get(l.id)||0;
   if(rate.dataset.value!==(rating||'')) {
     rate.dataset.value=rating||'';
     rate.replaceChildren(icon(moodIcons[rating]||'heart'));
-    label(rate,(RATINGS[rating]||'Bewerten')+' · '+l.title);
-    status.hidden=!rating;
-    status.className='status '+(rating||'');
-    status.textContent=RATINGS[rating]||'';
+    label(rate,(rating?'Meine Bewertung ändern · '+RATINGS[rating]:'Bewerten')+' · '+l.title);
+  }
+  const signature=PROFILES.map(name=>votes?.[name]?.rating||'').join('/');
+  if (status.dataset.votes!==signature) {
+    status.dataset.votes=signature;
+    status.hidden=!votes;
+    status.replaceChildren();
+    if (votes) {
+      const labels=[];
+      for(const name of PROFILES) {
+        const value=votes[name]?.rating || 'unrated';
+        const tag=el('span','card-vote '+value);
+        tag.append(name[0],el('span','name-tail',name.slice(1)));
+        tag.append(value==='unrated' ? el('span','pending-vote','…') : icon(moodIcons[value]));
+        status.append(tag);
+        labels.push(name+' · '+VOTE_LABELS[value]);
+      }
+      label(status,labels.join(', ')+' · Bewertungen öffnen');
+    }
   }
   if(count.dataset.value!==String(total)) {
     count.dataset.value=total;
@@ -230,6 +266,11 @@ function feedbackChanged() {
     if (!name && previousUser) filters.clearMood();
     previousUser=name;
     filters.sync();
+    if ($('compare').open) {
+      const position=$('comparison').scrollTop;
+      renderComparison();
+      $('comparison').scrollTop=position;
+    }
   }
   for(const [id,entry] of cards) updateCard(byId.get(id),entry);
   for (const box of document.querySelectorAll('[data-rate]')) {
@@ -239,11 +280,12 @@ function feedbackChanged() {
     const n=feedback.counts.get(currentId)||0;
     $('jump-comments').replaceChildren(icon('chat'),el('span','',n ? 'Kommentare ('+n+')' : 'Kommentare'));
   }
-  if (filters.current.mood && !detail.open) renderCollection();
+  for (const cell of document.querySelectorAll('.comparison-vote')) renderVote(cell);
+  if (filters.rated && !detail.open) renderCollection();
 }
 function renderCollection() {
   const list=filters.results();
-  const locked=filters.current.mood && !feedback.user();
+  const locked=filters.rated && !feedback.user();
   const ids=locked ? 'login' : list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
   if (visibleIds===ids) return;
   visibleIds=ids;
@@ -254,9 +296,9 @@ function renderCollection() {
   empty.hidden=!!list.length;
   if (locked) {
     empty.replaceChildren(icon('user'),el('h2','','Eure Bewertungen'),
-      el('p','muted','Melde dich an, um nach eurer gemeinsamen Bewertung zu filtern.'),
+      el('p','muted','Melde dich an, um nach euren Bewertungen zu filtern.'),
       button('Anmelden','btn primary',()=>feedback.requireLogin(renderCollection),'user'),
-      button('Ohne Bewertung filtern','text-action',filters.clearMood));
+      button('Bewertungsfilter entfernen','text-action',filters.clearMood));
   } else if(!list.length) {
     empty.replaceChildren(icon('search'),el('h2','',total?'Keine passenden Wohnungen':'Noch keine Wohnungen'),
       el('p','muted',total?'Versuche es mit weniger Filtern oder einem anderen Suchbegriff.':'Füge eine Anzeige hinzu, um loszulegen.'),
@@ -392,7 +434,7 @@ function renderDetail(l) {
   const columns=el('div','columns');
   const left=el('div','details-copy');
   const right=el('aside');
-  const rating=section('Unsere Bewertung','detail-rating');
+  const rating=section('Unsere Bewertungen','detail-rating');
   rating.append(feedback.ratingControls(l));
   left.append(listingInfo(l),mapBlock(l));
   if (l.openQuestions.length) {
@@ -440,7 +482,7 @@ function backToCollection() {
   } else if (reopenCompare) {
     renderComparison();
     show($('compare'));
-  } else if (filters.current.mood) renderCollection();
+  } else if (filters.rated) renderCollection();
   reopenCompare=false;
 }
 function route() {

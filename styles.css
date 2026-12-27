@@ -182,12 +182,17 @@ h1 .count {font-size:15px;padding:6px 11px}
 .rate {top:13px;right:13px;width:36px;height:36px}
 .rate .icon {width:20px;height:20px}
 .rate:hover {color:#c83c5d;background:white}
-.rate[data-value=love],.choice.love[aria-pressed=true],.status.love {color:#b52c4e;background:#fff0f3;border-color:#eeacbc}
-.rate[data-value=love] .icon,.choice.love[aria-pressed=true] .icon {fill:currentColor}
-.rate[data-value=maybe],.choice.maybe[aria-pressed=true],.status.maybe {color:#925d00;background:#fff4d9;border-color:#e1bf79}
-.rate[data-value=no],.choice.no[aria-pressed=true],.status.no {color:#36424a;background:#e9edf0;border-color:#9cabb4}
-.status,.listing-status,.older {left:13px;top:14px;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:680;line-height:1.2;background:white}
-.status:not([hidden])+.listing-status {top:50px}
+.rate[data-value=love],.choice.love[aria-pressed=true],.card-vote.love,.vote-label.love {color:#b52c4e;background:#fff0f3;border-color:#eeacbc}
+.rate[data-value=love] .icon,.choice.love[aria-pressed=true] .icon,.card-vote.love .icon,.vote-label.love .icon {fill:currentColor}
+.rate[data-value=maybe],.choice.maybe[aria-pressed=true],.card-vote.maybe,.vote-label.maybe {color:#895600;background:#fff4d9;border-color:#e1bf79}
+.rate[data-value=no],.choice.no[aria-pressed=true],.card-vote.no,.vote-label.no {color:#36424a;background:#e9edf0;border-color:#9cabb4}
+.status {left:12px;top:13px;display:flex;padding:3px;gap:3px;align-items:center;border-radius:11px;background:white;box-shadow:0 1px 7px rgb(17 35 37 / .16)}
+.card-vote,.vote-label {display:inline-flex;align-items:center;justify-content:center;font-weight:650;border-radius:8px;font-size:13px;line-height:1.25;min-height:28px;padding:5px 9px;color:var(--muted)}
+.card-vote .icon,.vote-label .icon {width:15px;height:15px;stroke-width:2.4}
+.card-vote .icon,.pending-vote {margin-left:5px}
+.pending-vote {position:relative;top:-3px}
+.listing-status,.older {left:13px;top:14px;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:680;line-height:1.2;background:white}
+.status:not([hidden])+.listing-status {top:53px}
 .step {opacity:0;width:31px;height:31px;top:50%;transform:translateY(-50%)}
 .step.prev {left:12px}
 .step.next {right:12px}
@@ -333,7 +338,19 @@ fieldset legend+.two {clear:both}
 .rating-options {display:grid;gap:8px}
 .choice {justify-content:flex-start;font-size:14px;font-weight:570;min-height:41px;border-radius:10px;padding:0 15px;gap:11px}
 .choice .icon {width:17px;height:17px}
-.rating-info {display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.vote-person {display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:14px;margin-bottom:12px}
+.vote-person .avatar {width:26px;height:26px;font-size:13px}
+.vote-person .text-action,.vote-person .vote-label,.vote-empty {margin-left:auto}
+.vote-person .text-action {font-size:13px}
+.vote-person.partner {margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.vote-label {gap:5px;text-align:left}
+.vote-label.unrated {font-weight:450;padding-inline:0}
+.rating-controls[aria-busy=true] .choice {cursor:progress;opacity:.72}
+.list .card-vote .name-tail {display:none}
+.list .status {left:9px;top:11px}
+.list .card-vote {padding-inline:6px}
+.rating-picker {max-width:235px}
+#mood-text {overflow:hidden;text-overflow:ellipsis}
 .thread.stack {gap:14px}
 .thread .btn {justify-self:start}
 .reactions {display:flex;flex-wrap:wrap;gap:6px}
@@ -428,6 +445,9 @@ fieldset legend+.two {clear:both}
   .columns {grid-template-columns:minmax(0,1.4fr) minmax(266px,1fr)}
 }
 @media(max-width:900px) {
+  .list .status {top:10px;left:8px}
+  .list .card-vote {font-size:12px;padding:4px 5px;min-height:24px}
+  .list .card-vote .icon {width:13px;height:13px;margin-left:3px}
   .top-inner {flex-wrap:wrap;gap:6px 12px;padding-top:14px}
   nav {order:3;width:100%;gap:30px}
   nav button,nav a {font-size:14px;min-height:47px}
@@ -533,7 +553,10 @@ fieldset legend+.two {clear:both}
   .list .period {font-size:11px;margin:0}
   .list .rate {width:30px;height:30px;top:7px;right:7px}
   .list .photo-total {left:7px;bottom:7px}
-  .list .status {display:none}
+  .list .status {left:5px;top:auto;bottom:7px;gap:1px;padding:2px;border-radius:8px}
+  .list .card-vote {padding:3px 4px;min-height:23px;border-radius:6px}
+  .list .card-media:has(.status:not([hidden])) .photo-total {display:none}
+  .list .status:not([hidden])+.listing-status {left:4px;top:41px;max-width:calc(100% - 8px);padding:4px;font-size:11px}
   .list .card-title {font-size:14px}
   .list .place,.list .facts {font-size:12px}
   .list .facts {gap:9px}
@@ -550,6 +573,7 @@ fieldset legend+.two {clear:both}
   .gallery-item {aspect-ratio:4/3;min-height:140px}
   .gallery-item:has(img.portrait) {aspect-ratio:3/4}
   .two {gap:14px 10px}
+  #filter-body .field:has(select[name=district],select[name=mood]) {grid-column:1/-1}
   .checklist .two {gap:12px}
   .checklist .check,.range-fields .check {font-size:14px;overflow-wrap:anywhere}
   .modal-head,.modal-foot {padding:12px 17px}
@@ -584,6 +608,8 @@ fieldset legend+.two {clear:both}
   .compare-table .text-action {font-size:12px;gap:4px;white-space:normal}
   .compare-table .text-action .icon {width:14px;height:14px}
   .compare-table .compare-card {font-size:12px}
+  .compare-table .vote-label {font-size:12px;padding:4px;max-width:100%;gap:3px}
+  .compare-table .vote-label .icon {display:none}
   #comparison {padding:14px}
 }
 @media(max-width:470px) {
@@ -593,7 +619,7 @@ fieldset legend+.two {clear:both}
   .checklist .check:has([value=double]) {grid-column:1/-1}
   .rating-options .choice {min-height:39px}
   .rating-options .choice .icon {width:15px;height:15px}
-  .detail-rating .rating-options {display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5px}
+  .detail-rating .rating-options {display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:5px}
   .detail-rating .choice {flex-direction:column;gap:4px;min-height:58px;line-height:1.2;font-size:12px;padding-inline:3px}
 }
 @media(max-width:390px) {

@@ -8,17 +8,17 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Wohnungen · LeMeeLaPlace</title>
-  <link rel="icon" href="assets/mark.svg?v=20261227-1" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg?v=20261227-2" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261227-1">
-  <script type="module" src="app.mjs?v=20261227-1"></script>
+  <link rel="stylesheet" href="styles.css?v=20261227-2">
+  <script type="module" src="app.mjs?v=20261227-2"></script>
 </head>
 <body>
   <a href="#sammlung" class="skip">Zur Sammlung springen</a>
   <header class="topbar">
     <div class="wrap top-inner">
       <a class="brand" href="./" aria-label="LeMeeLaPlace – Startseite">
-        <img src="assets/mark.svg?v=20261227-1" width="37" height="37" alt="">LeMeeLaPlace
+        <img src="assets/mark.svg?v=20261227-2" width="37" height="37" alt="">LeMeeLaPlace
       </a>
       <nav aria-label="Hauptnavigation">
         <a class="current" href="#sammlung" aria-current="page"><span data-icon="homes"></span>Sammlung</a>
@@ -66,7 +66,7 @@
         <div id="quick"></div>
         <label class="picker rating-picker" id="mood-box">
           <span data-icon="heart"></span><span id="mood-text">Bewertung</span><span data-icon="down"></span>
-          <select id="mood" aria-label="Gemeinsame Bewertung"></select>
+          <select id="mood" aria-label="Bewertungen filtern"></select>
         </label>
       </div>
       <div id="applied" hidden></div>
@@ -135,14 +135,14 @@
     <div class="scroll pad" id="board-body"></div>
   </dialog>
   <dialog id="rating-dialog" class="narrow" aria-labelledby="rating-title">
-    <div class="modal-head"><h2 id="rating-title">Unsere Bewertung</h2><button data-close aria-label="Schließen"></button></div>
+    <div class="modal-head"><h2 id="rating-title">Unsere Bewertungen</h2><button data-close aria-label="Schließen"></button></div>
     <div class="pad stack" id="rating-body"></div>
   </dialog>
   <dialog id="login" class="narrow" aria-labelledby="login-title">
     <div class="modal-head"><h2 id="login-title">Anmelden</h2><button data-close aria-label="Anmeldung schließen"></button></div>
     <div class="pad">
       <form id="login-form" method="dialog" class="stack">
-        <p class="muted">Wähle dein Profil, um gemeinsam zu bewerten und zu kommentieren.</p>
+        <p class="muted">Wähle dein Profil. Ihr bewertet getrennt und könnt beide Stimmen sehen.</p>
         <fieldset id="profiles">
           <legend class="sr-only">Profil auswählen</legend>
           <label><input type="radio" name="profile" value="Jameel" checked><span class="avatar" aria-hidden="true">J</span>Jameel</label>

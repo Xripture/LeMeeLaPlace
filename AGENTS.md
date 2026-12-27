@@ -22,8 +22,8 @@ This is a public, German-language shared apartment collection. Keep all existing
 - When changing CSS or JS, update the asset versions in `index.html` and all versioned ES module imports together so cached modules cannot mix old and new releases.
 - User/listing content must be rendered with `textContent` or safe DOM nodes, never interpolated as executable HTML.
 - Do not commit tokens, API keys, private messages or personal contact details. This repo is public; noindex is not authentication.
-- Comments, reactions and the shared rating use the separate password-protected service in `feedback.mjs`. Preserve apartment IDs and historical GitHub Discussion keys. Never commit credentials, sessions or feedback to this repository.
-- Comparison selection is session-only. Never represent local state as shared feedback. The server rating (love, maybe, no) is independent of the listing status below.
+- Comments, reactions and individual ratings use the password-protected service in `feedback.mjs`. Each signed-in profile can see both votes and change only its own. Use `ratingMode: "individual"` and retain both the apartment ID and author as keys. Preserve apartment IDs and historical GitHub Discussion keys. Never commit credentials, sessions or feedback to this repository.
+- Comparison selection is session-only. Never represent local state as shared feedback. Personal ratings (love, maybe, no) are independent of the listing status below.
 - Status values: `new`, `favorite`, `viewing`, `rejected`, `unavailable`. Update them only on the user's request or verified source unavailability. Do not remove an old listing just because its source disappeared.
 - The add dialog makes a prompt for an agent; it does not claim a listing has already been imported.
 - Keep the real collection empty until a genuine apartment is supplied. Local QA fixtures must remain outside `data/listings.json`.

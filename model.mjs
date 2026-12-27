@@ -90,7 +90,37 @@ export function validateData(data) {
   }
   return errors;
 }
-export const RATINGS = Object.freeze({love:'Gefällt uns sehr', maybe:'Mittelmäßig', no:'Fliegt raus'});
+export const PROFILES = Object.freeze(['Jameel','Leonora']);
+export const RATINGS = Object.freeze({love:'Gefällt mir sehr', maybe:'Mittelmäßig', no:'Gefällt mir nicht'});
+export const VOTE_LABELS = Object.freeze({love:'Favorit', maybe:'Mittelmäßig', no:'Abgelehnt',unrated:'Noch offen'});
+export const MOODS = Object.freeze({
+  love:'Gefällt uns beiden', different:'Unterschiedlich bewertet', pending:'Eine Stimme fehlt',
+  mine:'Meine Favoriten', todo:'Von mir unbewertet', keep:'Ohne Ablehnung',
+  unrated:'Beide unbewertet', maybe:'Beide mittelmäßig', no:'Beide abgelehnt'
+});
+export function groupRatings(rows=[]) {
+  const byHome=new Map();
+  for (const row of rows) {
+    if (!PROFILES.includes(row.author) || !Object.hasOwn(RATINGS,row.rating)) continue;
+    if (!byHome.has(row.home)) byHome.set(row.home,{});
+    byHome.get(row.home)[row.author]=row;
+  }
+  return byHome;
+}
+export const needsRatings=f=>!!(f.mood || f.jameel || f.leonora);
+export function matchesRatings(votes={},f={},viewer) {
+  const a=votes.Jameel?.rating || 'unrated';
+  const b=votes.Leonora?.rating || 'unrated';
+  if ((f.jameel && a!==f.jameel) || (f.leonora && b!==f.leonora)) return false;
+  switch (f.mood) {
+    case 'different': return a!=='unrated' && b!=='unrated' && a!==b;
+    case 'pending': return (a==='unrated') !== (b==='unrated');
+    case 'keep': return a!=='no' && b!=='no';
+    case 'mine': return votes[viewer]?.rating==='love';
+    case 'todo': return PROFILES.includes(viewer) && !votes[viewer];
+    default: return !f.mood || (a===f.mood && b===f.mood);
+  }
+}
 export const FEATURES = Object.freeze({
   whirlpool:'Whirlpool', large:'Großer Whirlpool', double:'Zwei Kopfstützen oder für zwei angegeben',
   tub:'Badewanne', free:'Freistehende Wanne', shower:'Dusche', sauna:'Sauna', pool:'Pool',
@@ -182,8 +212,8 @@ export function filteredPrice(l,filters={}) {
   const alt=l.price.alternativeAmount;
   return filters.alternatives==='1' && alt!=null && within(alt,filters.priceMin,filters.priceMax) ? alt : l.price.amount;
 }
-export function selectListings(listings, filters={}, ratings=new Map()) {
-  const {query='',city,country,district,comparison,portal:site,status,currency,type,mood,features=[],sort='newest'}=filters;
+export function selectListings(listings, filters={}, ratings=new Map(),viewer) {
+  const {query='',city,country,district,comparison,portal:site,status,currency,type,features=[],sort='newest'}=filters;
   const words=lower(query).trim().split(/\s+/).filter(Boolean);
   const selected=listings.filter(l=>{
     if ((city && l.city!==city) || (country && l.country!==country) || (district && districtOf(l)!==district) ||
@@ -191,8 +221,7 @@ export function selectListings(listings, filters={}, ratings=new Map()) {
         (currency && currency!==l.price.currency) || (type && l.type!==type)) return false;
     if (!within(filteredPrice(l,filters),filters.priceMin,filters.priceMax) || !within(l.area,filters.areaMin,filters.areaMax) ||
         !within(l.rooms,filters.roomsMin,filters.roomsMax) || !within(l.bedrooms,filters.bedroomsMin)) return false;
-    const rating = ratings.get(l.id)?.rating || 'unrated';
-    if (mood && (mood==='keep' ? rating==='no' : rating!==mood)) return false;
+    if (needsRatings(filters) && !matchesRatings(ratings.get(l.id),filters,viewer)) return false;
     const row = indexListing(l);
     return (!site || site===row.site) && features.every(f=>row.features.has(f)) &&
            words.every(w=>row.text.includes(w));

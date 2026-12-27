@@ -1,11 +1,11 @@
-import {RATINGS} from './model.mjs?v=20261227-1';
-import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20261227-1';
+import {groupRatings,PROFILES,RATINGS,VOTE_LABELS} from './model.mjs?v=20261227-2';
+import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20261227-2';
 
 const service = ['127.0.0.1','localhost'].includes(location.hostname)
   ? '/feedback' : 'https://lemeelaplace-feedback.jrossow69129.chatgpt.site/feedback';
 const storageKey = 'lemeelaplace-profile-v1';
 const symbols = {heart:['❤️','Herz'],like:['👍','Daumen hoch'],think:['🤔','Nachdenklich'],fire:['🔥','Feuer']};
-export const moodIcons = {love:'heart', maybe:'minus', no:'close'};
+export const moodIcons = {love:'heart', maybe:'minus', no:'dislike'};
 const date = new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short'});
 const avatar = name => {
   const node=el('span','avatar'+(name==='Leonora'?' second':''),name[0]);
@@ -63,7 +63,7 @@ export function createFeedback(onChange) {
   function apply(next) {
     const before = user();
     state = next;
-    ratings = new Map((next?.ratings || []).map(r=>[r.home,r]));
+    ratings = groupRatings(next?.ratings);
     counts = new Map((next?.counts || []).map(r=>[r.home,r.count]));
     connection(false);
     renderAccount();
@@ -86,7 +86,7 @@ export function createFeedback(onChange) {
     pending = pending.then(async()=>{
       if (session!==auth || (action==='state' && requestedHome!==home())) return false;
       try {
-        const result = await request({...fields,action,home:requestedHome,token:session.token});
+        const result = await request({...fields,action,home:requestedHome,token:session.token,ratingMode:'individual'});
         if (session!==auth) return false;
         apply(result);
         return true;
@@ -122,8 +122,8 @@ export function createFeedback(onChange) {
     show(login);
     pin.focus({preventScroll:true});
   }
-  function requireLogin(after) {
-    if (user()) after();
+  function requireLogin(after=null) {
+    if (user()) after?.();
     else promptLogin(after);
   }
   login.addEventListener('close',()=>{ pin.value=''; continuation=null; });
@@ -186,9 +186,9 @@ export function createFeedback(onChange) {
   async function rate(id, rating, container, close) {
     if (container.getAttribute('aria-busy')==='true') return;
     container.setAttribute('aria-busy','true');
-    const ok = await send('rate',{rating},id);
+    const ok = await send('rate',{rating,author:user()},id);
     container.removeAttribute('aria-busy');
-    if (ok && close) $('rating-dialog').close();
+    if (ok && close && container.isConnected) $('rating-dialog').close();
   }
 
   function ratingControls(l, close=false) {
@@ -198,11 +198,27 @@ export function createFeedback(onChange) {
     return box;
   }
   function updateRatingBox(box,l,close=false) {
-    const current = ratings.get(l.id);
-    const key = JSON.stringify([user(), current]);
+    const name=user();
+    const votes=ratings.get(l.id);
+    const current=votes?.[name];
+    const key = JSON.stringify([name,votes]);
     if (box.dataset.state===key) return;
     box.dataset.state = key;
+    const mine=el('div','vote-person');
+    if (name) {
+      mine.append(avatar(name),el('strong','',name),el('span','small muted','(du)'));
+      if (current) {
+        const reset=button('Zurücksetzen','text-action',()=>rate(l.id,null,box,close));
+        reset.setAttribute('aria-label','Meine Bewertung zurücksetzen');
+        reset.title='Bewertet am '+date.format(current.updated);
+        mine.append(reset);
+      } else mine.append(el('span','vote-empty small muted','Noch offen'));
+    } else {
+      mine.append(el('p','muted small','Melde dich an, um deine Stimme abzugeben und beide Bewertungen zu sehen.'));
+    }
     const choices = el('div','rating-options');
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label','Deine Bewertung');
     for (const [value,title] of Object.entries(RATINGS)) {
       const b=button(title,'choice '+value,()=>requireLogin(()=>{
         if (!box.isConnected) return;
@@ -211,15 +227,21 @@ export function createFeedback(onChange) {
       b.setAttribute('aria-pressed',String(current?.rating===value));
       choices.append(b);
     }
-    const foot = el('div','rating-info small muted');
-    if (current) {
-      const by = el('span','','Von '+current.author);
-      by.title = date.format(current.updated);
-      foot.append(by,button('Zurücksetzen','text-action',()=>rate(l.id,null,box,close)));
-    } else {
-      foot.textContent = user() ? 'Noch nicht bewertet' : 'Melde dich für eure gemeinsame Auswahl an.';
+    box.replaceChildren(mine,choices);
+    if (name) {
+      const partner=PROFILES.find(p=>p!==name);
+      const other=votes?.[partner];
+      const foot=el('div','vote-person partner');
+      foot.append(avatar(partner),el('strong','',partner));
+      const value=other?.rating || 'unrated';
+      const status=el('span','vote-label '+value,VOTE_LABELS[value]);
+      if(other) {
+        status.prepend(icon(moodIcons[value]));
+        status.title='Bewertet am '+date.format(other.updated);
+      }
+      foot.append(status);
+      box.append(foot);
     }
-    box.replaceChildren(choices,foot);
   }
   function openRating(l) {
     requireLogin(()=>{

@@ -1,5 +1,5 @@
-import {safeUrl} from './model.mjs?v=20261227-1';
-import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261227-1';
+import {safeUrl} from './model.mjs?v=20261227-2';
+import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261227-2';
 
 export const coverIndex = l => Math.max(0,l.photos.findIndex(p=>p.src===l.coverPhoto));
 export function image(p, eager=false) {
