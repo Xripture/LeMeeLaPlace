@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Wohnungen in Georgien und Bulgarien filtern, vergleichen und gemeinsam bewerten.">
+  <meta name="description" content="Wohnungen in Tiflis und Batumi filtern, vergleichen und gemeinsam bewerten.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Wohnungen · LeMeeLaPlace</title>
-  <link rel="icon" href="assets/mark.svg?v=20261227-2" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg?v=20261229-1" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261227-2">
-  <script type="module" src="app.mjs?v=20261227-2"></script>
+  <link rel="stylesheet" href="styles.css?v=20261229-1">
+  <script type="module" src="app.mjs?v=20261229-1"></script>
 </head>
 <body>
   <a href="#sammlung" class="skip">Zur Sammlung springen</a>
   <header class="topbar">
     <div class="wrap top-inner">
       <a class="brand" href="./" aria-label="LeMeeLaPlace – Startseite">
-        <img src="assets/mark.svg?v=20261227-2" width="37" height="37" alt="">LeMeeLaPlace
+        <img src="assets/mark.svg?v=20261229-1" width="37" height="37" alt="">LeMeeLaPlace
       </a>
       <nav aria-label="Hauptnavigation">
         <a class="current" href="#sammlung" aria-current="page"><span data-icon="homes"></span>Sammlung</a>
@@ -63,6 +63,10 @@
         <button id="open-filters" class="btn all-filters"><span data-icon="filter"></span><span>Alle Filter</span><span class="count" id="filter-count" hidden></span></button>
       </div>
       <div class="quick-line">
+        <label class="picker rating-picker" id="research-box" hidden>
+          <span id="research-text">Suchlabels</span><span data-icon="down"></span>
+          <select id="research" aria-label="Nach Suchlabel filtern"></select>
+        </label>
         <div id="quick"></div>
         <label class="picker rating-picker" id="mood-box">
           <span data-icon="heart"></span><span id="mood-text">Bewertung</span><span data-icon="down"></span>

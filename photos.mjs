@@ -1,5 +1,5 @@
-import {safeUrl} from './model.mjs?v=20261227-2';
-import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261227-2';
+import {safeUrl,spaPhoto} from './model.mjs?v=20261229-1';
+import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261229-1';
 
 export const coverIndex = l => Math.max(0,l.photos.findIndex(p=>p.src===l.coverPhoto));
 export function image(p, eager=false) {
@@ -13,19 +13,22 @@ export function image(p, eager=false) {
   img.addEventListener('error',()=>img.replaceWith(el('span','placeholder','Foto nicht verfügbar')),{once:true});
   return img;
 }
-export function cardMedia(l,a,eager) {
+export function cardMedia(l,a,eager,bathPreview=false) {
   const box = el('div','card-media');
-  let index=coverIndex(l), seen=false;
+  const bath=bathPreview ? spaPhoto(l) : -1;
+  const start=bath>=0 ? bath : coverIndex(l);
+  let index=start, seen=false;
   const n=l.photos.length;
   const badge = el('span','photo-total');
   const dots=el('span','dots');
   dots.setAttribute('aria-hidden','true');
   for(let i=0;i<Math.min(n,5);i++) dots.append(el('i'));
   function draw() {
+    a.classList.toggle('bath-cover',index===bath);
     a.replaceChildren(image(l.photos[index],eager || seen));
     if (n) {
-      badge.replaceChildren(icon('camera'),(seen ? index+1+' / ' : '')+n);
-      [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===Math.round(((index-coverIndex(l)+n)%n)*(dots.children.length-1)/(n-1))));
+      badge.replaceChildren(icon('camera'),(seen || bath>=0 ? index+1+' / ' : '')+n);
+      [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===Math.round(((index-start+n)%n)*(dots.children.length-1)/(n-1))));
       a.append(badge);
     }
     if (n>1) a.append(dots);

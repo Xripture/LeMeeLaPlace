@@ -1,4 +1,4 @@
-import {safeUrl} from './model.mjs?v=20261227-2';
+import {safeUrl} from './model.mjs?v=20261229-1';
 
 export const $ = id => document.getElementById(id);
 export function el(tag, classes='', text) {

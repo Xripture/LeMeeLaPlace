@@ -10,8 +10,10 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 
 | Feld | Inhalt |
 | --- | --- |
-| `id` | Dauerhaft eindeutige ID aus Kleinbuchstaben, Ziffern und Bindestrichen; z.B. `sofia-lozenets-anbieter-12345`. Nie nachträglich ändern. |
-| `comparison` | Optional: `{ "id": "luxus-bg-ge-2026-12-08", "label": "Luxusvergleich Bulgarien ↔ Georgien · 08.12.2026", "code": "BG-01" }`. Gemeinsame Gruppen-ID und Bezeichnung; jede Kennung innerhalb der Gruppe eindeutig. Die Wohnungs-ID und damit der Kommentarschlüssel bleiben davon unabhängig. |
+| `id` | Dauerhaft eindeutige ID aus Kleinbuchstaben, Ziffern und Bindestrichen; z.B. `tbilisi-vake-anbieter-12345`. Nie nachträglich ändern. |
+| `comparison` | Optional. `{ "id": "georgien-2026-12-29", "label": "Tiflis und Batumi · 29.12.2026", "code": "KR-01" }` bezeichnet die erste Gruppe, in der die Wohnung gespeichert wurde. Jede Kennung ist innerhalb ihrer Gruppe eindeutig. |
+| `research` | Optional. Eine Liste eindeutiger Suchlabels wie `["jameel-2026-12-29", "anlagen-2026-12-29"]`. Erlaubt sind `jameel`, `whirlpool`, `anlagen`, `luxus` oder `krtsanisi` mit Bindestrich und gültigem ISO-Datum. |
+| `whirlpoolEvidence` | Optional. Der Wert `"listing"` markiert eine Whirlpoolwanne, für die nur der Anbieter die Düsen bestätigt. Die Karte weist darauf hin. Eine als defekt bezeichnete Wanne gehört nicht in den Whirlpool-Filter. |
 | `title` | Prägnanter Titel, ohne unbelegte Werbeversprechen. |
 | `city`, `country` | Tatsächlicher Ort und Land. |
 | `district` | Optionaler Stadtteil. Unbekannt: Feld weglassen. |
@@ -32,7 +34,7 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | `features` | Liste belegter Ausstattungsmerkmale. |
 | `photos` | Alle zugänglichen Anzeigenfotos in Originalreihenfolge, Format unten. Fehlende Fotos begründen. |
 | `coverPhoto` | Optionaler `src`-Pfad eines vorhandenen Galeriefotos als Titelbild. Die Reihenfolge der vollständigen Galerie bleibt erhalten. |
-| `neighborhood` | `{ "summary": "…", "highlights": [], "sources": [], "photos": [] }`. Nicht recherchiert ausdrücklich schreiben. Quellenformat `{ "title": "…", "url": "https://…" }`. |
+| `neighborhood` | `{ "summary": "…", "highlights": [], "sources": [], "photos": [] }`. Nicht recherchiert ausdrücklich schreiben. Quellenformat `{ "title": "…", "url": "https://…" }`. Bei geprüften Fotos oder Videos der Anlage zeigt `gallery` als kurzer Linktext die Quelle zusätzlich unter „Gebäude & Gelände“. |
 | `openQuestions` | Liste offener Fragen, z.B. Nebenkosten, Mindestmietdauer, Haustiere. |
 | `mapUrl` | Geprüfter Google-Maps-Link zur Adresse / zum Place-ID-Eintrag. Bei unbekannter Adresse nur die belegte Straße/Gegend zeigen. Bei verfügbarer Ansicht Pflicht. |
 | `mapsView` | Pflicht: realistische Google-Maps-Ansicht nach Schema unten oder ausdrücklich begründeter Ausfall. |
@@ -75,4 +77,4 @@ Einträge nicht löschen, wenn sie vermietet/verkauft wurden: Status auf `unavai
 
 ## Vergleichsgruppen
 
-Ein gemeinsamer Recherchevergleich wird über `comparison.id` zusammengehalten. Die Kennungen (z.B. `BG-01` und `GE-01`) sind auf Karten, Detailseiten und im direkten Wohnungsvergleich sichtbar und über die Suche auffindbar. Ein Gruppenlink lautet `?vergleich=luxus-bg-ge-2026-12-08#sammlung`; optional kann `&land=Bulgarien` oder `&land=Georgien` ergänzt werden. Gruppe und Land sind Filter der gemeinsamen Sammlung, keine gemeinsam gespeicherte Auswahl der Vergleichs-Checkboxen. Bestehende Wohnungs-IDs nicht zur nachträglichen Gruppierung umbenennen.
+Über `?vergleich=georgien-2026-12-29` lässt sich eine ganze Gruppe öffnen. Ein Suchlabel wie `?auswahl=jameel-2026-12-29` erfasst auch bereits früher gespeicherte Wohnungen. Bei einem weiteren Fund nur das Label ergänzen. `id`, `addedAt`, `comparison` und damit die Zuordnung der Gespräche bleiben unverändert. Die allgemeine Suche nach großen Wohnungen braucht kein eigenes Label. Persönliche Bewertungen hängen weder von der Gruppe noch vom Suchlabel ab.

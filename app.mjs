@@ -1,9 +1,9 @@
 import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  pricePeriod,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261227-2';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261227-2';
-import {createFeedback,moodIcons} from './feedback.mjs?v=20261227-2';
-import {createFilters} from './filters.mjs?v=20261227-2';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261227-2';
+  pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261229-1';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-1';
+import {createFeedback,moodIcons} from './feedback.mjs?v=20261229-1';
+import {createFilters} from './filters.mjs?v=20261229-1';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-1';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();
@@ -71,6 +71,21 @@ function goGroup(l,fromDetail=false) {
   if (fromDetail) { afterClose=run; detail.close(); }
   else run();
 }
+function researchBadges(l,fromDetail=false) {
+  const box=el('div','research-badges');
+  for(const id of l.research) {
+    const name=researchLabel(id);
+    const apply=()=>{ filters.research(id); window.scrollTo({top:0,behavior:'instant'}); };
+    const badge=button(name,'research-badge',()=>{
+      if (fromDetail) { afterClose=apply; detail.close(); }
+      else apply();
+    });
+    badge.dataset.kind=id.split('-')[0];
+    badge.setAttribute('aria-label','Filtern nach '+name);
+    box.append(badge);
+  }
+  return box;
+}
 function compareButton(l, full=false) {
   const b=button('','compare-btn'+(full?' btn secondary compact':''),()=>toggleCompare(l),'compare');
   if (full) b.append(el('span','','Vergleichen'));
@@ -135,6 +150,7 @@ function renderComparison() {
     ['Preis pro m²',l=>l.area && l.price.amount!=null ? formatNumber(l.price.amount/l.area)+' '+l.price.currency : '–'],
     ['Bilder',l=>button(l.photos.length+' Fotos','text-action',()=>openGrid(l.photos),'camera')],
   ];
+  if (list.some(l=>l.research?.length)) fields.push(['Suchlabels',l=>l.research?.map(researchLabel).join(' · ')||'–']);
   for (const key of ['whirlpool','large','tub','duplex','office','desks','terrace','sea','pool','gym','sauna']) {
     if (list.some(l=>indexListing(l).features.has(key))) fields.push([FEATURES[key],l=>indexListing(l).features.has(key) ? inline('check','Ja','inline green') : '–']);
   }
@@ -177,9 +193,9 @@ function setView(view) {
   for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===grid.className));
   save(viewKey,grid.className);
 }
-function createCard(l,eager) {
+function createCard(l,eager,bathPreview) {
   const card=el('article','card');
-  const media=cardMedia(l,linkTo(l,'cover'),eager);
+  const media=cardMedia(l,linkTo(l,'cover'),eager,bathPreview);
   const rate=iconButton('Bewerten · '+l.title,'heart',()=>feedback.openRating(l),'round rate');
   const status=button('','status',()=>feedback.openRating(l));
   media.append(rate,status);
@@ -209,7 +225,8 @@ function createCard(l,eager) {
   for(const name of ['whirlpool','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
     if (!available.has(name) || (name==='tub' && available.has('whirlpool')) ||
         (name==='office' && (available.has('study')||available.has('desks')))) continue;
-    const tag=el('span','tag',name==='whirlpool' && available.has('large')?'Großer Whirlpool':FEATURES[name]);
+    const bathName=l.whirlpoolEvidence==='listing' ? 'Whirlpool laut Inserat' : available.has('large') ? 'Großer Whirlpool' : FEATURES.whirlpool;
+    const tag=el('span','tag',name==='whirlpool' ? bathName : FEATURES[name]);
     tags.append(tag);
     if (tags.children.length===2) break;
   }
@@ -217,11 +234,12 @@ function createCard(l,eager) {
   const note=value!==l.price.amount ? 'Zweitangebot · Hauptanzeige '+amount(l) : l.price.qualifier;
   if (note) body.append(el('p','qualifier small',note));
   body.append(tags);
+  if (l.research?.length) body.append(researchBadges(l));
   card.append(media,body);
   card.addEventListener('click',e=>{
     if (!e.target.closest('button,a') && !window.getSelection()?.toString()) openDetail(l);
   });
-  const entry={card,rate,status,count,value};
+  const entry={card,rate,status,count,value,bathPreview};
   cards.set(l.id,entry);
   updateCard(l,entry);
   return card;
@@ -286,7 +304,8 @@ function feedbackChanged() {
 function renderCollection() {
   const list=filters.results();
   const locked=filters.rated && !feedback.user();
-  const ids=locked ? 'login' : list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
+  const bathPreview=filters.current.photos==='bad';
+  const ids=locked ? 'login' : (bathPreview?'bad:':'')+list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
   if (visibleIds===ids) return;
   visibleIds=ids;
   const total=byId.size;
@@ -306,7 +325,8 @@ function renderCollection() {
   }
   grid.replaceChildren(...list.map((l,i)=>{
     const entry=cards.get(l.id);
-    return entry && entry.value===filteredPrice(l,filters.current) ? entry.card : createCard(l,i<4);
+    return entry && entry.bathPreview===bathPreview && entry.value===filteredPrice(l,filters.current)
+      ? entry.card : createCard(l,i<4,bathPreview);
   }));
   syncComparison();
 }
@@ -375,7 +395,7 @@ function listingInfo(l) {
   const features=indexListing(l).features;
   if (features.has('whirlpool') || features.has('tub')) {
     const i=spaPhoto(l);
-    if(i>=0) info.append(button((features.has('whirlpool')?'Whirlpool':'Badewanne')+' ansehen · Bild '+(i+1),
+    if(i>=0) info.append(button((features.has('whirlpool') && l.whirlpoolEvidence!=='listing'?'Whirlpool':'Badewanne')+' ansehen · Bild '+(i+1),
       'btn subtle compact',()=>openLarge(l.photos,i),features.has('whirlpool')?'whirlpool':'tub'));
   }
   if (l.description && l.description!==l.summary) paragraphs(info,l.description);
@@ -398,11 +418,19 @@ function listingInfo(l) {
 function listingSource(l) {
   const box=el('div','source-box');
   box.append(price(l),facts(l),el('p','small muted',[l.bedrooms!=null?l.bedrooms+' Schlafzimmer':'',l.areaLabel||'Fläche laut Anzeige'].filter(Boolean).join(' · ')));
-  if (l.price.qualifier) box.append(el('strong','small',l.price.qualifier));
+  if (l.price.qualifier && !(l.areaLabel?.includes('m²') && /^\d+ m² innen \+/.test(l.price.qualifier)))
+    box.append(el('strong','small',l.price.qualifier));
   if (l.price.note) box.append(el('p','small',l.price.note));
   box.append(external('Originalanzeige',l.source.url,'btn primary'));
   for (const s of l.alternativeSources||[]) box.append(external(s.title,s.url,'small alternative'));
   box.append(el('p','small muted',l.source.name+' · Stand '+formatDate(l.checkedAt)));
+  const galleries=l.neighborhood.sources.filter(item=>item.gallery);
+  if (galleries.length) {
+    const sites=el('div','complex-gallery small');
+    sites.append(inline('camera','Gebäude & Gelände'));
+    for (const item of galleries) sites.append(external(item.gallery,item.url,'alternative'));
+    box.append(sites);
+  }
   return box;
 }
 function renderDetail(l) {
@@ -431,6 +459,7 @@ function renderDetail(l) {
   const intro=el('div','intro');
   intro.append(title,el('p','muted',[l.district,displayCity(l.city),l.country].filter(Boolean).join(', ')));
   if (l.status!=='new') intro.append(el('span','tag',STATUS[l.status]));
+  if (l.research?.length) intro.append(researchBadges(l,true));
   const columns=el('div','columns');
   const left=el('div','details-copy');
   const right=el('aside');

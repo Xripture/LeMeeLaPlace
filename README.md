@@ -1,10 +1,12 @@
 # LeMeeLaPlace
 
-[Wohnungssammlung öffnen](https://xripture.github.io/LeMeeLaPlace/) · [Whirlpools und große Wannen](https://xripture.github.io/LeMeeLaPlace/?vergleich=whirlpool-2026-12-27)
+[Wohnungssammlung öffnen](https://xripture.github.io/LeMeeLaPlace/) · [Neue Wohnungen vom 29.12.](https://xripture.github.io/LeMeeLaPlace/?vergleich=georgien-2026-12-29) · [Whirlpoolwannen im Bildvergleich](https://xripture.github.io/LeMeeLaPlace/?auswahl=whirlpool-2026-12-29&bilder=bad) · [Whirlpools und große Wannen vom 27.12.](https://xripture.github.io/LeMeeLaPlace/?vergleich=whirlpool-2026-12-27)
 
 ## Wohnungen finden
 
 - Die Suche versteht Orte, Kennungen wie `SP-04` und Ausstattungsmerkmale. Mehrere gewählte Merkmale müssen alle zutreffen. Offene Angaben zählen bei gesetzter Grenze oder geforderter Ausstattung nicht als Treffer.
+- Über **Suchlabels** öffnet ihr die datierten Auswahlen für Whirlpool, Wohnanlagen und Hotels, Luxus, Krtsanisi oder Jameels manuelle Funde. Die farbigen Labels auf den Karten sind anklickbar.
+- **Badfotos zuerst** zeigt bei einem Wannenfilter das passende Foto direkt auf der Karte, sofern eines vorhanden ist. Die Bilder in der Galerie behalten ihre Reihenfolge. Fotos und Videos des Komplexes findet ihr unter **Gebäude & Gelände**.
 - **Preis**, **Fläche** und **Zimmer** bieten eigene Bereiche. Unter **Alle Filter** stehen auch Schlafzimmer, Viertel, Portal, Gruppe, Bewertung und die detaillierte Ausstattung. Der Link der gefilterten Sammlung lässt sich teilen.
 - Preise sind je Währung und Zeitraum gruppiert. Der Preisfilter kann günstigere Zweitangebote derselben Wohnung mit einbeziehen. Der angezeigte Betrag ist dann als Zweitangebot markiert. Vor einer Besichtigung Preise, Möblierung und Verfügbarkeit beim Anbieter klären.
 - Wohnung anklicken, durch **Alle Bilder ansehen** scrollen und ein Bild für die Großansicht wählen. Schließen mit Escape, × oder einem Klick außerhalb. Der kopierte Wohnungslink öffnet direkt die Wohnung, etwa [SP-04](https://xripture.github.io/LeMeeLaPlace/?wohnung=tbilisi-kazbegi-ss-37542620).

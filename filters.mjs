@@ -1,5 +1,5 @@
-import {FEATURES, MOODS, PROFILES, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, selectListings} from './model.mjs?v=20261227-2';
-import {$, button, el, icon, show} from './ui.mjs?v=20261227-2';
+import {canPreviewBaths, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-1';
+import {$, button, el, icon, show} from './ui.mjs?v=20261229-1';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
@@ -9,9 +9,9 @@ const featureSets = [
   ['Weitere Ausstattung',['ac','dishwasher','lift','parking','pets']],
 ];
 const rangeLabels = {price:'Preis',area:'Fläche',rooms:'Zimmer'};
-const presets = {price:[1500,2000,2200,2800],area:[100,130,150,200],rooms:[2,3,4,5]};
+const presets = {price:[1500,2000,2200,2800],area:[80,100,130,150,200],rooms:[2,3,4,5]};
 const rangeKeys = key => [key+'Min',key+'Max'];
-const fixed = {query:'search',comparison:'vergleich',country:'land',city:'city',district:'district',portal:'portal',
+const fixed = {query:'search',comparison:'vergleich',research:'auswahl',photos:'bilder',country:'land',city:'city',district:'district',portal:'portal',
   jameel:'jameel',leonora:'leonora',
   alternatives:'alternatives',bedroomsMin:'bedroomsMin',
   status:'status',type:'type',currency:'currency',mood:'mood',features:'features',sort:'sort'};
@@ -41,7 +41,7 @@ function rangeText(f,k) {
   return (a && b ? a+'–'+b : a ? 'ab '+a : 'bis '+b) + unit;
 }
 function count(f) {
-  return ['query','city','district','country','comparison','portal','status','type','mood','jameel','leonora','alternatives','bedroomsMin'].filter(k=>f[k]).length +
+  return ['query','city','district','country','comparison','research','portal','status','type','mood','jameel','leonora','alternatives','bedroomsMin'].filter(k=>f[k]).length +
     Number(!!f.currency && !anyRange(f,'price')) +
     ranges.filter(k=>anyRange(f,k)).length + f.features.length;
 }
@@ -51,12 +51,16 @@ export function createFilters(list, feedback, changed) {
   const countries = entries(unique(list.map(l=>l.country)));
   const portals = entries(unique(list.map(l=>indexListing(l).site)));
   const groups = Object.fromEntries(list.filter(l=>l.comparison).reverse().map(l=>[l.comparison.id,l.comparison.label]));
+  const labelOrder=Object.keys(RESEARCH);
+  const searches=unique(list.flatMap(l=>l.research||[])).sort((a,b)=>
+    b.slice(-10).localeCompare(a.slice(-10)) || labelOrder.indexOf(a.split('-')[0])-labelOrder.indexOf(b.split('-')[0]));
+  const research=Object.fromEntries(searches.map(id=>[id,researchLabel(id)]));
   const currencies = entries(unique(list.map(l=>l.price.currency)));
   const types={rent:'Miete',buy:'Kauf'};
   const values={city:cityNames,country:countries,portal:portals,district:entries(unique(list.map(districtOf))),
     alternatives:{'1':'Günstigere Zweitangebote'},
     bedroomsMin:Object.fromEntries([1,2,3,4,5].map(n=>[n,'Ab '+n+' Schlafzimmer'+(n===1?'':'n')])),
-    comparison:groups,currency:currencies,mood:MOODS,jameel:VOTE_LABELS,leonora:VOTE_LABELS,
+    comparison:groups,research,photos:{bad:'Badfotos'},currency:currencies,mood:MOODS,jameel:VOTE_LABELS,leonora:VOTE_LABELS,
     status:STATUS,type:types,sort:entries([...$('sort').options].map(o=>o.value))};
   const form=$('filter-form'), rangeForm=$('range-form');
   const rangeButtons = new Map(), chips = new Map();
@@ -72,9 +76,12 @@ export function createFilters(list, feedback, changed) {
       else if (key==='features') next.features=[...new Set(val.split(',').filter(v=>Object.hasOwn(FEATURES,v)))];
       else if (values[key]) {
         if (key==='city' && val.toLowerCase()==='tiflis') val='Tbilisi';
+        if (key==='country' && Object.keys(countries).length<2) continue;
+        if (key==='district' && ['Chughureti','New Boulevard'].includes(val)) val=districtOf({district:val});
         if (Object.hasOwn(values[key],val)) next[key]=val;
       } else if (/^\d{1,9}(?:\.\d{1,2})?$/.test(val)) next[key]=val;
     }
+    if (!canPreviewBaths(next)) delete next.photos;
     return next;
   }
   function toUrl(url) {
@@ -92,6 +99,7 @@ export function createFilters(list, feedback, changed) {
       sync();
       return;
     }
+    if (!canPreviewBaths(next)) delete next.photos;
     f=next;
     sync();
     history.replaceState(history.state,'',toUrl(new URL(location.href)));
@@ -115,7 +123,7 @@ export function createFilters(list, feedback, changed) {
       b.setAttribute('aria-label',title+' entfernen');
       box.append(b);
     };
-    for (const k of ['district','country','comparison','status','type','portal','alternatives','bedroomsMin']) if (f[k]) remove(values[k][f[k]],[k]);
+    for (const k of ['district','country','research','comparison','status','type','portal','alternatives','bedroomsMin']) if (f[k]) remove(values[k][f[k]],[k]);
     if (f.currency && !anyRange(f,'price')) remove(f.currency,['currency']);
     for (const k of ['city','mood']) if (f[k]) remove(values[k][f[k]],[k,'district'].slice(0,k==='city'?2:1));
     for (const name of PROFILES) {
@@ -131,14 +139,26 @@ export function createFilters(list, feedback, changed) {
       b.setAttribute('aria-label',FEATURES[k]+' entfernen');
       box.append(b);
     }
+    if (canPreviewBaths(f)) {
+      const photos=button('Badfotos zuerst','chip bath-choice',()=>{
+        commit({...f,photos:f.photos==='bad'?'':'bad'});
+        box.querySelector('.bath-choice')?.focus({preventScroll:true});
+      },'tub');
+      photos.setAttribute('aria-pressed',String(f.photos==='bad'));
+      photos.title='Wenn ein Wannenfoto vorhanden ist, erscheint es zuerst auf der Karte.';
+      box.append(photos);
+    }
     box.append(button('Alle zurücksetzen','text-action',reset,'reset'));
   }
   function sync() {
     if ($('search').value!==(f.query||'')) $('search').value=f.query||'';
-    for(const key of ['sort','city','mood']) {
+    for(const key of ['sort','city','mood','research']) {
       const s=$(key);
       s.value=f[key]||'';
-      $(key+'-text').textContent=s.selectedOptions[0]?.textContent || '';
+      const caption=s.selectedOptions[0]?.textContent || '';
+      // The removable filter below the picker already displays the full dated label.
+      $(key+'-text').textContent=key==='research' ? s.options[0].textContent : caption;
+      if(key==='research') s.title=caption;
       $(key+'-box')?.classList.toggle('selected',!!f[key]);
     }
     for (const [key,b] of rangeButtons) {
@@ -265,7 +285,9 @@ export function createFilters(list, feedback, changed) {
     options();
     nation.addEventListener('input',options);
     city.addEventListener('input',options);
-    where.append(field('Land',nation),field('Stadt',city),field('Viertel',district),field('Bewertungen',rating));
+    if (Object.keys(countries).length>1) where.append(field('Land',nation));
+    if (searches.length) where.append(field('Suchlabel',choice(research,'research','Alle Suchlabels',draft.research)));
+    where.append(field('Stadt',city),field('Viertel',district),field('Bewertungen',rating));
     for (const name of PROFILES) {
       const k=name.toLowerCase();
       where.append(field(name,choice(VOTE_LABELS,k,'Beliebig',draft[k])));
@@ -329,6 +351,9 @@ export function createFilters(list, feedback, changed) {
     chips.set(k,chip);
   }
   $('city').replaceChildren(...choice(cityNames,'','Alle Städte').children);
+  $('research-box').hidden=!searches.length;
+  $('research').replaceChildren(...choice(research,'','Suchlabels').children);
+  $('research').addEventListener('change',e=>commit({...f,research:e.target.value}));
   $('mood').replaceChildren(...choice(MOODS,'','Bewertung').children);
   $('city').addEventListener('change',e=>locationChange(e.target.value));
   $('mood').addEventListener('change',e=>commit({...f,mood:e.target.value}));
@@ -346,5 +371,6 @@ export function createFilters(list, feedback, changed) {
     get rated(){return needsRatings(f);},
     clearMood(){ if (needsRatings(f)) commit({...f,mood:'',jameel:'',leonora:''}); },
     group(comparison){ commit({...blank(),comparison}); },
+    research(id){ commit({...f,research:id}); },
     results(){ return needsRatings(f) && !feedback.user() ? [] : selectListings(list,f,feedback.ratings,feedback.user()); }};
 }

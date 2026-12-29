@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
-import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,featuresOf,filteredPrice,indexListing,spaPhoto} from '../model.mjs';
+import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,featuresOf,filteredPrice,indexListing,spaPhoto,researchLabel,canPreviewBaths} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
 test('empty collection and listings with genuinely missing values are supported',()=>{assert.deepEqual(validateData({version:1,listings:[]}),[]);assert.deepEqual(validateData(fixture),[]);assert.equal(formatPrice(fixture.listings[1]),'Preis offen');});
 test('reject executable, credential-bearing and path-traversal URLs',()=>{for(const src of ['javascript:alert(1)','data:text/html,hi','//evil.test/x','http://insecure.test','https://user:secret@host.test','assets/../secret','assets/../../token','assets/\\secret','assets/a\nb','https://good.test/\nscript'])assert.equal(safeUrl(src,{asset:true}),'',src);assert.equal(safeUrl('assets/wohnungen/id/01.webp',{asset:true}),'assets/wohnungen/id/01.webp');});
@@ -158,4 +158,77 @@ test('versioned imports have one revision and the client contains no legacy comm
     for(const [,path] of code.matchAll(/from '(\.\/[^']+)'/g)) assert.ok(path.endsWith('.mjs?v='+version),path);
     assert.doesNotMatch(code+html,/giscus\.app|innerHTML\s*=|PROFILE_PIN/);
   }
+});
+
+test('dated searches can overlap, keep the original comparison and find secondary listing numbers',()=>{
+  const data=structuredClone(fixture),[a,b]=data.listings;
+  const manual='jameel-2026-12-29',category='anlagen-2026-12-29';
+  a.research=[manual,category];
+  b.research=[category];
+  a.comparison={id:'erstes-mal',label:'Test',code:'AA-01'};
+  a.alternativeSources=[{title:'Zweitanzeige',url:'https://example.com/123457'}];
+  assert.deepEqual(validateData(data),[]);
+  assert.equal(researchLabel(manual),'29.12.2026 · Jameel manuell');
+  assert.equal(researchLabel(category),'29.12.2026 · Wohnanlagen & Hotels');
+  const find=f=>selectListings(data.listings,f);
+  assert.deepEqual(find({research:manual}),[a]);
+  assert.equal(find({research:category}).length,2);
+  assert.deepEqual(find({comparison:'erstes-mal',research:category,features:['balcony'],areaMin:80}),[a]);
+  assert.deepEqual(find({research:manual,areaMin:81}),[]);
+  assert.deepEqual(find({query:'jameel manuell 29.12.2026'}),[a]);
+  assert.deepEqual(find({query:'123457'}),[a]);
+  assert.deepEqual(find({research:'jameel-2026-12-28'}),[]);
+  assert.equal(commentTerm(a.id),commentTerm(fixture.listings[0].id));
+});
+test('invalid, duplicated and impossible dated searches are refused',()=>{
+  const d=structuredClone(fixture), item='whirlpool-2026-12-29';
+  for(const v of ['luxus-2026-02-29','other-2026-12-29','anlagen-2026-13-01','jameel-29.12.2026','constructor-2026-01-01',null,3]){
+    assert.equal(researchLabel(v),'');
+    d.listings[0].research=[v];
+    assert.ok(validateData(d).some(x=>x.includes('Suchmarkierung')));
+  }
+  for(const x of [[item,item],null,item]) {
+    d.listings[0].research=x;
+    assert.ok(validateData(d).some(x=>x.includes('Suchmarkierung')));
+  }
+});
+test('a defective Jacuzzi and the name of a search are not evidence of a working private whirlpool',()=>{
+  const a=structuredClone(fixture.listings[0]);
+  a.research=['whirlpool-2026-12-29'];
+  a.photos=[{alt:'Eckbadewanne mit defektem Jacuzzi'}];
+  a.features=['Badewanne','Jacuzzi funktioniert nicht','Hydromassage außer Betrieb','Whirlpool defekt','Whirlpool im Spa'];
+  assert.ok(featuresOf(a).has('tub'));
+  assert.deepEqual(selectListings([a],{features:['whirlpool']}),[]);
+});
+
+test('a gallery title is optional and can only point to a validated source',()=>{
+  const d=structuredClone(fixture);
+  const site={url:'https://example.com/gallery',title:'Anlage und Fotos',gallery:'Blick auf den Innenhof'};
+  d.listings[0].neighborhood.sources=[site];
+  assert.deepEqual(validateData(d),[]);
+  site.gallery=' ';
+  assert.ok(validateData(d).some(x=>x.includes('Galerietitel')));
+  site.url='javascript:alert(1)';
+  assert.ok(validateData(d).some(x=>x.includes('Umgebungsquelle')));
+});
+
+test('district aliases share one filter and plural sauna facilities match',()=>{
+  const [a,b]=structuredClone(fixture.listings);
+  a.district='New Boulevard · Küste';
+  a.features=['Zwei Saunen und Schwimmbecken im Sportclub'];
+  b.district='Chughureti · Marjanishvili';
+  assert.deepEqual(selectListings([a,b],{district:'Neuer Boulevard',features:['sauna']}),[a]);
+  assert.deepEqual(selectListings([a,b],{district:'Chugureti'}),[b]);
+});
+
+test('bath previews are scoped to bathtub selections and do not change the result set or photo order',()=>{
+  for (const f of [{research:'whirlpool-2026-12-29'},{comparison:'whirlpool-2026-12-27'},...['free','tub','whirlpool','double','large'].map(k=>({features:[k]}))]) assert.equal(canPreviewBaths(f),true);
+  for (const f of [{},{research:'jameel-2026-12-29'},{features:['pool','gym']},{photos:'bad'}]) assert.equal(canPreviewBaths(f),false);
+  const l=structuredClone(fixture.listings[0]);
+  l.photos.push({alt:'Bad mit Whirlpoolwanne am Fenster'});
+  const before=structuredClone(l.photos);
+  assert.equal(spaPhoto(l),before.length-1);
+  assert.deepEqual(selectListings([l],{features:['whirlpool'],photos:'bad'}),[l]);
+  assert.deepEqual(before,l.photos);
+  assert.equal(spaPhoto({photos:[{alt:'Küche'}]}),-1);
 });

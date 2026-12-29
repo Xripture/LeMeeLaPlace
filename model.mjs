@@ -1,4 +1,17 @@
 export const STATUS = Object.freeze({new:'Neu entdeckt',favorite:'Favorit',viewing:'Besichtigung',rejected:'Ausgeschlossen',unavailable:'Nicht mehr verfügbar'});
+// A property can belong to several searches without changing its ID, its
+// original comparison group or the date it first appeared in the collection.
+export const RESEARCH = Object.freeze({
+  jameel:'Jameel manuell', whirlpool:'Whirlpool', anlagen:'Wohnanlagen & Hotels',
+  luxus:'Luxus', krtsanisi:'Krtsanisi'
+});
+export function researchLabel(id) {
+  const match=typeof id==='string' && id.match(/^([a-z]+)-(\d{4}-\d{2}-\d{2})$/);
+  if (!match || !Object.hasOwn(RESEARCH,match[1])) return '';
+  const date=new Date(match[2]+'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0,10)!==match[2]) return '';
+  return match[2].split('-').reverse().join('.')+' · '+RESEARCH[match[1]];
+}
 export function safeUrl(value, {asset=false}={}) {
   if(typeof value!=='string'||!value||/[\u0000-\u0020\\]/.test(value)) return '';
   if(asset && /^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').includes('..')) return value;
@@ -24,6 +37,11 @@ export function validateData(data) {
     if(!l || typeof l!=='object'){errors.push(`${name}: kein Objekt`);continue;}
     check(typeof l.id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(l.id),`${name}: ungültige ID`);
     check(!ids.has(l.id),`${name}: doppelte ID`); ids.add(l.id);
+    if (l.whirlpoolEvidence!==undefined) check(l.whirlpoolEvidence==='listing',name+': ungültiger Whirlpoolnachweis');
+    if (l.research!==undefined) {
+      check(Array.isArray(l.research) && l.research.every(researchLabel) &&
+        new Set(l.research).size===l.research.length,`${name}: ungültige oder doppelte Suchmarkierung`);
+    }
     if(l.comparison!==undefined){
       const group=l.comparison;
       check(group&&typeof group==='object',`${name}: Vergleichsgruppe muss ein Objekt sein`);
@@ -62,7 +80,10 @@ export function validateData(data) {
     check(typeof l.neighborhood?.summary==='string',`${name}: neighborhood.summary fehlt`);
     check(Array.isArray(l.neighborhood?.highlights)&&l.neighborhood.highlights.every(x=>typeof x==='string'),`${name}: neighborhood.highlights fehlt`);
     check(Array.isArray(l.neighborhood?.sources),`${name}: neighborhood.sources fehlt`);
-    for(const source of l.neighborhood?.sources||[]) check(!!safeUrl(source?.url)&&typeof source?.title==='string',`${name}: ungültige Umgebungsquelle`);
+    for(const source of l.neighborhood?.sources||[]) {
+      check(!!safeUrl(source?.url)&&typeof source?.title==='string',`${name}: ungültige Umgebungsquelle`);
+      if (source?.gallery!==undefined) check(typeof source.gallery==='string' && source.gallery.trim().length>0,`${name}: ungültiger Galerietitel`);
+    }
     if(l.mapUrl) check(!!safeUrl(l.mapUrl),`${name}: ungültiger Kartenlink`);
     const view=l.mapsView;
     check(view&&['available','unavailable'].includes(view.status),`${name}: mapsView mit Status fehlt`);
@@ -130,7 +151,12 @@ export const FEATURES = Object.freeze({
   ac:'Klimaanlage', dishwasher:'Spülmaschine', lift:'Aufzug', parking:'Stellplatz', pets:'Haustiere erlaubt',
 });
 export const displayCity = city => city === 'Tbilisi' ? 'Tiflis' : city;
-export const districtOf = l => (l.district || '').split(/ · | \/ | laut /)[0].trim();
+export function districtOf(l) {
+  const name=(l.district || '').split(/ · | \/ | laut /)[0].trim();
+  if(name==='Chughureti')return 'Chugureti';
+  if(name==='New Boulevard')return 'Neuer Boulevard';
+  return name;
+}
 export function portal(l) {
   const host = new URL(l.source.url).hostname.replace(/^www\./,'');
   return host === 'home.ss.ge' ? 'ss.ge' : host;
@@ -138,9 +164,13 @@ export function portal(l) {
 
 // Only positive evidence from the feature list and inspected photos. Questions
 // about an absent hot tub, a spa under construction etc. must not match.
-const evidence = /(?:\bkein(?:e|en|em|er)?\b|\bohne\b|unbestätigt|im Bau|nur in der Merkmalliste|nicht (?:sichtbar|belegt|vorhanden|bestätigt))/i;
+const evidence = /(?:\bkein(?:e|en|em|er)?\b|\bohne\b|unbestätigt|im Bau|defekt|außer Betrieb|funktioniert nicht|nicht funktionsfähig|nur in der Merkmalliste|nicht (?:sichtbar|belegt|vorhanden|bestätigt))/i;
 const bath = /whirl|jacuzzi|hot[ -]?tub|sprudelwanne|hydromassage|(?:wanne|bad).*düsen|düsen.*wanne/i;
 const seats = /(?:zwei(?:en)?|beiden?|2) (?:[\p{L}-]+ ){0,3}(?:kopfstützen|nackenstützen)|(?:für|platz für) (?:zwei|2)(?: personen)?\b/iu;
+export function canPreviewBaths(filters) {
+  return filters.research?.startsWith('whirlpool-') || filters.comparison?.startsWith('whirlpool-') ||
+    ['whirlpool','large','double','tub','free'].some(key=>filters.features?.includes(key));
+}
 export function spaPhoto(l) {
   const pair = l.photos.findIndex(p => seats.test(p.alt) && /wanne|whirl|jacuzzi/i.test(p.alt));
   if (pair >= 0) return pair;
@@ -164,7 +194,7 @@ export function featuresOf(l) {
   has('pool', /(?<!whirl)pool|schwimm(?:bad|becken)|hallenbad/i.test(list.replace(/whirl[ -]?pool/gi,'')));
   has('spa', /\bspa\b|wellnessbereich/i.test(list));
   has('gym', /fitness|(?:^|\W)gym\b/i.test(list));
-  has('sauna', /sauna/i.test(list));
+  has('sauna', /sauna|saunen/i.test(list));
   const layout = [l.title,...l.features].filter(s => !evidence.test(s)).join('\n');
   has('duplex', /maisonette|duplex|triplex|\b(?:zwei|drei|2|3)[ -]?(?:stöckig|geschossig|etagig)|(?:auf |über |^)(?:zwei|drei|2|3) (?:wohn)?(?:ebenen|etagen|stockwerke)/im.test(layout));
   has('penthouse', /penthouse/i.test(layout));
@@ -186,17 +216,18 @@ export function featuresOf(l) {
 }
 
 const lower = v => String(v ?? '').toLocaleLowerCase('de').normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss');
-const priority = ['TB-03','BA-06','TB-09','TB-01','TB-08','BA-01','TB-04','BA-08','TB-02','BA-02','TB-34','TB-12'];
+const priority = ['WP-07','CO-01','LX-01','KR-01','JM-01','LX-04','CO-07','GR-13','KR-21','GR-17','JM-14','GR-01','TB-03','BA-06','TB-09','TB-01','TB-08','BA-01','TB-04','BA-08','TB-02','BA-02','TB-34','TB-12'];
 const index = new WeakMap();
 export function indexListing(l) {
   if (!index.has(l)) {
     const features = featuresOf(l);
     const site = portal(l);
     const text = lower([l.id,l.comparison?.code,l.comparison?.id,l.comparison?.label,l.title,l.city,displayCity(l.city),
-      l.country,l.district,l.summary,l.mapsView?.address,site,...l.features,...[...features].map(key => FEATURES[key]),
+      ...(l.research||[]).map(researchLabel),l.source.url,...(l.alternativeSources||[]).map(s=>s.url),
+      l.country,l.district,districtOf(l),l.summary,l.mapsView?.address,site,...l.features,...[...features].map(key => FEATURES[key]),
       features.has('whirlpool') ? 'Jacuzzi' : '',features.has('duplex') ? 'Duplex' : ''].join(' '));
     let rank = priority.indexOf(l.comparison?.code);
-    if (l.comparison?.id === 'whirlpool-2026-12-27') rank = 1.5 + 3 * (Number(l.comparison.code.slice(3)) - 1);
+    if (l.comparison?.id === 'whirlpool-2026-12-27') rank = 13.5 + 3 * (Number(l.comparison.code.slice(3)) - 1);
     index.set(l,{features,site,text,rank:rank < 0 ? Infinity : rank});
   }
   return index.get(l);
@@ -217,7 +248,8 @@ export function selectListings(listings, filters={}, ratings=new Map(),viewer) {
   const words=lower(query).trim().split(/\s+/).filter(Boolean);
   const selected=listings.filter(l=>{
     if ((city && l.city!==city) || (country && l.country!==country) || (district && districtOf(l)!==district) ||
-        (comparison && l.comparison?.id!==comparison) || (status && l.status!==status) ||
+        (comparison && l.comparison?.id!==comparison) || (filters.research && !l.research?.includes(filters.research)) ||
+        (status && l.status!==status) ||
         (currency && currency!==l.price.currency) || (type && l.type!==type)) return false;
     if (!within(filteredPrice(l,filters),filters.priceMin,filters.priceMax) || !within(l.area,filters.areaMin,filters.areaMax) ||
         !within(l.rooms,filters.roomsMin,filters.roomsMax) || !within(l.bedrooms,filters.bedroomsMin)) return false;
