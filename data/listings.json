@@ -79297,6 +79297,1561 @@
         "archivedAt": "2026-12-29"
       },
       "mapUrl": "https://www.google.com/maps/place/Ilia+Chavchavadze+Avenue+33,+T'bilisi/@41.7104397,44.7642971,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40447333d90e0801:0x78911d0184d279d8!8m2!3d41.7104397!4d44.7642971!16s%2Fg%2F11gzh8dbt?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "id": "tbilisi-saburtalo-gym-korter-299025",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-01",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "photo",
+        "photo": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/12.webp"
+      },
+      "title": "Privates Gym und Whirlpoolwanne in Saburtalo",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Saburtalo",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "note": "Korter nennt 1.200 USD pro Monat. Der erste und letzte Monat sowie eine Kaution werden im Voraus verlangt. Eine zweite Anzeige mit denselben Wohnfotos nennt 1.600 USD.",
+        "qualifier": "Zweitangebot 1.600 $ · Keine Haustiere"
+      },
+      "area": 250,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floor": 8,
+      "totalFloors": 9,
+      "address": "Zaza Panaskertel-Tsitsishvili St 14, Tbilisi",
+      "source": {
+        "name": "Korter · 299025",
+        "url": "https://korter.ge/en/apartments-for-rent-tbilisi/299025"
+      },
+      "alternativeSources": [
+        {
+          "title": "Korter · 1.600 USD, 220 m², Hausnummer 13a",
+          "url": "https://korter.ge/en/apartments-for-rent-tbilisi/488905"
+        }
+      ],
+      "summary": "Hinter einer Glastür liegt ein eigener Trainingsraum mit Spiegelwand, Ergometer und Bauchbank. Im Bad stehen zwei Waschbecken neben einer Whirlpoolwanne mit einer Kopfstütze.",
+      "description": "Vom Esstisch blickt man über die Stadt. Drei getrennte Schlafzimmer lassen euch genug Spielraum für ein Büro zu zweit. Ein kleiner Schreibtisch am Fenster ist schon zu sehen.\n\nBei Korter ist dieselbe Einrichtung zweimal abgebildet. Die Hauptanzeige nennt fünf Zimmer, 250 m² und Hausnummer 14. Die zweite nennt sechs Zimmer, 220 m² und Hausnummer 13a. Die Miete und die genaue Adresse vorab schriftlich bestätigen lassen. Die Hauptanzeige schließt Haustiere aus.",
+      "features": [
+        "Privater Fitnessraum mit Spiegelwand, Ergometer und Bauchbank",
+        "Whirlpoolwanne mit sichtbaren Düsen und einer Kopfstütze",
+        "Drei Schlafzimmer und drei Bäder",
+        "Büro in einem der zusätzlichen Schlafzimmer möglich",
+        "Schreibtisch am Fenster",
+        "Balkon",
+        "Möbliert"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/01.webp",
+          "alt": "Wohnraum mit Ledersofa, Esstisch und Kronleuchter vor der langen Fensterfront",
+          "caption": "Wohnraum mit Ledersofa, Esstisch und Kronleuchter vor der langen Fensterfront · Foto 1 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869655.jpg",
+          "originalSha256": "290b9778df2dbd24610ad5b684063bfc9d330466dad63836a9b6b3b5027a599b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/02.webp",
+          "alt": "Esstisch mit weitem Blick über Tiflis",
+          "caption": "Esstisch mit weitem Blick über Tiflis · Foto 2 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869653.jpg",
+          "originalSha256": "cbe1fd249abe8c9f074393f8324df6c541e97ddca87d34363d0a7df910a3ab86",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/03.webp",
+          "alt": "Ledersofa und offene Küche unter einem runden Kronleuchter",
+          "caption": "Ledersofa und offene Küche unter einem runden Kronleuchter · Foto 3 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869654.jpg",
+          "originalSha256": "05bde39664ba731c0b5f5c5cbdc416b863b14e0bb6aec8b92c38c4fe93ada76c",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/04.webp",
+          "alt": "Doppelbett, Ledersessel und Spiegel neben der Glasfläche zum Wohnraum",
+          "caption": "Doppelbett, Ledersessel und Spiegel neben der Glasfläche zum Wohnraum · Foto 4 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869656.jpg",
+          "originalSha256": "6975b933dc43c88807fb6afd174fa5f87c3925b9c747820cab6431fdb6d76144",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/05.webp",
+          "alt": "Schmaler Flur mit dunklen Einbauschränken",
+          "caption": "Schmaler Flur mit dunklen Einbauschränken · Foto 5 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869652.jpg",
+          "originalSha256": "2afeae4266e69acadb21b03f82ac31b78b9cbfc0481ea8b870a77bd68e4d5358",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/06.webp",
+          "alt": "Bett und gepolsterte Bank vor den Vorhängen",
+          "caption": "Bett und gepolsterte Bank vor den Vorhängen · Foto 6 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869659.jpg",
+          "originalSha256": "01ebb4b59cfec78eaee72e4f1ee7062d5b3c6c3755a6e6a229af1b9a4608ff94",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/07.webp",
+          "alt": "Dunkles Holzbett unter einer Deckenleuchte",
+          "caption": "Dunkles Holzbett unter einer Deckenleuchte · Foto 7 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869658.jpg",
+          "originalSha256": "8a90db0ab0005358e38f66db3a7526903626250808b03a51b4e4c1c4fc3569cc",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/08.webp",
+          "alt": "Spiegelschrank mit ausgezogener Schublade",
+          "caption": "Spiegelschrank mit ausgezogener Schublade · Foto 8 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869657.jpg",
+          "originalSha256": "83a4cb0ad2c8c569a53d04043d2bd0bb4b343e983ec838bf7d236790877bb778",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/09.webp",
+          "alt": "Helles Bad mit WC und dunklem Waschtisch",
+          "caption": "Helles Bad mit WC und dunklem Waschtisch · Foto 9 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869660.jpg",
+          "originalSha256": "3f0a700f454767f8f1af8d57bb049d111a0ad6bca5b1b7adb875d891bedda57d",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/10.webp",
+          "alt": "Zwei Waschbecken, Milchglastrennwand und Wannenrand",
+          "caption": "Zwei Waschbecken, Milchglastrennwand und Wannenrand · Foto 10 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869661.jpg",
+          "originalSha256": "6898431462fc981d40b6db71ef2e7bf8697f22932fde4a1b8032f3873674bebe",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/11.webp",
+          "alt": "Whirlpoolwanne mit sichtbaren Düsen, Sichtfenster und einer Kopfstütze",
+          "caption": "Whirlpoolwanne mit sichtbaren Düsen, Sichtfenster und einer Kopfstütze · Foto 11 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869663.jpg",
+          "originalSha256": "64a1febd96d29d474b4fcd2e2a6637d2edccec6b3b933e910664daa367d224e7",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/12.webp",
+          "alt": "Eigener Fitnessraum mit Spiegelwand, Ergometer und Bauchbank hinter einer Glastür",
+          "caption": "Eigener Fitnessraum mit Spiegelwand, Ergometer und Bauchbank hinter einer Glastür · Foto 12 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869662.jpg",
+          "originalSha256": "d81cfd92040610b103dcc1b9cc489d1211f82e895117a958bc64fbecb69b7e07",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/13.webp",
+          "alt": "Waschmaschine unter dem Waschtisch und großer Wandspiegel",
+          "caption": "Waschmaschine unter dem Waschtisch und großer Wandspiegel · Foto 13 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869666.jpg",
+          "originalSha256": "fd5931349caed2619d69fbda0a7b438ae1291fa953ff9e45309dad7cdf2fbc36",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/14.webp",
+          "alt": "Bett gegenüber dem Wandfernseher und hellen Paneelen",
+          "caption": "Bett gegenüber dem Wandfernseher und hellen Paneelen · Foto 14 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869665.jpg",
+          "originalSha256": "7613875cb7f567904f666b27a5fbcd63e9c8783b1c5f1ca3d1a495e220f2188b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/15.webp",
+          "alt": "Bett und kleiner Schreibtisch am Fenster mit roten Vorhängen",
+          "caption": "Bett und kleiner Schreibtisch am Fenster mit roten Vorhängen · Foto 15 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869664.jpg",
+          "originalSha256": "b14d934bcca6466af6e6d3bf40b533c5e6965578a4ff3c587c3fe13f1faccf81",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/16.webp",
+          "alt": "Bett an der Lamellenwand neben einem Spiegel",
+          "caption": "Bett an der Lamellenwand neben einem Spiegel · Foto 16 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869668.jpg",
+          "originalSha256": "e673f2e8ba05a9c5cb9a22a96ee7913dc96968488a29564fbef81b3a84e2a04a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/17.webp",
+          "alt": "Schreibtisch mit Stuhl, Doppelbett und orangefarbenen Vorhängen",
+          "caption": "Schreibtisch mit Stuhl, Doppelbett und orangefarbenen Vorhängen · Foto 17 von 17",
+          "sourceUrl": "https://korter.ge/en/apartments-for-rent-tbilisi/299025",
+          "credit": "Inserat 299025 bei korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/1280x960/2869667.jpg",
+          "originalSha256": "13c29d181e844c261535f15c7a0c44e88d9e74dc58dca55878059c429a791e39",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/tbilisi-saburtalo-gym-korter-299025/01.webp",
+      "neighborhood": {
+        "summary": "Die Seitenstraße liegt oberhalb der Bakhtrioni Street. Auf der Karte sind dort Restaurants und Cafés eingezeichnet. Für einen Abend im Zentrum ist auch der Bus eine Option.",
+        "highlights": [
+          "In der Umgebung sind zwei Läden von Spar, der Miro-Park und der Ikalto Hill Park eingezeichnet.",
+          "Die Linie 342 fährt über die Panaskerteli und die Bakhtrioni Street Richtung Rustaweli-Allee.",
+          "Beim Spaziergang zurück zur Wohnung auf die Steigung und durchgehende Gehwege achten."
+        ],
+        "sources": [
+          {
+            "title": "Wikiroutes · Buslinie 342 ab Ikalto Hill",
+            "url": "https://wikiroutes.info/en/tbilisi?routes=82368"
+          },
+          {
+            "title": "Yandex Maps · Hausnummer 14 und Nahverkehr",
+            "url": "https://yandex.com.ge/maps/10277/tbilisi/house/YE0YcQFnTE0AQFprfXtweHhqbA%3D%3D/"
+          },
+          {
+            "title": "Google Maps · Zaza Panaskertel-Tsitsishvili St 14, Tbilisi",
+            "url": "https://www.google.com/maps/place/Zaza+Panaskertel-Tsitsishvili+St+14,+T'bilisi/@41.7188599,44.7661929,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4044732670f1c2c3:0x1e2c09c013664297!8m2!3d41.7188599!4d44.7661929!16s%2Fg%2F11s39m_p3w?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Welcher Preis, welche Fläche und welche Hausnummer gelten für genau diese Wohnung?",
+        "Bleiben Ergometer und Bank im Zimmer und funktionieren alle Wannendüsen?",
+        "Wie groß ist die Liegefläche der Wanne?",
+        "Welche Kaution, Nebenkosten und Mindestmietdauer gelten?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Zaza Panaskertel-Tsitsishvili St 14, Tbilisi",
+        "locationPrecision": "street",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2791.9470731504302!2d44.7661929!3d41.7188599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4044732670f1c2c3%3A0x1e2c09c013664297!2sZaza%20Panaskertel-Tsitsishvili%20St%2014%2C%20T'bilisi!5e1!3m2!1sde!2sge!4v1798559313850!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Der Pin zeigt Nummer 14 aus dem Hauptinserat. Wegen der abweichenden Hausnummer 13a im zweiten Angebot dient er nur zur Orientierung in der Straße."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 17,
+        "archivedCount": 17,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Zaza+Panaskertel-Tsitsishvili+St+14,+T'bilisi/@41.7188599,44.7661929,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4044732670f1c2c3:0x1e2c09c013664297!8m2!3d41.7188599!4d44.7661929!16s%2Fg%2F11s39m_p3w?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "id": "tbilisi-vera-gym-ss-35495991",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-02",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "photo",
+        "photo": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/10.webp"
+      },
+      "title": "Boxdummy und Hantelbank unter dem Glasdach",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Vera",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 1100,
+        "currency": "USD",
+        "period": "month",
+        "note": "1.100 USD monatlich laut ss.ge. Kaution, Nebenkosten und die genaue Laufzeit erfragen."
+      },
+      "area": 80,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floor": 7,
+      "totalFloors": 11,
+      "address": "Merab Kostava Street, hinter dem Holiday Inn, Tbilisi",
+      "source": {
+        "name": "ss.ge · 35495991",
+        "url": "https://home.ss.ge/en/real-estate/en-35495991"
+      },
+      "summary": "Im verglasten Fitnessraum stehen eine verstellbare Hantelbank, Kurzhanteln, ein Ergometer und ein freistehender Boxdummy. Die beiden Ansichten auf Bild 10 und 11 zeigen, wie viel Platz zwischen den Geräten bleibt.",
+      "description": "Die Wohnung hat ein Schlafzimmer und eine Eckbadewanne neben dem blauen Mosaikboden. Der Anbieter beschreibt sie als frisch renoviert und bietet an, auf Wunsch einen Teil des Wohnzimmers abzutrennen. Für zwei Schreibtische wäre das die interessanteste Variante. Vorab die Maße für den verbleibenden Wohnbereich erfragen.",
+      "features": [
+        "Eigener Fitnessraum mit Glasdach und Fensterfront",
+        "Boxdummy, Hantelbank, Kurzhanteln und Ergometer",
+        "Eckbadewanne",
+        "Büro durch Abtrennung im Wohnraum denkbar",
+        "Balkon",
+        "Klimaanlage und Heizung",
+        "Aufzug",
+        "Möbliert"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/01.webp",
+          "alt": "Helle Küche mit rundem weißem Tisch und weißen Stühlen",
+          "caption": "Helle Küche mit rundem weißem Tisch und weißen Stühlen · Foto 1 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/6_5ed23f78-e7ff-4cf5-a116-d020b8049851.jpg",
+          "originalSha256": "a4c5be8c753fc531ae4d5434506b092542a52e939fe1c883dda94071c542da5b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/02.webp",
+          "alt": "Kühlschrank und Essplatz mit weißen Stühlen",
+          "caption": "Kühlschrank und Essplatz mit weißen Stühlen · Foto 2 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/7_57f75b1f-0a20-4493-8f92-2f403c1bd4fc.jpg",
+          "originalSha256": "4db82b0bd813011c92c4737aceafee248caf1eec9fcb2e22d8a3163151781bbe",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/03.webp",
+          "alt": "Küchenzeile mit heller Front und dunkler Rückwand",
+          "caption": "Küchenzeile mit heller Front und dunkler Rückwand · Foto 3 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/8_5e24fd38-356d-4603-b771-8c18fd57b09d.jpg",
+          "originalSha256": "2b63896061f42e111dd44272c2c392101544951c4537467ab60fc11b4753cdc1",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/04.webp",
+          "alt": "Wohnraum mit braunen Sofas und gemustertem Boden",
+          "caption": "Wohnraum mit braunen Sofas und gemustertem Boden · Foto 4 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/2_43b14bd6-cd7b-446d-a9bf-086b2b86138a.jpg",
+          "originalSha256": "b8407e6492120075941d331475e771a9205d7eb3f2327ee707d55ab7cfb16f63",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/05.webp",
+          "alt": "Fernseher und zwei Sessel im Wohnbereich",
+          "caption": "Fernseher und zwei Sessel im Wohnbereich · Foto 5 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/10_90730343-16eb-4db8-bc16-25f4e1ab5ce0.jpg",
+          "originalSha256": "afe1b404853610ac334d5a964f13309a3b8da95c7ed30a172141466c8e5d9e76",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/06.webp",
+          "alt": "Flur mit glänzendem grünem Boden",
+          "caption": "Flur mit glänzendem grünem Boden · Foto 6 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/0_c6a2a330-a0ea-4667-80dc-e3fc39dc4c63.jpg",
+          "originalSha256": "aa6e743338d9c33bc1eba733015a0575e714fcc2c3ebf4d835ea66bac2e8fc8e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/07.webp",
+          "alt": "Schlafzimmer mit indirektem Licht am Bett",
+          "caption": "Schlafzimmer mit indirektem Licht am Bett · Foto 7 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/14_cc8aea78-d227-4310-9823-20be8af72825.jpg",
+          "originalSha256": "927e49f55f7fd2aa7ce6476286c4bdf0c785fff87db8d4ccea7b908955d7ef91",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/08.webp",
+          "alt": "Sitzplatz zwischen den Schlafzimmerfenstern",
+          "caption": "Sitzplatz zwischen den Schlafzimmerfenstern · Foto 8 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/0_263041ea-8233-4e13-bec7-2e6454095087.jpg",
+          "originalSha256": "d2794d33855060c2c87997f10c0a017cb60153b900f9b6cfd549d4642a096a61",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/09.webp",
+          "alt": "Bett neben der Glasfläche zum Trainingsbereich",
+          "caption": "Bett neben der Glasfläche zum Trainingsbereich · Foto 9 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/4_f88d25c4-df39-400b-84a0-7b6546a0e9f0.jpg",
+          "originalSha256": "27bf4151396528c6e497082245027c4a8ff1a3457d061ab423f1dd7680561b90",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/10.webp",
+          "alt": "Privater Fitnessraum mit verstellbarer Hantelbank, Kurzhanteln und Ergometer am Fenster",
+          "caption": "Privater Fitnessraum mit verstellbarer Hantelbank, Kurzhanteln und Ergometer am Fenster · Foto 10 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/10_34b568d6-16fa-4e31-941f-4ed540895726.jpg",
+          "originalSha256": "baed4aacc3e8ed6efc7ca0204efce28dd4e5c060c6d69720f399c4f85219af1c",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/11.webp",
+          "alt": "Freistehender Boxdummy, Handschuhe und Hantelbank unter dem Glasdach",
+          "caption": "Freistehender Boxdummy, Handschuhe und Hantelbank unter dem Glasdach · Foto 11 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/17_bb513b6b-20da-476d-a1bb-8b8953cde9d5.jpg",
+          "originalSha256": "b5621a235dfd6aa4c1507a6bdb5552c4b9ce9af7d1e5b13797207282c6b0fadb",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/12.webp",
+          "alt": "Eckbadewanne, Waschtisch und Waschmaschine auf blauem Mosaikboden",
+          "caption": "Eckbadewanne, Waschtisch und Waschmaschine auf blauem Mosaikboden · Foto 12 von 12",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-35495991",
+          "credit": "Inserat 35495991 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260514/15_6871785f-3988-457b-8627-bf41b59d5b53.jpg",
+          "originalSha256": "101fa3bcf6468349301f3e8ede642ff9d1fdff080168b66ee5023b9247e438dc",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/tbilisi-vera-gym-ss-35495991/01.webp",
+      "neighborhood": {
+        "summary": "Der Anbieter nennt die Rückseite des Holiday Inn als Orientierung. Rund um den Sportpalast liegen Restaurants und die Metrostation Technical University. Das Hotel ist hier nur ein Orientierungspunkt.",
+        "highlights": [
+          "Die Metro ist ein guter Ausgangspunkt für Fahrten ins Zentrum.",
+          "Die Kreuzungen an der Kostava Street und am Heldenplatz vor Ort auf Fußwege und Verkehrslärm prüfen."
+        ],
+        "sources": [
+          {
+            "title": "Holiday Inn Tbilisi · Lage am Sportpalast und Metro",
+            "url": "https://www.ihg.com/holidayinn/hotels/us/en/tbilisi/tbsms/hoteldetail"
+          },
+          {
+            "title": "Google Maps · Merab Kostava Street, Tbilisi",
+            "url": "https://www.google.com/maps/place/Merab+Kostava+St,+T'bilisi/@41.7188761,44.7783799,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x404472d615acd59f:0xa2b1f1edc693c03!8m2!3d41.7188761!4d44.7783799!16s%2Fg%2F11cnwm9bxn?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Gehören Boxdummy, Gewichte, Bank und Fahrrad zum Mietinventar?",
+        "Wie wird der Raum unter dem Glasdach im Sommer gekühlt und im Winter beheizt?",
+        "Was kostet die Abtrennung für ein Büro und passen dort zwei Schreibtische hinein?",
+        "Wie lauten Hausnummer, Mindestlaufzeit, Nebenkosten und Haustierregelung?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Merab Kostava Street, Tbilisi",
+        "locationPrecision": "street",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2791.9463693503667!2d44.7783799!3d41.71887609999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x404472d615acd59f%3A0xa2b1f1edc693c03!2sMerab%20Kostava%20St%2C%20T'bilisi!5e1!3m2!1sde!2sge!4v1798559264579!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Das Inserat nennt die Straße und das Holiday Inn als Orientierung. Die Hausnummer ist offen. Der Pin zeigt die Straße."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 12,
+        "archivedCount": 12,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Merab+Kostava+St,+T'bilisi/@41.7188761,44.7783799,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x404472d615acd59f:0xa2b1f1edc693c03!8m2!3d41.7188761!4d44.7783799!16s%2Fg%2F11cnwm9bxn?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "id": "tbilisi-vake-gym-ss-36106993",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-03",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "photo",
+        "photo": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/10.webp"
+      },
+      "title": "Arbeitszimmer mit Laufband am Vake-Park",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Vake",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 2200,
+        "currency": "USD",
+        "period": "month",
+        "note": "2.200 USD monatlich laut ss.ge. Betriebskosten für die Wohnung und die Garage separat erfragen.",
+        "qualifier": "Büro und Gym im selben Raum"
+      },
+      "area": 190,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "floor": 4,
+      "totalFloors": 7,
+      "address": "Niko Tskhvedadze Street 40, Tbilisi",
+      "source": {
+        "name": "ss.ge · 36106993",
+        "url": "https://home.ss.ge/en/real-estate/en-36106993"
+      },
+      "summary": "Im Arbeitszimmer stehen ein Laufband und ein zweites Trainingsgerät neben dem Schreibtisch. Das Fenster geht ins Grüne. Für parallele Gespräche und Training lässt sich ein weiteres Zimmer als Büro einplanen.",
+      "description": "Der Anbieter beschreibt drei Schlafzimmer, ein kombiniertes Arbeits- und Trainingszimmer, zwei Küchen und vier Bäder. Die Zimmerübersicht zählt vier Schlafzimmer. Die Aufteilung folgt hier dem ausführlicheren Text. Von den Bädern gibt es keine Bilder.\n\nDer Balkon mit kleinem Glastisch öffnet sich zur Stadt. Haustiere sind bei ss.ge als erlaubt markiert.",
+      "features": [
+        "Privater Fitnessbereich im Arbeitszimmer mit Laufband und zweitem Trainingsgerät",
+        "Arbeitszimmer mit Schreibtisch und Sofa",
+        "Drei Schlafzimmer laut Beschreibung",
+        "Zwei Küchen und vier Bäder laut Anbieter",
+        "Balkon mit Stadtblick",
+        "Haustiere erlaubt laut Inserat",
+        "Garage und Aufzug",
+        "Klimaanlage und Heizung",
+        "Möbliert"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/01.webp",
+          "alt": "Schwarzes Sofa vor einer gemusterten Fernsehwand",
+          "caption": "Schwarzes Sofa vor einer gemusterten Fernsehwand · Foto 1 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/16_6565a328-697a-4ca8-8e67-aa94cfb5f5e8.jpg",
+          "originalSha256": "9fa6402365bf2534a2c2b88eee97afd7ba7d3da84842d2360fbe8a4220c88ab0",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/02.webp",
+          "alt": "Doppelbett und geschwungene helle Liege am Eckfenster",
+          "caption": "Doppelbett und geschwungene helle Liege am Eckfenster · Foto 2 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/7_1747d2ea-d4a3-4def-a135-6faba3f92861.jpg",
+          "originalSha256": "b54db7db64bf3da87f1c6d9c4d7d6102f5e2f173a025f3157ff1f5cd8618c3cf",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/03.webp",
+          "alt": "Wohnraum mit Ledersofa und Kamineinfassung",
+          "caption": "Wohnraum mit Ledersofa und Kamineinfassung · Foto 3 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/19_0ddbab41-908e-49aa-9a4b-03224cd3b4ab.jpg",
+          "originalSha256": "15d66d010a8cbcdd18dede276d382bf187c96ffcb8ac749ddc9fc066a2944b63",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/04.webp",
+          "alt": "Küche mit Glastisch und hellen und dunklen Fronten",
+          "caption": "Küche mit Glastisch und hellen und dunklen Fronten · Foto 4 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/17_fa1c28c8-e48a-4924-829b-4f4b4d3daa8e.jpg",
+          "originalSha256": "4a2d100cb4a282288e8f29a0aac576b2c1e8b9039c0ec947d544f05f0998dfc4",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/05.webp",
+          "alt": "Erhöhtes Bett mit Schubladen und Sofa im selben Zimmer",
+          "caption": "Erhöhtes Bett mit Schubladen und Sofa im selben Zimmer · Foto 5 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/2_e5883c65-6ddf-444f-9c50-eedcd52ca352.jpg",
+          "originalSha256": "38181538b27cf017448dd60c0a7993f09b08feffa56cdf6e498e3d4a41149008",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/06.webp",
+          "alt": "Doppelbett zwischen Schrank und Balkontür",
+          "caption": "Doppelbett zwischen Schrank und Balkontür · Foto 6 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/5_5eec9f20-a340-4945-a9ed-beb896fc4058.jpg",
+          "originalSha256": "98362baef48bad56d5aad2aa360f127dee5d1cf1c5147416a68dd8e2ab3dcc83",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/07.webp",
+          "alt": "Sofa, Fernseher und Schrank im Wohnraum",
+          "caption": "Sofa, Fernseher und Schrank im Wohnraum · Foto 7 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/11_83a692ab-92d6-4e2d-93ae-807dfb95c6c3.jpg",
+          "originalSha256": "fb5d9a436ee988a2fb72332d53c1a3ab830dc2b9674b4d46c42286cebe812cc3",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/08.webp",
+          "alt": "Blick auf die helle Liege und das Doppelbett",
+          "caption": "Blick auf die helle Liege und das Doppelbett · Foto 8 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/13_3394335c-4bba-490a-96d0-26a5db8470f6.jpg",
+          "originalSha256": "ea31e4128414dfc432b6a4658074ea145a1f02af00e34b9534324bfc10d86eff",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/09.webp",
+          "alt": "Glastisch auf dem Balkon mit Blick über Tiflis",
+          "caption": "Glastisch auf dem Balkon mit Blick über Tiflis · Foto 9 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/17_9a2ba265-8bfa-40e5-af4f-3fc7dfb06f34.jpg",
+          "originalSha256": "eeed346de99dd09a0ecbb2c4ea194e96b572c27d98f9f3de75efb2b8a994511b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/10.webp",
+          "alt": "Schreibtisch und Sofa neben einem Laufband und einem zweiten Trainingsgerät am Fenster zum Grünen",
+          "caption": "Schreibtisch und Sofa neben einem Laufband und einem zweiten Trainingsgerät am Fenster zum Grünen · Foto 10 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-36106993",
+          "credit": "Inserat 36106993 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20260710/9_df973a93-7af5-4877-978b-acbbecb7ad68.jpg",
+          "originalSha256": "a75b5e5127eb2ee2ebabd26182c1a259e2d035c63fbd4d006502ddcb30c21d6b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/tbilisi-vake-gym-ss-36106993/09.webp",
+      "neighborhood": {
+        "summary": "Die Straße liegt am Hang beim Vake-Park. Für Spaziergänge bieten sich der Park und die Wege oberhalb davon in Richtung Schildkrötensee an.",
+        "highlights": [
+          "Die Karte zeigt die Nähe zum Park am oberen Hang. Den direkt zugänglichen Parkeingang vor Ort prüfen.",
+          "Der See liegt weiter oben. Für den Aufstieg ist die kurze Zeitangabe aus dem Inserat unsicher."
+        ],
+        "sources": [
+          {
+            "title": "Georgia Travel · Vake-Park",
+            "url": "https://georgia.travel/ka/%E1%83%95%E1%83%90%E1%83%99%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%90%E1%83%A0%E1%83%99%E1%83%98"
+          },
+          {
+            "title": "Georgia Travel · Schildkrötensee",
+            "url": "https://georgia.travel/turtle-lake"
+          },
+          {
+            "title": "Google Maps · Niko Tskhvedadze Street 40, Tbilisi",
+            "url": "https://www.google.com/maps/place/Niko+Tskhvedadze+St+40,+T'bilisi/@41.7066707,44.7557957,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40447349f731b9b5:0xebd08d2c23c172bf!8m2!3d41.7066707!4d44.7557957!16s%2Fg%2F11v0cx5jqf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Bleiben Laufband und zweites Gerät in der Wohnung?",
+        "Zeigt ein Grundriss drei Schlafzimmer und ein kombiniertes Büro mit Gym?",
+        "Gibt es Bilder aller Bäder und der zweiten Küche?",
+        "Sind Garage, Nebenkosten und die Haltung einer Katze im Vertrag enthalten?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Niko Tskhvedadze Street 40, Tbilisi",
+        "locationPrecision": "building",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2792.4765629527233!2d44.75579569999999!3d41.70667069999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40447349f731b9b5%3A0xebd08d2c23c172bf!2sNiko%20Tskhvedadze%20St%2040%2C%20T'bilisi!5e1!3m2!1sde!2sge!4v1798559290628!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Der Pin zeigt die im Inserat genannte Nummer 40. Den Zugang von der Hangseite vor der Besichtigung klären."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 10,
+        "archivedCount": 10,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Niko+Tskhvedadze+St+40,+T'bilisi/@41.7066707,44.7557957,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40447349f731b9b5:0xebd08d2c23c172bf!8m2!3d41.7066707!4d44.7557957!16s%2Fg%2F11v0cx5jqf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "id": "batumi-angisa-gym-yourmove-294091",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-04",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "photo",
+        "photo": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/20.webp"
+      },
+      "title": "Haus mit Kraftstation, Boxsack und eigenem Pool",
+      "city": "Batumi",
+      "country": "Georgien",
+      "district": "Angisa",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "note": "YourMove nennt 2.000 USD für die Langzeitmiete. Die letzte Aktualisierung war am 10.10.2023. Vor jeder Planung den heutigen Monatspreis und die Verfügbarkeit klären.",
+        "qualifier": "Anzeige von 2023 · Verfügbarkeit offen"
+      },
+      "area": 250,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 6,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "floor": null,
+      "totalFloors": 3,
+      "address": "Angisa Street, erste Sackgasse, Batumi",
+      "source": {
+        "name": "YourMove · 294091",
+        "url": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/"
+      },
+      "summary": "Ein eigener Raum mit Kraftstation, Latzug, Spiegel und Boxsack, ein Außenpool im Garten und eine Eckwanne mit Düsen. Der Anbieter hat die Anzeige zuletzt am 10. Oktober 2023 aktualisiert. Preis und Verfügbarkeit sind offen.",
+      "description": "Das möblierte Haus hat drei Etagen, vier Schlafzimmer und zwei Bäder. Ein Schreibtisch steht schon in einem der Zimmer. Für ein gemeinsames Büro käme eines der übrigen Schlafzimmer infrage. Die Einrichtung mit Rundbögen und Kamin wirkt klassischer als bei den anderen Treffern.\n\nYourMove nennt ein 500 m² großes Grundstück und vermietet nur langfristig. Auf den Fotos sind der ummauerte Hof und Stufen zum Pool zu sehen. Ob die Geräte und der Pool heute noch so nutzbar sind, sollte ein aktueller Rundgang zeigen.",
+      "features": [
+        "Eigener Fitnessraum mit Kraftstation und Boxsack",
+        "Privater Außenpool im Hof",
+        "Whirlpoolwanne mit sichtbaren Düsen",
+        "Haus auf drei Etagen mit vier Schlafzimmern",
+        "Schreibtisch im Schlafzimmer und Platz für ein Büro",
+        "Veranda, Balkon und Garten",
+        "Klimaanlage und Zentralheizung",
+        "Spülmaschine und Waschmaschine",
+        "Parkplatz und Grill"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/01.webp",
+          "alt": "Gelbes Haus mit rotem Dach und gepflastertem Hof",
+          "caption": "Gelbes Haus mit rotem Dach und gepflastertem Hof · Foto 1 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/2ad14ced-d2cf-46df-bed3-54317f7ca317.jpg.webp",
+          "originalSha256": "30ac4c57ff5bf5955c18315c52502884e0c4e2a0694e9c5195a5965154a07046",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/02.webp",
+          "alt": "Außenpool mit Holzstufen und Palmen im Garten",
+          "caption": "Außenpool mit Holzstufen und Palmen im Garten · Foto 2 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/d4a883e6-1f81-4acf-a63e-ca05a4caedec.jpg.webp",
+          "originalSha256": "18d61beb3c151aed707e54b88fd20a5e6a6bed79e3661f882b5da040be6d7878",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/03.webp",
+          "alt": "Schlafzimmer mit kleinem Schreibtisch und blauer Bettdecke",
+          "caption": "Schlafzimmer mit kleinem Schreibtisch und blauer Bettdecke · Foto 3 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192670439_2878940459016206_8570762787733404064_n.jpg.webp",
+          "originalSha256": "57fb5f8869d42f88532089d309b5fdaca3eb9ef33784ad4df5bf21684d8bf1c7",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/04.webp",
+          "alt": "Gelber Wohnraum mit Rundbogen und Kamin",
+          "caption": "Gelber Wohnraum mit Rundbogen und Kamin · Foto 4 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/a1bd57fc-c2fe-4f82-a8c2-8c4996aae0a4.jpg.webp",
+          "originalSha256": "fd1f9dd9ae4513d0d94cd934655f79a371334cef594a49301e68d70c147bfc9d",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/05.webp",
+          "alt": "Schlafzimmer mit großem Kleiderschrank",
+          "caption": "Schlafzimmer mit großem Kleiderschrank · Foto 5 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/07aac524-44bc-4ccd-b188-2736b8325df8.jpg.webp",
+          "originalSha256": "2be5c05240043481996766d7aa78708db2adac1a31520384c0874ee795e25295",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/06.webp",
+          "alt": "Runder Küchentisch vor den Fenstern des Erkers",
+          "caption": "Runder Küchentisch vor den Fenstern des Erkers · Foto 6 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/7cb31ce6-b4e3-41ae-9b73-21b0f460d3dd.jpg.webp",
+          "originalSha256": "c7740a927e75cdb1fe454e5d0ea623cd083024dcd70a22b3993b6f7e33898650",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/07.webp",
+          "alt": "Poolrand mit Liege vor der Gartenmauer",
+          "caption": "Poolrand mit Liege vor der Gartenmauer · Foto 7 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/7e5ce572-d628-4a09-9d61-45334931fed8.jpg.webp",
+          "originalSha256": "51b652f2f36f9e82dcd9fbdd4dc4a8a0577cef7d97b5d17a2cd7e8a15110e0ce",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/08.webp",
+          "alt": "Küchenzeile mit schwarzen und hellen Fronten und Spülmaschine",
+          "caption": "Küchenzeile mit schwarzen und hellen Fronten und Spülmaschine · Foto 8 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/44abe361-de3f-4654-b30d-6dbbbe72d128.jpg.webp",
+          "originalSha256": "854856010054f16130f0ae10136d0c984702e2afeef0fda0f656e39b66bf6933",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/09.webp",
+          "alt": "Türkis bezogenes Bett vor Regalen",
+          "caption": "Türkis bezogenes Bett vor Regalen · Foto 9 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/102c9ec4-2e0f-4e12-a61b-a4f776649278.jpg.webp",
+          "originalSha256": "4ce6870d5ebec3f554a12f98f27f4f2dcc56c8998487f206c93bdb1bba9f853c",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/10.webp",
+          "alt": "Küchenecke mit Kühlschrank und Arbeitsfläche",
+          "caption": "Küchenecke mit Kühlschrank und Arbeitsfläche · Foto 10 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192790983_2878940432349542_2064338828372409360_n.jpg.webp",
+          "originalSha256": "a261efefb6dad8333c8a548cbb00e81fa2c835675f04d323afb2c07c05fc6ba3",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/11.webp",
+          "alt": "Doppelbett an einer dunkelroten Wand",
+          "caption": "Doppelbett an einer dunkelroten Wand · Foto 11 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/2745c06a-78a3-4120-bfb4-5fdfc2b4a2e1.jpg.webp",
+          "originalSha256": "f0cf4dc7423fdb09aafeb148bbc9ee005a906144c3d09d92034e3748a9213f91",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/12.webp",
+          "alt": "Helles Doppelbett unter zwei gerahmten Bildern",
+          "caption": "Helles Doppelbett unter zwei gerahmten Bildern · Foto 12 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/38934e35-c09f-44af-9c47-d7945d7450d4.jpg.webp",
+          "originalSha256": "6809fbfd7148123327b4e1db630a6c5b32799a7b9a8de51de17270ab995d634d",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/13.webp",
+          "alt": "Bett vor geblümter Wand",
+          "caption": "Bett vor geblümter Wand · Foto 13 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192441002_2878940259016226_681081509977702028_n.jpg.webp",
+          "originalSha256": "e4143829b05826e1979568bdf06046088dcd9157c53e24947328495b3a5d7b01",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/14.webp",
+          "alt": "Sofa am Kamin mit Steinverkleidung",
+          "caption": "Sofa am Kamin mit Steinverkleidung · Foto 14 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192486729_2878940615682857_7690299769878697861_n.jpg.webp",
+          "originalSha256": "ac468f374271a7d8df8542df208b392afab90f0b39450b1fc5d02eb3454dc74e",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/15.webp",
+          "alt": "Gepflasterte Auffahrt zum Haus neben einer Palme",
+          "caption": "Gepflasterte Auffahrt zum Haus neben einer Palme · Foto 15 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192629493_2878940675682851_8232934673534485394_n.jpg.webp",
+          "originalSha256": "8ce75163817b0f5d0ed4f1046716ce41649751cff0e3a6358c4437a4adb6da68",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/16.webp",
+          "alt": "Sitzgruppe vor einem Rundbogen",
+          "caption": "Sitzgruppe vor einem Rundbogen · Foto 16 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192688585_2878940625682856_8030998586955286879_n.jpg.webp",
+          "originalSha256": "00624d67500cd542993924266f0a695843fde9e9b2b8b27b34e7b2dad2658f71",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/17.webp",
+          "alt": "Lange Küche mit Holzfronten und Waschmaschine",
+          "caption": "Lange Küche mit Holzfronten und Waschmaschine · Foto 17 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/192723780_2878940622349523_5672361862419336989_n.jpg.webp",
+          "originalSha256": "db746115032f10ea89327515e330a0a24a057f8ce6a2ce4e1c083d46a0578b3c",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/18.webp",
+          "alt": "Whirlpoolwanne in der Badezimmerecke mit sichtbaren Düsen",
+          "caption": "Whirlpoolwanne in der Badezimmerecke mit sichtbaren Düsen · Foto 18 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/a1e686f0-464c-4a43-b7fd-943df6d880ac.jpg.webp",
+          "originalSha256": "e29910fe35dd6e7901ad762a4c4e007d6708fe70c0f22bc113986acb030b10db",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/19.webp",
+          "alt": "Flur mit Wendeltreppe und mehreren Stühlen",
+          "caption": "Flur mit Wendeltreppe und mehreren Stühlen · Foto 19 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/b20087c7-ba56-4e88-bb1c-1a9a6caf8539.jpg.webp",
+          "originalSha256": "8bfa0f170d3e66908b7ed54cc7389cde06ccc64f6ac1f70bddaae7689472357b",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        },
+        {
+          "src": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/20.webp",
+          "alt": "Eigener Fitnessraum mit Kraftstation, Latzug, Boxsack und Wandspiegel",
+          "caption": "Eigener Fitnessraum mit Kraftstation, Latzug, Boxsack und Wandspiegel · Foto 20 von 20",
+          "sourceUrl": "https://yourmove.ge/property/house-with-swimming-pool-for-rent-in-batumi/",
+          "credit": "Inserat 294091 bei yourmove.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://dgiqfs6hsck03.cloudfront.net/2023/03/c85478e2-9721-419e-88b4-c71e7251ee36.jpg.webp",
+          "originalSha256": "5c7c9d725546e5219a9a2757a5a4e50252f41353a88fac79a9debe513876cbb6",
+          "processing": "Originale WebP-Datei unverändert gespeichert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/batumi-angisa-gym-yourmove-294091/02.webp",
+      "neighborhood": {
+        "summary": "Angisa liegt im Süden Batumis in Richtung Flughafen. Die Metrocity Mall und der Neue Boulevard sind Anlaufpunkte in diesem Stadtteil. Ob der Fußweg aus der Sackgasse angenehm ist, bleibt offen.",
+        "highlights": [
+          "Beim Einkaufszentrum ist auch der Lech-und-Maria-Kaczyński-Park eingezeichnet.",
+          "Auf dem Boulevard gibt es Wege zum Spazieren und Radfahren.",
+          "Die Anzeige nennt 300 Meter zum Meer. Ohne Hausnummer lässt sich die tatsächliche Gehstrecke nicht verifizieren."
+        ],
+        "sources": [
+          {
+            "title": "Visit Batumi · Spazierwege am Boulevard",
+            "url": "https://visitbatumi.com/en/blog/Batumi-Boulevard"
+          },
+          {
+            "title": "Visit Batumi · Metrocity Forum am Neuen Boulevard",
+            "url": "https://www.visitbatumi.com/public/en/catalog/metrositi-forumi-savachro-centri"
+          },
+          {
+            "title": "Google Maps · Angisa Street, Batumi",
+            "url": "https://www.google.com/maps/place/Angisa+St,+Batumi/@41.6292592,41.6033229,642m/data=!3m2!1e3!4b1!4m6!3m5!1s0x406785e891883a09:0x2325278d322435e6!8m2!3d41.6292592!4d41.6058978!16s%2Fg%2F1hc7dvz0w?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Wird das Haus noch vermietet und gilt der Preis auch im Sommer?",
+        "Gibt es ein aktuelles Video von Fitnessraum, Bad und Pool?",
+        "Sind Haus und Pool zur alleinigen Nutzung und wer zahlt die Poolpflege?",
+        "Wie lauten die genaue Adresse, die Nebenkosten und die Regeln für Haustiere?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Angisa Street, Batumi",
+        "locationPrecision": "street",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.8363112516404!2d41.60332287584103!3d41.62925917127038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x406785e891883a09%3A0x2325278d322435e6!2sAngisa%20St%2C%20Batumi!5e1!3m2!1sde!2sge!4v1798559417637!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Die Karte zeigt die Angisa Street. YourMove nennt die erste Sackgasse, aber keine Hausnummer. Die genaue Lage des Hauses ist offen."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 20,
+        "archivedCount": 20,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Angisa+St,+Batumi/@41.6292592,41.6033229,642m/data=!3m2!1e3!4b1!4m6!3m5!1s0x406785e891883a09:0x2325278d322435e6!8m2!3d41.6292592!4d41.6058978!16s%2Fg%2F1hc7dvz0w?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "propertyKind": "house"
+    },
+    {
+      "id": "tbilisi-mziuri-gym-ss-32460580",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-05",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "listing"
+      },
+      "whirlpoolEvidence": "listing",
+      "title": "Kleiner Fitnessraum mit Laufband am Mziuri-Park",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Vake",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "note": "2.500 USD monatlich laut ss.ge. Klären, ob Garage und Hausgeld im Angebot enthalten sind.",
+        "qualifier": "Gym nur laut Inserat · Foto fehlt"
+      },
+      "area": 250,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floor": 8,
+      "totalFloors": 9,
+      "address": "Ilia Chavchavadze Avenue 21, Tbilisi",
+      "source": {
+        "name": "ss.ge · 32460580",
+        "url": "https://home.ss.ge/en/real-estate/en-32460580"
+      },
+      "summary": "Der Anbieter nennt einen eigenen kleinen Trainingsraum mit Laufband. Keines der zehn Fotos zeigt diesen Raum. Zu sehen sind ein großes Wohnzimmer mit Kamin, ein Arbeitsplatz im Schlafzimmer und ein Balkon.",
+      "description": "Bei drei Schlafzimmern und fünf Zimmern insgesamt bietet sich eines der Schlafzimmer als gemeinsames Büro an. Laut Anbieter geht der Blick zum Mziuri-Park.\n\nDer Text nennt außerdem einen Jacuzzi. Auf Bild 4 sieht man eine kombinierte Dusche mit Wanne und seitlichen Brausen. Die Aufnahme lässt offen, ob auch in der Wanne Massagedüsen sitzen.",
+      "features": [
+        "Eigener Fitnessraum mit Laufband laut Inserat",
+        "Drei Schlafzimmer und zwei Bäder",
+        "Whirlpool laut Inserat",
+        "Duschkabine mit Wanne",
+        "Schreibtisch im Schlafzimmer und ein weiteres Zimmer als Büro möglich",
+        "Balkon und Garage",
+        "Aufzug und Klimaanlage",
+        "Möbliert"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/01.webp",
+          "alt": "Schwarzes Ledersofa vor dem Kamin im Wohnraum",
+          "caption": "Schwarzes Ledersofa vor dem Kamin im Wohnraum · Foto 1 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/12_eaa5e8e7-4b32-44a3-a2bc-23a31816d7d8.jpg",
+          "originalSha256": "5b5cec6faa0010181a17d259c18acfe4e035e9ada13d83cfd973b00878b1d4a2",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/02.webp",
+          "alt": "Küchenzeile mit dunklen Schränken und Spüle",
+          "caption": "Küchenzeile mit dunklen Schränken und Spüle · Foto 2 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/14_f2a675f4-49d9-48e1-91ba-1ba86879d84c.jpg",
+          "originalSha256": "d2381bebe6e41a7dd5b15ba8380659435714b9ee05f67aae6edbb41abf7b5177",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/03.webp",
+          "alt": "Hängesessel und türkisfarbenes Sofa vor der offenen Küche",
+          "caption": "Hängesessel und türkisfarbenes Sofa vor der offenen Küche · Foto 3 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/4_727d6b87-6313-49ad-84a8-d4bf9349a622.jpg",
+          "originalSha256": "de3b73456b264323e5b7d5efca568b4248d7cafc39cad14b6200a4e56f84ff53",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/04.webp",
+          "alt": "Duschkabine mit Wanne und seitlichen Brausen in der Rückwand",
+          "caption": "Duschkabine mit Wanne und seitlichen Brausen in der Rückwand · Foto 4 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/5_9726d65f-d7e4-4ce7-ba29-aad1c9eff1eb.jpg",
+          "originalSha256": "a7ddef445b8ccf1313a4084ae3c7c079e81b212fe9b5d5af33e64366deebf166",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/05.webp",
+          "alt": "Doppelbett an gemusterter Wand neben Vorhängen",
+          "caption": "Doppelbett an gemusterter Wand neben Vorhängen · Foto 5 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/5_77a99ec7-a105-4592-b1a5-a8e151477eba.jpg",
+          "originalSha256": "e92543a1ce6d22f7ae94426b3c26ae5b9e098b30216a302f361a493aa7fbd507",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/06.webp",
+          "alt": "Flur mit mehreren Türen und gemusterten Bodenfliesen",
+          "caption": "Flur mit mehreren Türen und gemusterten Bodenfliesen · Foto 6 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/5_381d8b1e-8fc3-4419-94a2-5bc3ad42ce32.jpg",
+          "originalSha256": "77aefde50908d82eee4b1b451f7a7a51735bc3a100a37d841e965cc34e899493",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/07.webp",
+          "alt": "Schreibtisch und Bett vor einer Tapete mit Kreismuster",
+          "caption": "Schreibtisch und Bett vor einer Tapete mit Kreismuster · Foto 7 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/7_655b6c6b-c8bf-4513-9669-f2a6692d3c32.jpg",
+          "originalSha256": "bca4fd7f4025fc658671cc826cafd724db072151b7758acb6bdf19868dd07e5e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/08.webp",
+          "alt": "Blick auf den Hängesessel am Durchgang zur Küche",
+          "caption": "Blick auf den Hängesessel am Durchgang zur Küche · Foto 8 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/1_a64818c9-329f-4e9a-85c7-71a283541bff.jpg",
+          "originalSha256": "de3b73456b264323e5b7d5efca568b4248d7cafc39cad14b6200a4e56f84ff53",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/09.webp",
+          "alt": "Flur mit Spiegel an der Wand",
+          "caption": "Flur mit Spiegel an der Wand · Foto 9 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/17_c7f31e5b-0d83-4725-9625-89b2e629e981.jpg",
+          "originalSha256": "ac862df299632fbacde6144d2fc7aac5518cac371de249a71d87fa2a06bb972b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/10.webp",
+          "alt": "Zwei Stühle auf dem Balkon mit Blick zum Hang",
+          "caption": "Zwei Stühle auf dem Balkon mit Blick zum Hang · Foto 10 von 10",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-32460580",
+          "credit": "Inserat 32460580 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20250617/6_58355724-0ddd-429f-9c0f-1b67b4d8ccae.jpg",
+          "originalSha256": "5547eaffa1b6369341e3c7d7e5abdb5ba055961252e528a0a5a5df77f4396e95",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/tbilisi-mziuri-gym-ss-32460580/03.webp",
+      "neighborhood": {
+        "summary": "Von der Chavchavadze Avenue geht es in den Mziuri-Park hinunter. Der Park mit seinen Wegen und dem Café ist ein gutes Ziel für regelmäßige Pausen im Grünen.",
+        "highlights": [
+          "Georgia Travel beschreibt Spazierwege, Radwege und einen künstlich angelegten See.",
+          "Bei der Besichtigung auf die Fensterseite und den Verkehr an der Allee achten."
+        ],
+        "sources": [
+          {
+            "title": "Georgia Travel · Wege, See und Café im Mziuri-Park",
+            "url": "https://georgia.travel/family-attractions/mziuri-park"
+          },
+          {
+            "title": "Google Maps · Ilia Chavchavadze Avenue 21, Tbilisi",
+            "url": "https://www.google.com/maps/place/Ilia+Chavchavadze+Avenue+21,+T'bilisi/@41.7097572,44.7692327,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40447332f1da4509:0xf083a53ac3494e6c!8m2!3d41.7097572!4d44.7692327!16s%2Fg%2F11h188p40?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Gibt es ein aktuelles Foto vom separaten Fitnessraum mit Laufband, und welche Geräte bleiben?",
+        "Hat die Wanne selbst Düsen und wie groß ist ihre Liegefläche?",
+        "Passen zwei Schreibtische in ein Schlafzimmer und ist der Park vom Haus direkt erreichbar?",
+        "Welche Kaution, Mindestmietdauer, Nebenkosten und Haustierregeln gelten?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Ilia Chavchavadze Avenue 21, Tbilisi",
+        "locationPrecision": "building",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2792.3424996318236!2d44.7692327!3d41.7097572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40447332f1da4509%3A0xf083a53ac3494e6c!2sIlia%20Chavchavadze%20Avenue%2021%2C%20T'bilisi!5e1!3m2!1sde!2sge!4v1798559264576!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Google Maps zeigt die im Inserat genannte Hausnummer 21. Die Ausrichtung der Wohnung zum Park nennt der Anbieter."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 10,
+        "archivedCount": 10,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Ilia+Chavchavadze+Avenue+21,+T'bilisi/@41.7097572,44.7692327,641m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40447332f1da4509:0xf083a53ac3494e6c!8m2!3d41.7097572!4d44.7692327!16s%2Fg%2F11h188p40?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "id": "tbilisi-ortachala-gym-ss-29574782",
+      "comparison": {
+        "id": "georgien-2026-12-29",
+        "code": "GY-06",
+        "label": "Tiflis und Batumi · 29.12.2026"
+      },
+      "research": [
+        "gym-2026-12-29"
+      ],
+      "privateGym": {
+        "evidence": "listing"
+      },
+      "title": "Zweistöckiges Haus mit Trainingsraum in Ortachala",
+      "city": "Tbilisi",
+      "country": "Georgien",
+      "district": "Ortachala",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "price": {
+        "amount": 1300,
+        "currency": "USD",
+        "period": "month",
+        "note": "ss.ge und MyHome nennen 1.300 USD monatlich. Der erste und letzte Monat sind laut Inserat im Voraus zu zahlen.",
+        "qualifier": "Gym nur laut Inserat · Foto fehlt"
+      },
+      "area": 300,
+      "areaLabel": "Gesamtfläche laut Anzeige",
+      "rooms": 8,
+      "bedrooms": 5,
+      "bathrooms": 2,
+      "floor": null,
+      "totalFloors": 2,
+      "address": "Didi Kheivani Street 50, Tbilisi",
+      "source": {
+        "name": "ss.ge · 29574782",
+        "url": "https://home.ss.ge/en/real-estate/en-29574782"
+      },
+      "alternativeSources": [
+        {
+          "title": "MyHome · Haus in Ortachala, 300 m², 1.300 USD",
+          "url": "https://www.myhome.ge/en/real-estate/8-room-private-house-for-rent-in-ortachala-18649935/"
+        }
+      ],
+      "summary": "Beide Anzeigen nennen einen eigenen Fitnessraum im Haus. Sie zeigen dieselben neun Fotos von der Fassade und den Wohnräumen. Welche Geräte im Gym stehen, bleibt offen.",
+      "description": "Fünf Schlafzimmer, ein Wohnzimmer, eine Küche und zwei Bäder verteilen sich auf zwei Etagen. Ein oder zwei der Schlafzimmer könnten als Büro dienen. Die Zimmer sind schlicht eingerichtet. Auf den Fotos stehen mehrere große Betten, deren Abbau vor dem Einzug zu klären wäre.\n\nMyHome listet neben 300 m² Hausfläche einen Hof von 1.000 m². Die Nutzung des Hofs und die genaue Lage des Hauseingangs sind noch zu bestätigen.",
+      "features": [
+        "Privater Fitnessraum im Haus laut Inserat",
+        "Haus auf zwei Etagen",
+        "Fünf Schlafzimmer und zwei Bäder",
+        "Getrennte Büros in freien Schlafzimmern möglich",
+        "Klimaanlage und Heizung",
+        "Garage und Balkon laut ss.ge",
+        "Möbliert"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/01.webp",
+          "alt": "Weißes zweigeschossiges Haus mit großen Fenstern und Klimageräten an der Fassade",
+          "caption": "Weißes zweigeschossiges Haus mit großen Fenstern und Klimageräten an der Fassade · Foto 1 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/2_dfdcb0c0-a7b9-46c8-a22d-fa097b0087f4.jpg",
+          "originalSha256": "2001a377378d69a4cf56050fa7b3ef26b91fe3717ce4223e3ce50ec20af03596",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/02.webp",
+          "alt": "Schlafzimmer mit Doppelbett und verspiegeltem Schrank",
+          "caption": "Schlafzimmer mit Doppelbett und verspiegeltem Schrank · Foto 2 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/4_8cc0ebba-0d38-47e3-8b21-bb1dea323212.jpg",
+          "originalSha256": "ad85c4198a62272adb3545316668f1d68bae076c7057b9384a3a4ea3aa50d6a8",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/03.webp",
+          "alt": "Doppelbett mit grüner Tagesdecke vor einem Spiegelschrank",
+          "caption": "Doppelbett mit grüner Tagesdecke vor einem Spiegelschrank · Foto 3 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/19_f053fce2-8a9c-4265-a49e-b1e006bd1b8f.jpg",
+          "originalSha256": "78e021131f8c0b46572cc1d4d62f25223f1a0abaa691c85e27af842044db8c7e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/04.webp",
+          "alt": "Schlafzimmer mit breiter Fensterfront und Klimaanlage über dem Bett",
+          "caption": "Schlafzimmer mit breiter Fensterfront und Klimaanlage über dem Bett · Foto 4 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/16_ecf5a0cb-4d33-41b0-aae4-c7faede45fca.jpg",
+          "originalSha256": "5d59bab40476a9c9e97a5bcdb8fa99eb025b37b92b44fffe1471aec53b0c7357",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/05.webp",
+          "alt": "Bett in einem hellgelben Zimmer mit dunkler Tür",
+          "caption": "Bett in einem hellgelben Zimmer mit dunkler Tür · Foto 5 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/10_13a8aebc-8c78-4e05-9f99-2ad7f42ce5ae.jpg",
+          "originalSha256": "ab32c56c163473086c82ec0993a314484c66e32bfe0ab25edda6d2f72f4f198a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/06.webp",
+          "alt": "Küchenzeile unter hellen Oberschränken neben dem Fenster",
+          "caption": "Küchenzeile unter hellen Oberschränken neben dem Fenster · Foto 6 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/10_16115684-b60d-4a5b-b1b1-02558be69a04.jpg",
+          "originalSha256": "0ee3cf025b89bfea7edd6c6947a86f35dccb8d9d12b4f7c8dc52c1fdb54509b1",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/07.webp",
+          "alt": "Kühlschrank und Küchenzeile mit dunklen Holzfronten",
+          "caption": "Kühlschrank und Küchenzeile mit dunklen Holzfronten · Foto 7 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/4_92339e6c-25a5-461a-940a-6a0b0974e7c0.jpg",
+          "originalSha256": "5c9e8b144703d14a9d7900f274f424027e75017385db2968974ce26e5edf1f7a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/08.webp",
+          "alt": "Wohnzimmer mit Esstisch, Fernseher und schwarzen Sofas",
+          "caption": "Wohnzimmer mit Esstisch, Fernseher und schwarzen Sofas · Foto 8 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/9_6195e845-7f67-404b-8912-91fed40d9549.jpg",
+          "originalSha256": "1805a2b20ab54d46bd09c868e475a618e8242b5d9d7d417b8f976ccb26fbea5b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/09.webp",
+          "alt": "Badezimmer mit Duschkabine, Waschmaschine, WC und Waschbecken",
+          "caption": "Badezimmer mit Duschkabine, Waschmaschine, WC und Waschbecken · Foto 9 von 9",
+          "sourceUrl": "https://home.ss.ge/en/real-estate/en-29574782",
+          "credit": "Inserat 29574782 bei ss.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 29.12.2026 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2026-12-29",
+          "originalImageUrl": "https://static.ss.ge/20240627/14_0566a037-faea-4f07-bd4d-bd66ecbd2137.jpg",
+          "originalSha256": "55fbbf6e4cc96e1115510e5b85a60bbf5fc9e50e66ee21baa3e922ff2bb3649e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/tbilisi-ortachala-gym-ss-29574782/01.webp",
+      "neighborhood": {
+        "summary": "Die angegebene Hausnummer liegt an einer Biegung der Straße am westlichen Kura-Ufer. Auf dem anderen Flussufer sind Gastronomie und Haltestellen eingezeichnet. Für den tatsächlichen Fußweg dorthin zählt die nächste Brücke.",
+        "highlights": [
+          "Am südlichen Ende der Straße sind ein kleiner Park und das Restaurant Bazaleti eingezeichnet.",
+          "Der Minibus 549 hält im Viertel und fährt über den Dimitri-Gulia-Platz. Die Entfernung vom Haus zur Haltestelle ist offen.",
+          "Die Uferlage allein sagt noch nichts über einen gut begehbaren Weg am Wasser aus. Zufahrt und Gehwege vor Ort prüfen."
+        ],
+        "sources": [
+          {
+            "title": "Yandex Maps · Haltestelle Didi Kheivani 2nd Street",
+            "url": "https://yandex.com/maps/10277/tbilisi/stops/4579071663/"
+          },
+          {
+            "title": "The Georgian Guide · Linie 549 in Ortachala",
+            "url": "https://thegeorgianguide.com/plan/bus-routes/549/"
+          },
+          {
+            "title": "Google Maps · Didi Kheivani Street 50, Tbilisi",
+            "url": "https://www.google.com/maps/place/Didi+Kheivani+St+50,+T'bilisi/@41.6787612,44.8355994,642m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40440c47d5e4eb0d:0x366274ab68a43a3e!8m2!3d41.6787612!4d44.8355994!16s%2Fg%2F11yrm64bnl"
+          }
+        ],
+        "photos": []
+      },
+      "openQuestions": [
+        "Gibt es ein Video des Fitnessraums mit Tür, Geräten und Zugang vom Haus aus?",
+        "Gehören alle Geräte, die Garage und der gesamte Hof zur alleinigen Nutzung?",
+        "Lassen sich zwei Schlafzimmer als Büros möblieren?",
+        "Welche genaue Zufahrt, Mindestlaufzeit, Kaution, Nebenkosten und Haustierregelung gelten?"
+      ],
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "Didi Kheivani Street 50, Tbilisi",
+        "locationPrecision": "street",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.6884548933813!2d44.8355994!3d41.6787612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440c47d5e4eb0d%3A0x366274ab68a43a3e!2sDidi%20Kheivani%20St%2050%2C%20T'bilisi!5e1!3m2!1sde!2sge!4v1798560933011!5m2!1sde!2sge",
+        "verifiedAt": "2026-12-29",
+        "note": "Der Pin zeigt Hausnummer 50 aus dem Anzeigentext. Auf dem Satellitenbild ist der konkrete Hauseingang nicht eindeutig zu erkennen."
+      },
+      "listingPhotoArchive": {
+        "sourceCount": 9,
+        "archivedCount": 9,
+        "status": "archived",
+        "archivedAt": "2026-12-29"
+      },
+      "mapUrl": "https://www.google.com/maps/place/Didi+Kheivani+St+50,+T'bilisi/@41.6787612,44.8355994,642m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40440c47d5e4eb0d:0x366274ab68a43a3e!8m2!3d41.6787612!4d44.8355994!16s%2Fg%2F11yrm64bnl",
+      "propertyKind": "house"
     }
   ]
 }

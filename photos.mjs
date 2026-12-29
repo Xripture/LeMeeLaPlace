@@ -1,5 +1,5 @@
-import {safeUrl,spaPhoto} from './model.mjs?v=20261229-1';
-import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261229-1';
+import {gymPhoto,safeUrl,spaPhoto} from './model.mjs?v=20261229-2';
+import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261229-2';
 
 export const coverIndex = l => Math.max(0,l.photos.findIndex(p=>p.src===l.coverPhoto));
 export function image(p, eager=false) {
@@ -13,10 +13,10 @@ export function image(p, eager=false) {
   img.addEventListener('error',()=>img.replaceWith(el('span','placeholder','Foto nicht verfügbar')),{once:true});
   return img;
 }
-export function cardMedia(l,a,eager,bathPreview=false) {
+export function cardMedia(l,a,eager,preview='') {
   const box = el('div','card-media');
-  const bath=bathPreview ? spaPhoto(l) : -1;
-  const start=bath>=0 ? bath : coverIndex(l);
+  const featured=preview==='bad' ? spaPhoto(l) : preview==='gym' ? gymPhoto(l) : -1;
+  const start=featured>=0 ? featured : coverIndex(l);
   let index=start, seen=false;
   const n=l.photos.length;
   const badge = el('span','photo-total');
@@ -24,10 +24,10 @@ export function cardMedia(l,a,eager,bathPreview=false) {
   dots.setAttribute('aria-hidden','true');
   for(let i=0;i<Math.min(n,5);i++) dots.append(el('i'));
   function draw() {
-    a.classList.toggle('bath-cover',index===bath);
+    a.classList.toggle('feature-cover',index===featured);
     a.replaceChildren(image(l.photos[index],eager || seen));
     if (n) {
-      badge.replaceChildren(icon('camera'),(seen || bath>=0 ? index+1+' / ' : '')+n);
+      badge.replaceChildren(icon('camera'),(seen || featured>=0 ? index+1+' / ' : '')+n);
       [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===Math.round(((index-start+n)%n)*(dots.children.length-1)/(n-1))));
       a.append(badge);
     }

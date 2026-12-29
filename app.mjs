@@ -1,9 +1,9 @@
 import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261229-1';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-1';
-import {createFeedback,moodIcons} from './feedback.mjs?v=20261229-1';
-import {createFilters} from './filters.mjs?v=20261229-1';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-1';
+  gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261229-2';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-2';
+import {createFeedback,moodIcons} from './feedback.mjs?v=20261229-2';
+import {createFilters} from './filters.mjs?v=20261229-2';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-2';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();
@@ -95,7 +95,7 @@ function compareButton(l, full=false) {
 function toggleCompare(l) {
   if (selected.has(l.id)) selected.delete(l.id);
   else {
-    if (selected.size>=3) { toast('Es sind schon drei Wohnungen im Vergleich.'); return; }
+    if (selected.size>=3) { toast('Es sind schon drei Angebote im Vergleich.'); return; }
     selected.add(l.id);
     if (!detail.open && !$('compare').open) toast('Zum Vergleich hinzugefügt · '+selected.size+' von 3');
   }
@@ -119,7 +119,7 @@ function renderComparison() {
   const list=[...selected].map(id=>byId.get(id));
   if(list.length<2) {
     const help=el('div','compare-help');
-    help.append(icon('compare'),el('p','',list.length?'Wähle noch mindestens eine Wohnung aus.':'Wähle mit diesem Symbol zwei oder drei Wohnungen aus, um ihre Ausstattung direkt zu vergleichen.'),
+    help.append(icon('compare'),el('p','',list.length?'Wähle noch mindestens ein Angebot aus.':'Wähle mit diesem Symbol zwei oder drei Angebote aus, um ihre Ausstattung direkt zu vergleichen.'),
       button('Zur Sammlung','btn secondary compact',()=>$('compare').close()));
     root.append(help);
     if(!list.length) return;
@@ -151,9 +151,14 @@ function renderComparison() {
     ['Bilder',l=>button(l.photos.length+' Fotos','text-action',()=>openGrid(l.photos),'camera')],
   ];
   if (list.some(l=>l.research?.length)) fields.push(['Suchlabels',l=>l.research?.map(researchLabel).join(' · ')||'–']);
-  for (const key of ['whirlpool','large','tub','duplex','office','desks','terrace','sea','pool','gym','sauna']) {
+  for (const key of ['whirlpool','large','tub','house','duplex','office','desks','terrace','sea','pool','gym','sauna']) {
     if (list.some(l=>indexListing(l).features.has(key))) fields.push([FEATURES[key],l=>indexListing(l).features.has(key) ? inline('check','Ja','inline green') : '–']);
   }
+  if (list.some(l=>l.privateGym)) fields.push([FEATURES.privateGym,l=>{
+    const gym=gymPhoto(l);
+    if (gym>=0) return button('Bild '+(gym+1),'text-action',()=>openLarge(l.photos,gym),'camera');
+    return l.privateGym ? 'Nur laut Inserat' : '–';
+  }]);
   fields.push(['Ausstattung',l=>bullets(l.features)],['Preisdetails',l=>l.price.note||'–'],
     ['Quelle',l=>external(l.source.name,l.source.url)]);
   if (list.some(l=>l.alternativeSources?.length)) fields.push(['Weitere Angebote',l=>
@@ -171,7 +176,7 @@ function renderComparison() {
   }
   root.append(el('p','small muted','Ein Strich bedeutet, dass die Angabe fehlt. Preise pro m² beziehen sich auf die Hauptanzeige.'));
   if (!feedback.user()) root.append(button('Für Bewertungen anmelden','text-action',()=>feedback.requireLogin(),'user'));
-  if(list.length===3) root.append(el('p','compare-tip small muted','Seitlich wischen, um alle drei Wohnungen zu sehen.'));
+  if(list.length===3) root.append(el('p','compare-tip small muted','Seitlich wischen, um alle drei Angebote zu sehen.'));
   root.append(table);
 }
 function renderVote(cell) {
@@ -193,9 +198,9 @@ function setView(view) {
   for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===grid.className));
   save(viewKey,grid.className);
 }
-function createCard(l,eager,bathPreview) {
+function createCard(l,eager,preview) {
   const card=el('article','card');
-  const media=cardMedia(l,linkTo(l,'cover'),eager,bathPreview);
+  const media=cardMedia(l,linkTo(l,'cover'),eager,preview);
   const rate=iconButton('Bewerten · '+l.title,'heart',()=>feedback.openRating(l),'round rate');
   const status=button('','status',()=>feedback.openRating(l));
   media.append(rate,status);
@@ -222,7 +227,7 @@ function createCard(l,eager,bathPreview) {
   const line=facts(l);
   const tags=el('div','card-tags');
   const available=indexListing(l).features;
-  for(const name of ['whirlpool','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
+  for(const name of ['house','whirlpool','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
     if (!available.has(name) || (name==='tub' && available.has('whirlpool')) ||
         (name==='office' && (available.has('study')||available.has('desks')))) continue;
     const bathName=l.whirlpoolEvidence==='listing' ? 'Whirlpool laut Inserat' : available.has('large') ? 'Großer Whirlpool' : FEATURES.whirlpool;
@@ -239,7 +244,7 @@ function createCard(l,eager,bathPreview) {
   card.addEventListener('click',e=>{
     if (!e.target.closest('button,a') && !window.getSelection()?.toString()) openDetail(l);
   });
-  const entry={card,rate,status,count,value,bathPreview};
+  const entry={card,rate,status,count,value,preview};
   cards.set(l.id,entry);
   updateCard(l,entry);
   return card;
@@ -304,13 +309,13 @@ function feedbackChanged() {
 function renderCollection() {
   const list=filters.results();
   const locked=filters.rated && !feedback.user();
-  const bathPreview=filters.current.photos==='bad';
-  const ids=locked ? 'login' : (bathPreview?'bad:':'')+list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
+  const preview=previewMode(filters.current);
+  const ids=locked ? 'login' : preview+':'+list.map(l=>l.id+':'+filteredPrice(l,filters.current)).join('|');
   if (visibleIds===ids) return;
   visibleIds=ids;
   const total=byId.size;
   $('results').textContent=locked?'–':list.length;
-  $('results').setAttribute('aria-label',locked?'Anmeldung erforderlich':list.length+' von '+total+' Wohnungen');
+  $('results').setAttribute('aria-label',locked?'Anmeldung erforderlich':list.length+' von '+total+' Angeboten');
   const empty=$('empty');
   empty.hidden=!!list.length;
   if (locked) {
@@ -319,14 +324,14 @@ function renderCollection() {
       button('Anmelden','btn primary',()=>feedback.requireLogin(renderCollection),'user'),
       button('Bewertungsfilter entfernen','text-action',filters.clearMood));
   } else if(!list.length) {
-    empty.replaceChildren(icon('search'),el('h2','',total?'Keine passenden Wohnungen':'Noch keine Wohnungen'),
+    empty.replaceChildren(icon('search'),el('h2','',total?'Keine passenden Angebote':'Noch keine Angebote'),
       el('p','muted',total?'Versuche es mit weniger Filtern oder einem anderen Suchbegriff.':'Füge eine Anzeige hinzu, um loszulegen.'),
       total?button('Filter zurücksetzen','btn secondary',filters.reset,'reset'):button('Wohnung hinzufügen','btn primary',()=>show($('add')),'plus'));
   }
   grid.replaceChildren(...list.map((l,i)=>{
     const entry=cards.get(l.id);
-    return entry && entry.bathPreview===bathPreview && entry.value===filteredPrice(l,filters.current)
-      ? entry.card : createCard(l,i<4,bathPreview);
+    return entry && entry.preview===preview && entry.value===filteredPrice(l,filters.current)
+      ? entry.card : createCard(l,i<4,preview);
   }));
   syncComparison();
 }
@@ -376,12 +381,12 @@ function mapBlock(l) {
 async function copyLink(l) {
   const url=base();
   url.searchParams.set('wohnung',l.id);
-  try { await navigator.clipboard.writeText(url.href); toast('Wohnungslink kopiert'); }
+  try { await navigator.clipboard.writeText(url.href); toast('Link kopiert'); }
   catch {
     const field=el('input','copy-fallback');
     field.readOnly=true;
     field.value=url.href;
-    field.setAttribute('aria-label','Wohnungslink zum Kopieren');
+    field.setAttribute('aria-label','Angebotslink zum Kopieren');
     detail.querySelector('.scroll').prepend(field);
     field.focus();
     field.select();
@@ -390,14 +395,18 @@ async function copyLink(l) {
 }
 
 function listingInfo(l) {
-  const info=section('Zur Wohnung','description');
+  const info=section(l.propertyKind==='house'?'Zum Haus':'Zur Wohnung','description');
   paragraphs(info,l.summary);
   const features=indexListing(l).features;
+  const shortcuts=el('div','photo-shortcuts');
+  const gym=gymPhoto(l);
+  if (gym>=0) shortcuts.append(button('Gym ansehen · Bild '+(gym+1),'btn subtle compact',()=>openLarge(l.photos,gym),'camera'));
   if (features.has('whirlpool') || features.has('tub')) {
     const i=spaPhoto(l);
-    if(i>=0) info.append(button((features.has('whirlpool') && l.whirlpoolEvidence!=='listing'?'Whirlpool':'Badewanne')+' ansehen · Bild '+(i+1),
+    if(i>=0) shortcuts.append(button((features.has('whirlpool') && l.whirlpoolEvidence!=='listing'?'Whirlpool':'Badewanne')+' ansehen · Bild '+(i+1),
       'btn subtle compact',()=>openLarge(l.photos,i),features.has('whirlpool')?'whirlpool':'tub'));
   }
+  if (shortcuts.childElementCount) info.append(shortcuts);
   if (l.description && l.description!==l.summary) paragraphs(info,l.description);
   if (l.features.length) {
     const list=el('ul','feature-list');
@@ -451,7 +460,7 @@ function renderDetail(l) {
   jump.setAttribute('aria-label','Zu den Kommentaren');
   const total=feedback.counts.get(currentId);
   jump.append(icon('chat'),el('span','',total?'Kommentare ('+total+')':'Kommentare'));
-  actions.append(jump,compareButton(l,true),iconButton('Link kopieren','link',()=>copyLink(l)),closeButton(detail,'Wohnung schließen'));
+  actions.append(jump,compareButton(l,true),iconButton('Link kopieren','link',()=>copyLink(l)),closeButton(detail,l.propertyKind==='house'?'Haus schließen':'Wohnung schließen'));
   header.append(loc,actions);
   const content=el('div','scroll detail-scroll');
   const title=el('h2','',l.title);
@@ -528,7 +537,7 @@ function route() {
     if (!currentId) renderDetail(byId.get(id));
   } else {
     if (id) {
-      toast('Diese Wohnung ist nicht in der Sammlung.');
+      toast('Dieses Angebot ist nicht in der Sammlung.');
       history.replaceState({},'',filters.toUrl(base()));
     }
     backToCollection();

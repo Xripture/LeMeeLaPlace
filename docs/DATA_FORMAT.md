@@ -12,11 +12,13 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | --- | --- |
 | `id` | Dauerhaft eindeutige ID aus Kleinbuchstaben, Ziffern und Bindestrichen; z.B. `tbilisi-vake-anbieter-12345`. Nie nachträglich ändern. |
 | `comparison` | Optional. `{ "id": "georgien-2026-12-29", "label": "Tiflis und Batumi · 29.12.2026", "code": "KR-01" }` bezeichnet die erste Gruppe, in der die Wohnung gespeichert wurde. Jede Kennung ist innerhalb ihrer Gruppe eindeutig. |
-| `research` | Optional. Eine Liste eindeutiger Suchlabels wie `["jameel-2026-12-29", "anlagen-2026-12-29"]`. Erlaubt sind `jameel`, `whirlpool`, `anlagen`, `luxus` oder `krtsanisi` mit Bindestrich und gültigem ISO-Datum. |
+| `research` | Optional. Eine Liste eindeutiger Suchlabels wie `["jameel-2026-12-29", "anlagen-2026-12-29"]`. Erlaubt sind `jameel`, `whirlpool`, `anlagen`, `luxus`, `krtsanisi` oder `gym` mit Bindestrich und gültigem ISO-Datum. |
+| `privateGym` | Pflicht beim Suchlabel `gym`. Nur für einen privaten Trainingsraum in der gemieteten Wohnung oder im Haus. Gemeinschaftsstudios und einzelne Geräte im Wohnraum reichen nicht aus. Bei sichtbarem Raum mit `{"evidence":"photo","photo":"assets/wohnungen/wohnungs-id/10.webp"}` das passende Galeriefoto angeben. Bei ausdrücklicher Beschreibung ohne Bild `{"evidence":"listing"}` verwenden und direkt auf der Karte kenntlich machen. Die Auswahl `?auswahl=gym-2026-12-29` und der Filter „Eigenes Gym“ zeigen vorhandene Trainingsfotos in der Vorschau. „Nur mit Gym-Foto“ beschränkt die Auswahl auf Einträge mit einem belegten Galeriefoto. |
 | `whirlpoolEvidence` | Optional. Der Wert `"listing"` markiert eine Whirlpoolwanne, für die nur der Anbieter die Düsen bestätigt. Die Karte weist darauf hin. Eine als defekt bezeichnete Wanne gehört nicht in den Whirlpool-Filter. |
 | `title` | Prägnanter Titel, ohne unbelegte Werbeversprechen. |
 | `city`, `country` | Tatsächlicher Ort und Land. |
 | `district` | Optionaler Stadtteil. Unbekannt: Feld weglassen. |
+| `propertyKind` | Optional. `house` kennzeichnet ein ganzes Haus. Ohne Angabe oder bei `apartment` gilt der Eintrag als Wohnung. Häuser mit mehreren Etagen erhalten den Filter „Haus“. |
 | `type` | `rent` oder `buy`. |
 | `status` | `new`, `favorite`, `viewing`, `rejected`, `unavailable`. |
 | `addedAt`, `checkedAt` | ISO-Datum `YYYY-MM-DD`; Original-Speicherdatum und letztes Prüfdatum. |

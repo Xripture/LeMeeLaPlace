@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Wohnungen in Tiflis und Batumi filtern, vergleichen und gemeinsam bewerten.">
+  <meta name="description" content="Wohnungen und Häuser in Tiflis und Batumi filtern, vergleichen und gemeinsam bewerten.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Wohnungen · LeMeeLaPlace</title>
-  <link rel="icon" href="assets/mark.svg?v=20261229-1" type="image/svg+xml">
+  <title>Wohnungen und Häuser · LeMeeLaPlace</title>
+  <link rel="icon" href="assets/mark.svg?v=20261229-2" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261229-1">
-  <script type="module" src="app.mjs?v=20261229-1"></script>
+  <link rel="stylesheet" href="styles.css?v=20261229-2">
+  <script type="module" src="app.mjs?v=20261229-2"></script>
 </head>
 <body>
   <a href="#sammlung" class="skip">Zur Sammlung springen</a>
   <header class="topbar">
     <div class="wrap top-inner">
       <a class="brand" href="./" aria-label="LeMeeLaPlace – Startseite">
-        <img src="assets/mark.svg?v=20261229-1" width="37" height="37" alt="">LeMeeLaPlace
+        <img src="assets/mark.svg?v=20261229-2" width="37" height="37" alt="">LeMeeLaPlace
       </a>
       <nav aria-label="Hauptnavigation">
         <a class="current" href="#sammlung" aria-current="page"><span data-icon="homes"></span>Sammlung</a>
@@ -33,7 +33,7 @@
   </header>
   <main class="wrap" id="sammlung">
     <div class="heading">
-      <h1>Wohnungen <span class="count" id="results" aria-live="polite" aria-atomic="true">…</span></h1>
+      <h1>Angebote <span class="count" id="results" aria-live="polite" aria-atomic="true">…</span></h1>
       <div class="view-tools">
         <label class="sort"><span data-icon="sort"></span><span id="sort-text">Empfohlen</span><span data-icon="down"></span>
           <select id="sort" aria-label="Sortieren nach">
@@ -54,7 +54,7 @@
     </div>
     <section class="filters" aria-label="Suchfilter">
       <div class="filter-line">
-        <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Ort, Viertel oder Stichwort" aria-label="Wohnungen durchsuchen" maxlength="180" autocomplete="off"></label>
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Ort, Viertel oder Stichwort" aria-label="Wohnungen und Häuser durchsuchen" maxlength="180" autocomplete="off"></label>
         <label class="picker" id="city-box">
           <span data-icon="pin"></span><span id="city-text">Alle Städte</span><span data-icon="down"></span>
           <select id="city" aria-label="Stadt"><option value="">Alle Städte</option></select>
@@ -77,7 +77,7 @@
       <p class="muted small" id="filter-hint" hidden></p>
     </section>
     <div id="connection" role="status" hidden></div>
-    <div id="loading" aria-label="Wohnungen werden geladen"><div></div><div></div><div></div></div>
+    <div id="loading" aria-label="Angebote werden geladen"><div></div><div></div><div></div></div>
     <div id="listing-grid"></div>
     <section id="empty" class="empty" hidden></section>
     <button class="round" id="to-top" title="Zurück nach oben" aria-label="Zurück nach oben" hidden><span data-icon="up"></span></button>
@@ -87,7 +87,7 @@
     <form id="filter-form" class="dialog-layout">
       <div class="modal-head"><h2 id="filter-title">Alle Filter</h2><button type="button" data-close aria-label="Filter schließen"></button></div>
       <div class="scroll pad" id="filter-body"></div>
-      <div class="modal-foot"><button type="button" class="text-action" id="clear-filters">Zurücksetzen</button><button class="btn primary" id="apply">Wohnungen anzeigen</button></div>
+      <div class="modal-foot"><button type="button" class="text-action" id="clear-filters">Zurücksetzen</button><button class="btn primary" id="apply">Angebote anzeigen</button></div>
     </form>
   </dialog>
   <dialog id="range-dialog" class="narrow" aria-labelledby="range-title">
@@ -175,6 +175,6 @@
     </div>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <noscript>Bitte JavaScript aktivieren, um die Wohnungen anzusehen.</noscript>
+  <noscript>Bitte JavaScript aktivieren, um die Angebote anzusehen.</noscript>
 </body>
 </html>

@@ -3,7 +3,7 @@ export const STATUS = Object.freeze({new:'Neu entdeckt',favorite:'Favorit',viewi
 // original comparison group or the date it first appeared in the collection.
 export const RESEARCH = Object.freeze({
   jameel:'Jameel manuell', whirlpool:'Whirlpool', anlagen:'Wohnanlagen & Hotels',
-  luxus:'Luxus', krtsanisi:'Krtsanisi'
+  luxus:'Luxus', krtsanisi:'Krtsanisi', gym:'Eigenes Gym'
 });
 export function researchLabel(id) {
   const match=typeof id==='string' && id.match(/^([a-z]+)-(\d{4}-\d{2}-\d{2})$/);
@@ -37,7 +37,11 @@ export function validateData(data) {
     if(!l || typeof l!=='object'){errors.push(`${name}: kein Objekt`);continue;}
     check(typeof l.id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(l.id),`${name}: ungültige ID`);
     check(!ids.has(l.id),`${name}: doppelte ID`); ids.add(l.id);
+    if (l.propertyKind!==undefined) check(['apartment','house'].includes(l.propertyKind),name+': unbekannte Objektart');
     if (l.whirlpoolEvidence!==undefined) check(l.whirlpoolEvidence==='listing',name+': ungültiger Whirlpoolnachweis');
+    if (l.privateGym!==undefined || (Array.isArray(l.research) && l.research.some(id=>typeof id==='string' && id.startsWith('gym-')))) {
+      check(hasPrivateGym(l),name+': eigenes Gym braucht einen Inseratshinweis oder ein Foto aus der Galerie');
+    }
     if (l.research!==undefined) {
       check(Array.isArray(l.research) && l.research.every(researchLabel) &&
         new Set(l.research).size===l.research.length,`${name}: ungültige oder doppelte Suchmarkierung`);
@@ -145,7 +149,8 @@ export function matchesRatings(votes={},f={},viewer) {
 export const FEATURES = Object.freeze({
   whirlpool:'Whirlpool', large:'Großer Whirlpool', double:'Zwei Kopfstützen oder für zwei angegeben',
   tub:'Badewanne', free:'Freistehende Wanne', shower:'Dusche', sauna:'Sauna', pool:'Pool',
-  spa:'Spa', gym:'Fitnessstudio', duplex:'Maisonette', penthouse:'Penthouse',
+  spa:'Spa', gym:'Fitnessstudio', privateGym:'Eigenes Gym', gymPhoto:'Eigenes Gym mit Foto',
+  house:'Haus', duplex:'Maisonette', penthouse:'Penthouse',
   terrace:'Terrasse', roof:'Dachterrasse', balcony:'Balkon', sea:'Meerblick', mountains:'Bergblick',
   office:'Büro möglich', study:'Arbeitszimmer', desks:'Zwei Arbeitsplätze', desk:'Schreibtisch',
   ac:'Klimaanlage', dishwasher:'Spülmaschine', lift:'Aufzug', parking:'Stellplatz', pets:'Haustiere erlaubt',
@@ -177,6 +182,22 @@ export function spaPhoto(l) {
   const index = l.photos.findIndex(p => bath.test(p.alt) && !evidence.test(p.alt));
   return index >= 0 ? index : l.photos.findIndex(p => /wanne|kopfstützen/i.test(p.alt));
 }
+// A gym in the building, or text mentioning a nearby gym, does not establish private use.
+export function gymPhoto(l) {
+  const gym=l.privateGym;
+  if (gym?.evidence!=='photo' || typeof gym.photo!=='string' || !gym.photo || !Array.isArray(l.photos)) return -1;
+  return l.photos.findIndex(p=>p?.src===gym.photo);
+}
+function hasPrivateGym(l) {
+  return (l.privateGym?.evidence==='listing' && l.privateGym.photo===undefined) || gymPhoto(l)>=0;
+}
+export function privateGymSearch(filters) {
+  return filters.research?.startsWith('gym-') || filters.features?.includes('privateGym') || filters.features?.includes('gymPhoto');
+}
+export function previewMode(filters) {
+  if (filters.photos==='bad') return 'bad';
+  return privateGymSearch(filters) ? 'gym' : '';
+}
 export function featuresOf(l) {
   const entries = [...l.features, ...l.photos.map(p => p.alt)].filter(s => !evidence.test(s));
   const list = entries.join('\n');
@@ -193,10 +214,13 @@ export function featuresOf(l) {
   has('shower', /dusch(?:e|kabine|bereich|wand|kopf|platz|säule)/i.test(list));
   has('pool', /(?<!whirl)pool|schwimm(?:bad|becken)|hallenbad/i.test(list.replace(/whirl[ -]?pool/gi,'')));
   has('spa', /\bspa\b|wellnessbereich/i.test(list));
-  has('gym', /fitness|(?:^|\W)gym\b/i.test(list));
+  has('privateGym', hasPrivateGym(l));
+  has('gymPhoto', gymPhoto(l)>=0);
+  has('gym', features.has('privateGym') || /fitness|(?:^|\W)gym\b/i.test(list));
   has('sauna', /sauna|saunen/i.test(list));
   const layout = [l.title,...l.features].filter(s => !evidence.test(s)).join('\n');
-  has('duplex', /maisonette|duplex|triplex|\b(?:zwei|drei|2|3)[ -]?(?:stöckig|geschossig|etagig)|(?:auf |über |^)(?:zwei|drei|2|3) (?:wohn)?(?:ebenen|etagen|stockwerke)/im.test(layout));
+  has('house', l.propertyKind==='house');
+  has('duplex', l.propertyKind!=='house' && /maisonette|duplex|triplex|\b(?:zwei|drei|2|3)[ -]?(?:stöckig|geschossig|etagig)|(?:auf |über |^)(?:zwei|drei|2|3) (?:wohn)?(?:ebenen|etagen|stockwerke)/im.test(layout));
   has('penthouse', /penthouse/i.test(layout));
   has('terrace', /terrasse|veranda/i.test(list+'\n'+layout));
   has('roof', /dachterrasse/i.test(list));

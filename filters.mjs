@@ -1,10 +1,10 @@
-import {canPreviewBaths, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-1';
-import {$, button, el, icon, show} from './ui.mjs?v=20261229-1';
+import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-2';
+import {$, button, el, icon, show} from './ui.mjs?v=20261229-2';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
-  ['Bad & Wellness',['whirlpool','large','double','tub','free','shower','sauna','pool','spa','gym']],
-  ['Wohnung & Ausblick',['duplex','penthouse','terrace','roof','balcony','sea','mountains']],
+  ['Bad & Wellness',['whirlpool','large','double','tub','free','shower','sauna','pool','spa','gym','privateGym','gymPhoto']],
+  ['Wohnen & Ausblick',['house','duplex','penthouse','terrace','roof','balcony','sea','mountains']],
   ['Arbeiten',['office','study','desk','desks']],
   ['Weitere Ausstattung',['ac','dishwasher','lift','parking','pets']],
 ];
@@ -133,11 +133,19 @@ export function createFilters(list, feedback, changed) {
     for (const k of ranges) if (anyRange(f,k)) remove((k==='price'?'Preis ':'')+rangeText(f,k),
       k==='price'?[...rangeKeys(k),'currency']:rangeKeys(k));
     for (const k of f.features) {
-      if (quick.includes(k)) continue;
+      if (quick.includes(k) || k==='gymPhoto') continue;
       const b=button(FEATURES[k],'applied',()=>toggle(k));
       b.append(icon('close'));
       b.setAttribute('aria-label',FEATURES[k]+' entfernen');
       box.append(b);
+    }
+    if (privateGymSearch(f)) {
+      const gym=button('Nur mit Gym-Foto','chip gym-choice',()=>{
+        toggle('gymPhoto');
+        box.querySelector('.gym-choice')?.focus({preventScroll:true});
+      },'camera');
+      gym.setAttribute('aria-pressed',String(f.features.includes('gymPhoto')));
+      box.append(gym);
     }
     if (canPreviewBaths(f)) {
       const photos=button('Badfotos zuerst','chip bath-choice',()=>{
@@ -253,7 +261,7 @@ export function createFilters(list, feedback, changed) {
     const saveButton=source===form?$('apply'):$('range-apply');
     if (needsRatings(next) && !feedback.user()) { saveButton.textContent='Anmelden & filtern'; return; }
     const n=selectListings(list,next,feedback.ratings,feedback.user()).length;
-    saveButton.textContent=n+(n===1?' Wohnung':' Wohnungen')+' anzeigen';
+    saveButton.textContent=n+(n===1?' Angebot':' Angebote')+' anzeigen';
   }
   function openRange(key) {
     rangeKey=key;
