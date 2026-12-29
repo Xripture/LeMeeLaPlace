@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
-import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,featuresOf,filteredPrice,indexListing,spaPhoto,gymPhoto,previewMode,researchLabel,canPreviewBaths} from '../model.mjs';
+import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,voteFor,featuresOf,filteredPrice,indexListing,spaPhoto,gymPhoto,previewMode,researchLabel,canPreviewBaths} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
 test('private training rooms need explicit evidence, separate from a shared fitness studio',()=>{
   const d=structuredClone(fixture);
@@ -150,47 +150,69 @@ test('features distinguish private jets, broad tubs and shared amenities and poi
   for (const key of ['whirlpool','large','double','pool','duplex','sauna']) assert.ok(!plain.has(key),key);
   assert.equal(spaPhoto(a),0);
 });
-test('profiles have independent ratings, separate from the editorial listing status',()=>{
+test('ratings remain separate from each other and from the editorial status',()=>{
   const [a,b]=fixture.listings;
   assert.deepEqual(Object.values(RATINGS),['Gefällt mir sehr','Mittelmäßig','Gefällt mir nicht']);
   for (const rating of Object.keys(RATINGS)){
-    const state=groupRatings([{home:a.id,author:'Jameel',rating},{home:a.id,author:'Leonora',rating}]);
-    assert.deepEqual(selectListings([a,b],{mood:rating},state),[a]);
-    assert.deepEqual(selectListings([a,b],{mood:'unrated'},state),[b]);
-    assert.equal(selectListings([a,b],{mood:'keep'},state).length,rating==='no'?1:2);
-    assert.equal(selectListings([a,b],{mood:rating,status:'favorite'},state).length,0);
+    const state=groupRatings([{home:a.id,author:'Jameel',rating},{home:a.id,author:'Leonora',rating}],'Jameel');
+    const view=f=>selectListings([a,b],f,state,'Jameel');
+    assert.deepEqual(view({mood:rating}),[a]);
+    assert.deepEqual(view({mood:'todo'}),[b]);
+    assert.equal(view({mood:'keep'}).length,rating==='no'?1:2);
+    assert.equal(view({mood:rating,status:'favorite'}).length,0);
   }
 });
-test('joint filters distinguish a missing vote, two missing votes, and different votes',()=>{
+test('both profiles see identical results for every possible concealed vote, including no vote',()=>{
   const options=[undefined,...Object.keys(RATINGS)];
-  for(const a of options) for(const b of options) {
-    const votes=groupRatings([{home:'x',author:'Leonora',rating:b},{home:'x',author:'Jameel',rating:a}]).get('x');
-    for (const [user,mine] of [['Jameel',a],['Leonora',b]]) {
+  for (const a of options) for (const b of options) {
+    const rows=[{home:'x',author:'Leonora',rating:b},{home:'x',author:'Jameel',rating:a}].filter(row=>row.rating);
+    const raw=Object.fromEntries(rows.map(row=>[row.author,row]));
+    for (const [user,mine,partner,other] of [['Jameel',a,'Leonora',b],['Leonora',b,'Jameel',a]]) {
+      const visible=groupRatings(rows,user).get('x');
+      assert.deepEqual(visible,mine ? raw : undefined);
       const expected={
-        love:a==='love'&&b==='love', maybe:a==='maybe'&&b==='maybe', no:a==='no'&&b==='no',
-        mine:mine==='love',todo:!mine,keep:a!=='no'&&b!=='no',unrated:!a&&!b,
-        different:!!a&&!!b&&a!==b,pending:!!a!==!!b,
+        love:a==='love'&&b==='love',maybe:a==='maybe'&&b==='maybe',no:a==='no'&&b==='no',
+        mine:mine==='love',todo:!mine,keep:!mine||(a!=='no'&&b!=='no'),
+        different:!!a&&!!b&&a!==b,pending:!!mine&&!other,
       };
-      for (const mood of Object.keys(MOODS)) {
-        assert.equal(matchesRatings(votes,{mood},user),expected[mood],[user,a,b,mood].join(' '));
+      for (const votes of [raw,visible]) {
+        assert.equal(voteFor(votes,user,partner),mine ? other||'unrated' : 'hidden');
+        assert.equal(voteFor(votes,user,user),mine||'unrated');
+        for (const mood of Object.keys(MOODS))
+          assert.equal(matchesRatings(votes,{mood},user),expected[mood],[user,a,b,mood].join(' '));
+        for (const vote of options) {
+          const filter=vote||'unrated';
+          assert.equal(matchesRatings(votes,{[partner.toLowerCase()]:filter},user),!!mine&&vote===other);
+          assert.equal(matchesRatings(votes,{[user.toLowerCase()]:filter},user),vote===mine);
+        }
+        assert.equal(matchesRatings(votes,{jameel:a||'unrated',leonora:b||'unrated'},user),!!mine);
       }
-      assert.equal(matchesRatings(votes,{jameel:a||'unrated',leonora:b||'unrated'},user),true);
+    }
+    for (const user of [undefined,'unknown']) {
+      assert.equal(groupRatings(rows,user).size,0);
+      assert.equal(voteFor(raw,user,'Jameel'),'hidden');
+      assert.equal(matchesRatings(raw,{mood:'keep'},user),false);
+      assert.equal(matchesRatings(raw,{},user),true);
     }
   }
 });
-test('named votes can be combined with other filters and only valid accounts are indexed',()=>{
+test('named filters, counts and other listing criteria cannot reveal hidden votes',()=>{
   const [a,b]=fixture.listings;
   const votes=groupRatings([{home:a.id,author:'Jameel',rating:'love'},{home:a.id,author:'unknown',rating:'no'},
-    {home:b.id,author:'Leonora',rating:'maybe'},{home:b.id,author:'Jameel',rating:'no'}]);
+    {home:a.id,author:'Leonora',rating:'invalid'},{home:b.id,author:'unknown',rating:'love'},
+    {home:b.id,author:'Leonora',rating:'maybe'},{home:b.id,author:'Jameel',rating:'no'}],'Leonora');
   const view=f=>selectListings([a,b],f,votes,'Leonora');
-  assert.deepEqual(view({jameel:'love',leonora:'unrated',features:['balcony']}),[a]);
+  assert.deepEqual(view({jameel:'love',leonora:'unrated',features:['balcony']}),[]);
+  assert.deepEqual(view({leonora:'unrated',features:['balcony']}),[a]);
+  assert.deepEqual(view({jameel:'unrated'}),[]);
   assert.deepEqual(view({jameel:'no',leonora:'maybe',mood:'different'}),[b]);
   assert.deepEqual(view({mood:'todo'}),[a]);
   assert.deepEqual(view({mood:'mine'}),[]);
   assert.deepEqual(view({mood:'love'}),[]);
   assert.deepEqual(view({leonora:'maybe',jameel:'love'}),[]);
-  assert.deepEqual(view({mood:'pending',leonora:'unrated'}),[a]);
-  assert.equal(Object.keys(votes.get(a.id)).length,1);
+  assert.deepEqual(view({mood:'pending',leonora:'unrated'}),[]);
+  assert.equal(votes.has(a.id),false);
+  assert.equal(Object.keys(votes.get(b.id)).length,2);
   assert.equal(needsRatings({}),false);
   for(const k of ['mood','jameel','leonora']) assert.equal(needsRatings({[k]:'love'}),true);
 });

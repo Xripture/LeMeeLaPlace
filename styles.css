@@ -354,6 +354,8 @@ fieldset legend+.two {clear:both}
 .vote-person.partner {margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .vote-label {gap:5px;text-align:left}
 .vote-label.unrated {font-weight:450;padding-inline:0}
+.vote-label.concealed {background:var(--wash);font-weight:550;color:var(--muted)}
+.vote-person .vote-hint {flex-basis:100%;margin:0}
 .rating-controls[aria-busy=true] .choice {cursor:progress;opacity:.72}
 .list .card-vote .name-tail {display:none}
 .list .status {left:9px;top:11px}

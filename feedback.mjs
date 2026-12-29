@@ -1,11 +1,17 @@
-import {groupRatings,PROFILES,RATINGS,VOTE_LABELS} from './model.mjs?v=20261229-2';
-import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20261229-2';
+import {groupRatings,PROFILES,RATINGS,VOTE_LABELS,voteFor} from './model.mjs?v=20261229-3';
+import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20261229-3';
 
 const service = ['127.0.0.1','localhost'].includes(location.hostname)
   ? '/feedback' : 'https://lemeelaplace-feedback.jrossow69129.chatgpt.site/feedback';
 const storageKey = 'lemeelaplace-profile-v1';
 const symbols = {heart:['❤️','Herz'],like:['👍','Daumen hoch'],think:['🤔','Nachdenklich'],fire:['🔥','Feuer']};
 export const moodIcons = {love:'heart', maybe:'minus', no:'dislike'};
+export function concealedVote() {
+  const badge=el('span','vote-label concealed','Verdeckt');
+  badge.prepend(icon('lock'));
+  badge.title='Erst nach deiner eigenen Bewertung sichtbar';
+  return badge;
+}
 const date = new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short'});
 const avatar = name => {
   const node=el('span','avatar'+(name==='Leonora'?' second':''),name[0]);
@@ -62,8 +68,9 @@ export function createFeedback(onChange) {
   }
   function apply(next) {
     const before = user();
-    state = next;
-    ratings = groupRatings(next?.ratings);
+    const {ratings:rows,...snapshot}=next || {};
+    state = next ? snapshot : null;
+    ratings = groupRatings(rows,user());
     counts = new Map((next?.counts || []).map(r=>[r.home,r.count]));
     connection(false);
     renderAccount();
@@ -214,7 +221,7 @@ export function createFeedback(onChange) {
         mine.append(reset);
       } else mine.append(el('span','vote-empty small muted','Noch offen'));
     } else {
-      mine.append(el('p','muted small','Melde dich an, um deine Stimme abzugeben und beide Bewertungen zu sehen.'));
+      mine.append(el('p','muted small','Melde dich an und bewerte das Angebot, um die andere Stimme zu sehen.'));
     }
     const choices = el('div','rating-options');
     choices.setAttribute('role','group');
@@ -230,16 +237,20 @@ export function createFeedback(onChange) {
     box.replaceChildren(mine,choices);
     if (name) {
       const partner=PROFILES.find(p=>p!==name);
-      const other=votes?.[partner];
       const foot=el('div','vote-person partner');
+      foot.setAttribute('aria-live','polite');
       foot.append(avatar(partner),el('strong','',partner));
-      const value=other?.rating || 'unrated';
-      const status=el('span','vote-label '+value,VOTE_LABELS[value]);
-      if(other) {
-        status.prepend(icon(moodIcons[value]));
-        status.title='Bewertet am '+date.format(other.updated);
+      const value=voteFor(votes,name,partner);
+      if (value==='hidden') {
+        foot.append(concealedVote(),el('p','vote-hint muted small','Du siehst die andere Stimme, sobald du selbst bewertet hast.'));
+      } else {
+        const status=el('span','vote-label '+value,VOTE_LABELS[value]);
+        if (value!=='unrated') {
+          status.prepend(icon(moodIcons[value]));
+          status.title='Bewertet am '+date.format(votes[partner].updated);
+        }
+        foot.append(status);
       }
-      foot.append(status);
       box.append(foot);
     }
   }

@@ -119,30 +119,44 @@ export const PROFILES = Object.freeze(['Jameel','Leonora']);
 export const RATINGS = Object.freeze({love:'Gefällt mir sehr', maybe:'Mittelmäßig', no:'Gefällt mir nicht'});
 export const VOTE_LABELS = Object.freeze({love:'Favorit', maybe:'Mittelmäßig', no:'Abgelehnt',unrated:'Noch offen'});
 export const MOODS = Object.freeze({
-  love:'Gefällt uns beiden', different:'Unterschiedlich bewertet', pending:'Eine Stimme fehlt',
-  mine:'Meine Favoriten', todo:'Von mir unbewertet', keep:'Ohne Ablehnung',
-  unrated:'Beide unbewertet', maybe:'Beide mittelmäßig', no:'Beide abgelehnt'
+  love:'Gefällt uns beiden', different:'Unterschiedlich bewertet', pending:'Zweite Stimme offen',
+  mine:'Meine Favoriten', todo:'Von mir unbewertet', keep:'Ohne sichtbare Ablehnung',
+  maybe:'Beide mittelmäßig', no:'Beide abgelehnt'
 });
-export function groupRatings(rows=[]) {
+// Hide the existence of a partner vote as well as its value and timestamp.
+// Discard it even if a previous service version sent unfiltered rows.
+export function groupRatings(rows=[],viewer) {
   const byHome=new Map();
+  if (!PROFILES.includes(viewer)) return byHome;
   for (const row of rows) {
     if (!PROFILES.includes(row.author) || !Object.hasOwn(RATINGS,row.rating)) continue;
     if (!byHome.has(row.home)) byHome.set(row.home,{});
     byHome.get(row.home)[row.author]=row;
   }
+  for (const [home,votes] of byHome) if (!votes[viewer]) byHome.delete(home);
   return byHome;
+}
+export function voteFor(votes,viewer,profile) {
+  if (!PROFILES.includes(viewer) || !PROFILES.includes(profile)) return 'hidden';
+  if (viewer!==profile && !Object.hasOwn(RATINGS,votes?.[viewer]?.rating)) return 'hidden';
+  const value=votes?.[profile]?.rating;
+  return Object.hasOwn(RATINGS,value) ? value : 'unrated';
 }
 export const needsRatings=f=>!!(f.mood || f.jameel || f.leonora);
 export function matchesRatings(votes={},f={},viewer) {
-  const a=votes.Jameel?.rating || 'unrated';
-  const b=votes.Leonora?.rating || 'unrated';
-  if ((f.jameel && a!==f.jameel) || (f.leonora && b!==f.leonora)) return false;
+  if (!needsRatings(f)) return true;
+  if (!PROFILES.includes(viewer)) return false;
+  const a=voteFor(votes,viewer,'Jameel');
+  const b=voteFor(votes,viewer,'Leonora');
+  if ((f.jameel && (a==='hidden' || a!==f.jameel)) || (f.leonora && (b==='hidden' || b!==f.leonora))) return false;
+  const mine=viewer==='Jameel' ? a : b;
+  const other=viewer==='Jameel' ? b : a;
   switch (f.mood) {
-    case 'different': return a!=='unrated' && b!=='unrated' && a!==b;
-    case 'pending': return (a==='unrated') !== (b==='unrated');
+    case 'different': return mine!=='unrated' && other!=='unrated' && mine!==other;
+    case 'pending': return other==='unrated';
     case 'keep': return a!=='no' && b!=='no';
-    case 'mine': return votes[viewer]?.rating==='love';
-    case 'todo': return PROFILES.includes(viewer) && !votes[viewer];
+    case 'mine': return mine==='love';
+    case 'todo': return mine==='unrated';
     default: return !f.mood || (a===f.mood && b===f.mood);
   }
 }

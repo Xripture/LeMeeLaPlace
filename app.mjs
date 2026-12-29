@@ -1,9 +1,9 @@
 import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData} from './model.mjs?v=20261229-2';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-2';
-import {createFeedback,moodIcons} from './feedback.mjs?v=20261229-2';
-import {createFilters} from './filters.mjs?v=20261229-2';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-2';
+  gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData,voteFor} from './model.mjs?v=20261229-3';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-3';
+import {concealedVote,createFeedback,moodIcons} from './feedback.mjs?v=20261229-3';
+import {createFilters} from './filters.mjs?v=20261229-3';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-3';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();
@@ -181,14 +181,15 @@ function renderComparison() {
 }
 function renderVote(cell) {
   const {home,profile}=cell.dataset;
-  const rating=feedback.ratings.get(home)?.[profile]?.rating;
-  const value=feedback.user() ? (rating||'unrated') : 'hidden';
+  const viewer=feedback.user();
+  const value=viewer ? voteFor(feedback.ratings.get(home),viewer,profile) : 'anonymous';
   if (cell.dataset.value===value) return;
   cell.dataset.value=value;
-  if (value==='hidden') cell.replaceChildren();
+  if (value==='anonymous') cell.replaceChildren();
+  else if (value==='hidden') cell.replaceChildren(concealedVote());
   else {
     const badge=el('span','vote-label '+value,VOTE_LABELS[value]);
-    if (rating) badge.prepend(icon(moodIcons[value]));
+    if (value!=='unrated') badge.prepend(icon(moodIcons[value]));
     cell.replaceChildren(badge);
   }
 }
@@ -250,8 +251,10 @@ function createCard(l,eager,preview) {
   return card;
 }
 function updateCard(l,{rate,status,count}) {
-  const votes=feedback.ratings.get(l.id);
-  const rating=votes?.[feedback.user()]?.rating;
+  const viewer=feedback.user();
+  const visible=feedback.ratings.get(l.id);
+  const rating=visible?.[viewer]?.rating;
+  const votes=rating ? visible : undefined;
   const total=feedback.counts.get(l.id)||0;
   if(rate.dataset.value!==(rating||'')) {
     rate.dataset.value=rating||'';
@@ -263,6 +266,8 @@ function updateCard(l,{rate,status,count}) {
     status.dataset.votes=signature;
     status.hidden=!votes;
     status.replaceChildren();
+    status.removeAttribute('title');
+    status.removeAttribute('aria-label');
     if (votes) {
       const labels=[];
       for(const name of PROFILES) {
@@ -304,6 +309,7 @@ function feedbackChanged() {
     $('jump-comments').replaceChildren(icon('chat'),el('span','',n ? 'Kommentare ('+n+')' : 'Kommentare'));
   }
   for (const cell of document.querySelectorAll('.comparison-vote')) renderVote(cell);
+    filters.refreshPreview();
   if (filters.rated && !detail.open) renderCollection();
 }
 function renderCollection() {

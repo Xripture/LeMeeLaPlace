@@ -1,4 +1,4 @@
-import {safeUrl} from './model.mjs?v=20261229-2';
+import {safeUrl} from './model.mjs?v=20261229-3';
 
 export const $ = id => document.getElementById(id);
 export function el(tag, classes='', text) {
@@ -41,6 +41,7 @@ export function save(key, value, store='localStorage') {
 }
 
 const paths = {
+  lock:'M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2',
   dislike:'M16 14V4H5.8a2 2 0 0 0-2 1.7l-1.3 7A2 2 0 0 0 4.5 15H10l-.9 4.2a2.3 2.3 0 0 0 2.2 2.8H12l4-8Zm0-10h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4',
   single:'M4 3h16v7H4zM4 14h16v7H4z',
   homes:'M3 10 12 2.8 21 10v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z',

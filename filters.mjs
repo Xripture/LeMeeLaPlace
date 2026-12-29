@@ -1,5 +1,5 @@
-import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-2';
-import {$, button, el, icon, show} from './ui.mjs?v=20261229-2';
+import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-3';
+import {$, button, el, icon, show} from './ui.mjs?v=20261229-3';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
@@ -75,6 +75,8 @@ export function createFilters(list, feedback, changed) {
       if (key==='query') next.query=val.slice(0,180);
       else if (key==='features') next.features=[...new Set(val.split(',').filter(v=>Object.hasOwn(FEATURES,v)))];
       else if (values[key]) {
+        // Old links asked for two missing votes. Only the viewer's is known.
+        if (key==='mood' && val==='unrated') val='todo';
         if (key==='city' && val.toLowerCase()==='tiflis') val='Tbilisi';
         if (key==='country' && Object.keys(countries).length<2) continue;
         if (key==='district' && ['Chughureti','New Boulevard'].includes(val)) val=districtOf({district:val});
@@ -179,6 +181,8 @@ export function createFilters(list, feedback, changed) {
     $('filter-count').hidden=!count(f);
     renderApplied();
     const hints=[];
+    if (needsRatings(f) && feedback.user() && (f[feedback.user()==='Jameel'?'leonora':'jameel'] || (f.mood && !['todo','mine'].includes(f.mood))))
+      hints.push('Die andere Stimme zählt im Filter erst nach deiner eigenen Bewertung.');
     if ((anyRange(f,'price') || ['price','expensive'].includes(f.sort)) && !f.currency && Object.keys(currencies).length>1)
       hints.push('Preise je Währung ohne Umrechnung.');
     if (f.features.includes('large') || f.features.includes('double'))
@@ -300,7 +304,7 @@ export function createFilters(list, feedback, changed) {
       const k=name.toLowerCase();
       where.append(field(name,choice(VOTE_LABELS,k,'Beliebig',draft[k])));
     }
-    body.append(where,...ranges.map(k=>amountFields(k,draft)));
+    body.append(where,el('p','muted small','Die andere Stimme wird bei jedem Angebot erst nach deiner Bewertung sichtbar und filterbar.'),...ranges.map(k=>amountFields(k,draft)));
     for (const [title,keys] of featureSets) {
       const group=el('fieldset','checklist');
       const checks=el('div','two');
@@ -373,7 +377,11 @@ export function createFilters(list, feedback, changed) {
   });
   f=fromUrl();
   sync();
-  return {reset,sync,toUrl,fromUrl,
+  function refreshPreview() {
+    if ($('filter-dialog').open) preview(form);
+    if ($('range-dialog').open) preview(rangeForm);
+  }
+  return {reset,sync,toUrl,fromUrl,refreshPreview,
     get current(){return f;},
     restore(){ f=fromUrl(); sync(); },
     get rated(){return needsRatings(f);},
