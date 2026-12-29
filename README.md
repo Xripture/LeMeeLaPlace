@@ -4,6 +4,7 @@
 
 ## Wohnungen finden
 
+- [Gebäude und Gelände ansehen](docs/comparisons/georgien-2026-12-29.md) führt zu 37 Galerien und Projektseiten. Die Kürzel daneben öffnen die zugehörigen Wohnungen.
 - Die Suche versteht Orte, Kennungen wie `SP-04` und Ausstattungsmerkmale. Mehrere gewählte Merkmale müssen alle zutreffen. Offene Angaben zählen bei gesetzter Grenze oder geforderter Ausstattung nicht als Treffer.
 - Über **Suchlabels** öffnet ihr die datierten Auswahlen für Whirlpool, Wohnanlagen und Hotels, Luxus, Krtsanisi oder Jameels manuelle Funde. Die farbigen Labels auf den Karten sind anklickbar.
 - **Badfotos zuerst** zeigt bei einem Wannenfilter das passende Foto direkt auf der Karte, sofern eines vorhanden ist. Die Bilder in der Galerie behalten ihre Reihenfolge. Fotos und Videos des Komplexes findet ihr unter **Gebäude & Gelände**.
