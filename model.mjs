@@ -3,7 +3,8 @@ export const STATUS = Object.freeze({new:'Neu entdeckt',favorite:'Favorit',viewi
 // original comparison group or the date it first appeared in the collection.
 export const RESEARCH = Object.freeze({
   jameel:'Jameel manuell', whirlpool:'Whirlpool', anlagen:'Wohnanlagen & Hotels',
-  luxus:'Luxus', krtsanisi:'Krtsanisi', gym:'Eigenes Gym'
+  luxus:'Luxus', krtsanisi:'Krtsanisi', gym:'Eigenes Gym',
+  umland:'Kleinere Städte & Umland'
 });
 export function researchLabel(id) {
   const match=typeof id==='string' && id.match(/^([a-z]+)-(\d{4}-\d{2}-\d{2})$/);

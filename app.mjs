@@ -1,9 +1,9 @@
 import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData,voteFor} from './model.mjs?v=20261229-3';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261229-3';
-import {concealedVote,createFeedback,moodIcons} from './feedback.mjs?v=20261229-3';
-import {createFilters} from './filters.mjs?v=20261229-3';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261229-3';
+  gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData,voteFor} from './model.mjs?v=20261231-1';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20261231-1';
+import {concealedVote,createFeedback,moodIcons} from './feedback.mjs?v=20261231-1';
+import {createFilters} from './filters.mjs?v=20261231-1';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20261231-1';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();

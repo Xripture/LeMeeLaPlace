@@ -1,5 +1,5 @@
-import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261229-3';
-import {$, button, el, icon, show} from './ui.mjs?v=20261229-3';
+import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261231-1';
+import {$, button, el, icon, show} from './ui.mjs?v=20261231-1';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [

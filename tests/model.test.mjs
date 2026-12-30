@@ -4,6 +4,21 @@ import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
 import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,voteFor,featuresOf,filteredPrice,indexListing,spaPhoto,gymPhoto,previewMode,researchLabel,canPreviewBaths} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
+test('the Umland label spans regional groups and combines with the city filter',()=>{
+  const [coast,inland]=structuredClone(fixture.listings);
+  const search='umland-2026-12-31';
+  coast.research=[search];
+  Object.assign(coast,{city:'Chakvi',comparison:{id:'kueste-2026-12-31',code:'KS-01',label:'Schwarzmeerküste · 31.12.2026'}});
+  inland.research=[search];
+  Object.assign(inland,{city:'Kutaisi',comparison:{id:'kutaisi-2026-12-31',code:'KU-01',label:'Kutaisi · 31.12.2026'}});
+  const find=extra=>selectListings([coast,inland,...fixture.listings],{research:search,...extra});
+  assert.equal(researchLabel(search),'31.12.2026 · Kleinere Städte & Umland');
+  assert.equal(find({}).length,2);
+  assert.deepEqual(find({city:'Kutaisi'}),[inland]);
+  assert.deepEqual(find({comparison:coast.comparison.id}),[coast]);
+  assert.deepEqual(find({comparison:coast.comparison.id,city:'Kutaisi'}),[]);
+  assert.deepEqual(find({research:'umland-2026-12-30'}),[]);
+});
 test('private training rooms need explicit evidence, separate from a shared fitness studio',()=>{
   const d=structuredClone(fixture);
   const [home,complex]=d.listings;
