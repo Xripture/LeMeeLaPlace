@@ -126864,6 +126864,923 @@
         ],
         "photos": []
       }
+    },
+    {
+      "id": "chakvi-korter-906531",
+      "comparison": {
+        "id": "resorts-2027-01-01",
+        "code": "RS-38",
+        "label": "Küste & Wohnanlagen · 01.01.2027"
+      },
+      "research": [
+        "resorts-2027-01-01"
+      ],
+      "title": "Holzhaus mit Galerie und Jacuzzi laut Inserat",
+      "city": "Chakvi",
+      "country": "Georgien",
+      "propertyKind": "house",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2027-01-01",
+      "checkedAt": "2027-01-01",
+      "price": {
+        "amount": 850,
+        "currency": "USD",
+        "period": "month",
+        "note": "Das Preisfeld nennt 850 US-Dollar monatlich. Im Text stehen 845 US-Dollar bei acht oder zwölf Monaten. Wasser ist laut Anbieter inklusive. Strom und Gas gehen extra. Korter kennzeichnet die Anzeige als provisionsfrei.",
+        "qualifier": "845 $ im Text"
+      },
+      "area": 200,
+      "areaLabel": "Hausfläche laut Inserat, vor Ort nachmessen",
+      "rooms": 3,
+      "totalFloors": 2,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "source": {
+        "name": "Korter.ge · 906531",
+        "url": "https://korter.ge/en/houses-for-rent-chakvi/906531"
+      },
+      "summary": "Die schwarze Wendeltreppe führt zur offenen Galerie unter dem Spitzdach. Durch die hohe Glasfront geht der Blick ins Grüne. Der Anbieter nennt einen Jacuzzi. Die 33 Fotos zeigen eine offene Dusche. Der Jacuzzi ist auf keinem Bild zu erkennen. Auch die 200 m² wirken angesichts der Fotos hoch. Vor einer Fahrt Grundriss und ein Video vom Jacuzzi anfordern.",
+      "features": [
+        "Whirlpool laut Inserat",
+        "Offene Dusche",
+        "Zwei Etagen",
+        "Balkon",
+        "Mandarinengarten",
+        "Parkplatz",
+        "Schnelles Internet laut Anbieter",
+        "Büro im zweiten Schlafzimmer denkbar"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/01.webp",
+          "alt": "Wohnraum unter dem Spitzdach mit Wendeltreppe zur Galerie",
+          "caption": "Wohnraum unter dem Spitzdach mit Wendeltreppe zur Galerie · Foto 1 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910410.jpg",
+          "originalSha256": "628d38b07a4bb143eaee6504deb1d135a3066461ef7e3be76d722ff0ce4a7819",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/02.webp",
+          "alt": "Hell gefliestes Bad mit offener Dusche und kleinem Fenster",
+          "caption": "Hell gefliestes Bad mit offener Dusche und kleinem Fenster · Foto 2 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910409.jpg",
+          "originalSha256": "9c8698b488dab13c3493418f992768874cb6c73e0dc9b205b662bb0d61780a80",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/03.webp",
+          "alt": "Blick von unten auf die dunkle Wendeltreppe und die Galerie",
+          "caption": "Blick von unten auf die dunkle Wendeltreppe und die Galerie · Foto 3 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910413.jpg",
+          "originalSha256": "d53d69582a8b32ef4c5e16998959c6b03a628d6b5cef822241e11d5eaae651fc",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/04.webp",
+          "alt": "Hohe Glasfront mit Vorhängen neben Sofa und Esstisch",
+          "caption": "Hohe Glasfront mit Vorhängen neben Sofa und Esstisch · Foto 4 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910412.jpg",
+          "originalSha256": "97d92517938c2ebd2805010ead795e371b6a221bc9166332064e7e126a03a254",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/05.webp",
+          "alt": "Außentreppe und Grill unterhalb des Balkons",
+          "caption": "Außentreppe und Grill unterhalb des Balkons · Foto 5 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910411.jpg",
+          "originalSha256": "bbcb9c00d407706026637bef19a8e7f43f0db2fa27b54c611476bf24d5f94d10",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/06.webp",
+          "alt": "Abgedunkelter Wohnbereich mit grauem Sofa",
+          "caption": "Abgedunkelter Wohnbereich mit grauem Sofa · Foto 6 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910417.jpg",
+          "originalSha256": "63b00747588917514cd82ba6e607fa983dd5fa3081f6bc6887b8b3ab8503f0eb",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/07.webp",
+          "alt": "Kleine Küche mit Hängeschränken und Kühlschrank",
+          "caption": "Kleine Küche mit Hängeschränken und Kühlschrank · Foto 7 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910414.jpg",
+          "originalSha256": "7c8c8fca0bc56846f3c8b174cf529887a4346806d6740d9d8c33988d8488871a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/08.webp",
+          "alt": "Essplatz bei wenig Licht neben der Treppe",
+          "caption": "Essplatz bei wenig Licht neben der Treppe · Foto 8 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910415.jpg",
+          "originalSha256": "ffa21356db18e652920b629bdb73950846891e4af7c480b57eb7a35355bf66b2",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/09.webp",
+          "alt": "Verglaster Giebel zwischen Bäumen",
+          "caption": "Verglaster Giebel zwischen Bäumen · Foto 9 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910418.jpg",
+          "originalSha256": "63295698f7c46e4f3c1451b5769589fd9eae00d3886dae23474da0adc902c1f4",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/10.webp",
+          "alt": "Gartenweg durch eine Reihe von Obstbäumen",
+          "caption": "Gartenweg durch eine Reihe von Obstbäumen · Foto 10 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910416.jpg",
+          "originalSha256": "6be3546bb193f729d1a8d92d0bae14f8e6200ac3a3b0d0cb299e8f4f788900a4",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/11.webp",
+          "alt": "Grüne Hügel hinter den Baumkronen",
+          "caption": "Grüne Hügel hinter den Baumkronen · Foto 11 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910420.jpg",
+          "originalSha256": "a02324c5af16bbbc25534e3b3890560c1d9b7e192c3fc4f780989ca97b82dd84",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/12.webp",
+          "alt": "Zwei Stühle und kleiner Tisch auf dem Balkon",
+          "caption": "Zwei Stühle und kleiner Tisch auf dem Balkon · Foto 12 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910421.jpg",
+          "originalSha256": "8d0132bfd21b5c2c33e4a4579b8283fccdeb34a8052cf32c5cf3e4dc181dc419",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/13.webp",
+          "alt": "Wandföhn und Steckdose im gefliesten Bad",
+          "caption": "Wandföhn und Steckdose im gefliesten Bad · Foto 13 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910419.jpg",
+          "originalSha256": "997008a36f5e4e89416089a4c61070af36c0187fb7706a6a09d01b5c4f0edaae",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/14.webp",
+          "alt": "Ecksofa mit Kissen und gemustertem Teppich",
+          "caption": "Ecksofa mit Kissen und gemustertem Teppich · Foto 14 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910422.jpg",
+          "originalSha256": "5b6d9da5559f78d578702d81515cf7398180babc1229de99555c7f50a31be497",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/15.webp",
+          "alt": "Aussicht über die bewaldeten Hänge",
+          "caption": "Aussicht über die bewaldeten Hänge · Foto 15 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910423.jpg",
+          "originalSha256": "2edc3f6de256ae3585644b4eddadb1c814b0d237eb7be40f3a641ff5c79136b1",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/16.webp",
+          "alt": "Metallgeländer und Bäume an der Terrasse",
+          "caption": "Metallgeländer und Bäume an der Terrasse · Foto 16 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910426.jpg",
+          "originalSha256": "1b1830b351edd2b8a9b2442d465de88506deb09d58fa20dab7a6dd92dfaf8a63",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/17.webp",
+          "alt": "Blau beleuchtetes Bett unter dem Spitzdach",
+          "caption": "Blau beleuchtetes Bett unter dem Spitzdach · Foto 17 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910428.jpg",
+          "originalSha256": "1616b8e9bddf2e4c7777fb484c78540686b2dfc62d8cb572da28421f73f0607f",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/18.webp",
+          "alt": "Balkon mit rundem Tisch und Blick ins Grüne",
+          "caption": "Balkon mit rundem Tisch und Blick ins Grüne · Foto 18 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910427.jpg",
+          "originalSha256": "442bd668e720d53afaf967c651d08e9735b4ac2555f711e9cd21b3af31cc5d8c",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/19.webp",
+          "alt": "Sofaecke und gepolsterte Sitzfläche in der Schräge",
+          "caption": "Sofaecke und gepolsterte Sitzfläche in der Schräge · Foto 19 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910425.jpg",
+          "originalSha256": "263f5869b97ddd4e22ae0f3c487cfab43769aa0d795fe151ce312f186277056b",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/20.webp",
+          "alt": "Geländer der Außentreppe vor der Aussicht",
+          "caption": "Geländer der Außentreppe vor der Aussicht · Foto 20 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910424.jpg",
+          "originalSha256": "d96023159ebb590782b0b013895e663e86cb16b15c79f9eb8a9442be71d114e6",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/21.webp",
+          "alt": "Blick von der Küche zur Glasfront und zum Sofa",
+          "caption": "Blick von der Küche zur Glasfront und zum Sofa · Foto 21 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910433.jpg",
+          "originalSha256": "8f6f8b15fe993a3bd07c3d8d93f261301a73378d05b1fc01f3e02ec09a8a1c7f",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/22.webp",
+          "alt": "Blick vom Sitzbereich zur Treppe und zur Tür",
+          "caption": "Blick vom Sitzbereich zur Treppe und zur Tür · Foto 22 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910430.jpg",
+          "originalSha256": "e4afdf1aad6d18b71749d2485190f7ec17caa2f41accb0cb51cea8a9bccc0ce4",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/23.webp",
+          "alt": "Küchenzeile mit Spüle und Klimaanlage an der Seitenwand",
+          "caption": "Küchenzeile mit Spüle und Klimaanlage an der Seitenwand · Foto 23 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910429.jpg",
+          "originalSha256": "4de25b2faa69cdb0f6ee39709428e08b6672b980dbbcd7b2636a7ee4e459807d",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/24.webp",
+          "alt": "Kleine Küchenzeile neben der dunklen Tür",
+          "caption": "Kleine Küchenzeile neben der dunklen Tür · Foto 24 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910432.jpg",
+          "originalSha256": "e85872940bda59d04665dbbe04afca521dcd701ce48d25f713e9ffa84e036a73",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/25.webp",
+          "alt": "Dreiecksfenster hinter dem Geländer im Obergeschoss",
+          "caption": "Dreiecksfenster hinter dem Geländer im Obergeschoss · Foto 25 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910431.jpg",
+          "originalSha256": "92aa139c98b480e58cb2f18b19974512e852f304160eb604c3f4b566a2542991",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/26.webp",
+          "alt": "Offener Raum mit Holzfußboden und dunklen Trägern",
+          "caption": "Offener Raum mit Holzfußboden und dunklen Trägern · Foto 26 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910437.jpg",
+          "originalSha256": "fbe7adfdef89518470a23209c91aa623b57059b51f8eefda0a50a21f1f28b415",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/27.webp",
+          "alt": "Blick von der Galerie auf den Essplatz und das Sofa",
+          "caption": "Blick von der Galerie auf den Essplatz und das Sofa · Foto 27 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910435.jpg",
+          "originalSha256": "18aab2ed62669a30e49f68550feefdbc9053aad4083a672b6e6720047fdcb0e1",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/28.webp",
+          "alt": "Toilette und Duschbereich bei gedämpftem Licht",
+          "caption": "Toilette und Duschbereich bei gedämpftem Licht · Foto 28 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910434.jpg",
+          "originalSha256": "5eeb84374cfdfb5b65904ccb707d3f4c48f59a5e46ef9ca5596e3a117cde7fd0",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/29.webp",
+          "alt": "Schräges Dach und Holzterrasse von der Seite",
+          "caption": "Schräges Dach und Holzterrasse von der Seite · Foto 29 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910438.jpg",
+          "originalSha256": "f2a9c014b7550912cf05fea1a8232a7b9be230a6d3ac900a33f4cf54113046f0",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/30.webp",
+          "alt": "Duscharmatur und Handtuchring am Fenster",
+          "caption": "Duscharmatur und Handtuchring am Fenster · Foto 30 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910436.jpg",
+          "originalSha256": "8787520af986f21f7d948a6de4c6f3dd45a8d3a82cbbb457c74411c244de84fb",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/31.webp",
+          "alt": "Sofa und Tisch unter der offenen Galerie",
+          "caption": "Sofa und Tisch unter der offenen Galerie · Foto 31 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910441.jpg",
+          "originalSha256": "a8e8c7074819a38285e957d18db9c36626753cef91415ea6e934b3a8bc964e3e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/32.webp",
+          "alt": "Freie Bodenfläche zwischen Küchenzeile und Essplatz",
+          "caption": "Freie Bodenfläche zwischen Küchenzeile und Essplatz · Foto 32 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910440.jpg",
+          "originalSha256": "aaa4da1c6e5e6c9ecd2dd4d281c15ae4b8bc826214b668119e8f9382870c3f90",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-906531/33.webp",
+          "alt": "Blick zwischen Wohnbereich und Treppe auf das Spitzdach",
+          "caption": "Blick zwischen Wohnbereich und Treppe auf das Spitzdach · Foto 33 von 33",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/906531",
+          "credit": "Inserat 906531 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/8910439.jpg",
+          "originalSha256": "6e84e104dd97cd8f2a528cd62efa0c73ab6d8b95cfc601691fd3dcdae615d3ac",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/chakvi-korter-906531/04.webp",
+      "openQuestions": [
+        "Wo steht der im Text genannte Jacuzzi, ist er privat und in Betrieb und können Sie ihn in einem aktuellen Video zeigen?",
+        "Wie groß sind Wohnfläche und Galerie laut Grundriss und sind beide Schlafzimmer abschließbar?",
+        "Wie schnell ist das Internet und wo sind die beiden erwähnten Kameras angebracht?",
+        "Gilt die Miete von 845 oder 850 US-Dollar das ganze Jahr und wie hoch sind Kaution und Heizkosten?",
+        "Können Sie einen genauen Standort und den Fußweg zum nächsten Laden zeigen?"
+      ],
+      "listingPhotoArchive": {
+        "sourceCount": 33,
+        "archivedCount": 33,
+        "status": "archived",
+        "archivedAt": "2027-01-01"
+      },
+      "address": "David Aghmashenebli St 5m, Chakvi",
+      "mapUrl": "https://www.google.com/maps/place/Chakvi/@41.7322712,41.7364543,2564m/data=!3m2!1e3!4b1!4m6!3m5!1s0x405d7c66bfc8a747:0x9eedf7424aa34679!8m2!3d41.7307175!4d41.7360343!16s%2Fm%2F0b6lb1m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "David Aghmashenebli St 5m, Chakvi",
+        "locationPrecision": "neighborhood",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11165.457400930141!2d41.736454349999995!3d41.7322712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x405d7c66bfc8a747%3A0x9eedf7424aa34679!2sChakvi!5e1!3m2!1sde!2sge!4v1798792931565!5m2!1sde!2sge",
+        "verifiedAt": "2027-01-01",
+        "note": "Google Maps findet für die Angabe 5m nur den Ort Chakvi. Die Karte zeigt das Ortsgebiet. Der genaue Standort am Hang ist offen."
+      },
+      "neighborhood": {
+        "summary": "Das Haus steht laut Anzeige in Chakvi. Die Fotos zeigen Hänge und einen Obstgarten. Für den Weg zum Strand und zum Einkauf empfiehlt sich ein Blick auf die genaue Zufahrt. Der Anbieter erwähnt Fahrten nach Absprache.",
+        "highlights": [
+          "An der Tamar-Mepe-Straße in Chakvi liegen ein Restaurant und der Nikora-Markt bei Nr. 33. Die Entfernung zum Haus ist offen.",
+          "Dreamland Oasis liegt am Strand von Chakvi. Eintritt zu Bowling und Wasserpark sowie Saisonzeiten bitte direkt beim Resort prüfen."
+        ],
+        "sources": [
+          {
+            "title": "Google Maps · Chakvi",
+            "url": "https://www.google.com/maps/place/Chakvi/@41.7322712,41.7364543,2564m/data=!3m2!1e3!4b1!4m6!3m5!1s0x405d7c66bfc8a747:0x9eedf7424aa34679!8m2!3d41.7307175!4d41.7360343!16s%2Fm%2F0b6lb1m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          },
+          {
+            "title": "Dreamland Oasis · Freizeitangebote des Resorts",
+            "url": "https://dreamland.ge/index.php/activities",
+            "gallery": "Dreamland Oasis zum Vergleich"
+          },
+          {
+            "title": "Yandex Maps · Nikora, Tamar Mepe 33",
+            "url": "https://yandex.com/maps/org/nikora/196238286811/"
+          },
+          {
+            "title": "Yandex Maps · Georgian Restaurant, Chakvi",
+            "url": "https://yandex.com/maps/org/georgian_restaurant/77891547110/"
+          }
+        ],
+        "photos": []
+      },
+      "whirlpoolEvidence": "listing"
+    },
+    {
+      "id": "chakvi-korter-1108908",
+      "comparison": {
+        "id": "resorts-2027-01-01",
+        "code": "RS-39",
+        "label": "Küste & Wohnanlagen · 01.01.2027"
+      },
+      "research": [
+        "resorts-2027-01-01"
+      ],
+      "title": "Eigenes Tischtenniszimmer und drei Etagen am Hang",
+      "city": "Chakvi",
+      "country": "Georgien",
+      "propertyKind": "house",
+      "type": "rent",
+      "status": "new",
+      "addedAt": "2027-01-01",
+      "checkedAt": "2027-01-01",
+      "price": {
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "note": "Bei einem Jahr Laufzeit 2.500 US-Dollar im Monat zuzüglich Nebenkosten. Erste und letzte Monatsmiete bei Vertragsabschluss. Die Hauptanzeige ist als provisionsfrei markiert und nennt kostenloses Quellwasser. Die zweite Anzeige nennt denselben Preis für das ganze Haus."
+      },
+      "area": 550,
+      "areaLabel": "Hausfläche laut beiden Anzeigen",
+      "rooms": null,
+      "totalFloors": 3,
+      "source": {
+        "name": "Korter.ge · 1108908",
+        "url": "https://korter.ge/en/houses-for-rent-chakvi/1108908"
+      },
+      "summary": "Foto 17 zeigt einen eigenen Raum mit Tischtennisplatte und Schlägern. Dazu kommen eine überdachte Veranda und ein Außenpool von laut Anbieter 5 × 10 Metern. Die Etagen haben getrennte Zugänge. Die beiden Anzeigen zeigen dieselben Räume, zählen aber zehn oder vier Schlafzimmer und sechs oder drei Bäder. Unbedingt klären, welche Etagen im Vertrag stehen.",
+      "features": [
+        "Tischtenniszimmer mit eigener Platte",
+        "Drei Etagen mit separaten Eingängen",
+        "Außenpool 5 × 10 m laut Anbieter",
+        "Überdachte Veranda",
+        "Bergblick",
+        "Stellplatz",
+        "Zentralheizung",
+        "Mehrere Küchen",
+        "Platz für zwei Büros denkbar"
+      ],
+      "photos": [
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/01.webp",
+          "alt": "Beleuchtete Fassade des dreigeschossigen Hauses bei Nacht",
+          "caption": "Beleuchtete Fassade des dreigeschossigen Hauses bei Nacht · Foto 1 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955863.jpg",
+          "originalSha256": "dcd68d4f04aacf55351baa16120427d3bd72fc625ec631aa89158fc9882e9382",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/02.webp",
+          "alt": "Ausblick über die Brüstung der Veranda auf bewaldete Hänge",
+          "caption": "Ausblick über die Brüstung der Veranda auf bewaldete Hänge · Foto 2 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955769.jpg",
+          "originalSha256": "648c1b6bb232f31b767ff0f32da52a052c8a99a9a5244f1db48bd057a6c4793e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/03.webp",
+          "alt": "Bewaldeter Berghang hinter dem Hof",
+          "caption": "Bewaldeter Berghang hinter dem Hof · Foto 3 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955767.jpg",
+          "originalSha256": "804f3d589932f645577e97c3213c076ce8f5f0f6f5d251f6acac9313ab7aaef3",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/04.webp",
+          "alt": "Küche mit Fenster und Schränken in Holzoptik",
+          "caption": "Küche mit Fenster und Schränken in Holzoptik · Foto 4 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955768.jpg",
+          "originalSha256": "d51d39be99824777aff21bb463711807ae8729a7e7f0504cc96d3547747eddf8",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/05.webp",
+          "alt": "Schlafzimmer mit großer Fensterfront zum Hang",
+          "caption": "Schlafzimmer mit großer Fensterfront zum Hang · Foto 5 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955849.jpg",
+          "originalSha256": "9be8501f95e63e70194e0b9ce25ff62525f2677af37c3bab49dc49c230e26baf",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/06.webp",
+          "alt": "Schmales Zimmer mit Bett und Fenster in der Ecke",
+          "caption": "Schmales Zimmer mit Bett und Fenster in der Ecke · Foto 6 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955850.jpg",
+          "originalSha256": "21d5fc920b4d273cbb0a047fcef2b0666f1f4c502848bcad303bfa54ed43e101",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/07.webp",
+          "alt": "Gefliestes Bad mit Waschtisch und gerundeter Duschkabine",
+          "caption": "Gefliestes Bad mit Waschtisch und gerundeter Duschkabine · Foto 7 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955848.jpg",
+          "originalSha256": "c907ccb144beb30c80e25cb59a6849ef2abfb3aae922aed5228eee1726857dd5",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/08.webp",
+          "alt": "Sofaecke mit Blick zur verglasten Tür",
+          "caption": "Sofaecke mit Blick zur verglasten Tür · Foto 8 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955845.jpg",
+          "originalSha256": "ecaef1458ab50c8d7b71c343c8a9ab12b03eacc1c2ed773ed1addefb3c3bf348",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/09.webp",
+          "alt": "Gläserner Tisch und Stühle unter dem Sonnenschirm",
+          "caption": "Gläserner Tisch und Stühle unter dem Sonnenschirm · Foto 9 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955836.jpg",
+          "originalSha256": "553385f336a427d255205e55abe6a9b00c4f0a52b0514e22bfa37932ed7b605c",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/10.webp",
+          "alt": "Überdachte Veranda mit Sitzgruppe und gefliestem Boden",
+          "caption": "Überdachte Veranda mit Sitzgruppe und gefliestem Boden · Foto 10 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955858.jpg",
+          "originalSha256": "0b977a5d2ebd7fcc8fd227e401e91d82839db5db1274241977f1bb6036bf2028",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/11.webp",
+          "alt": "Veranda mit Blick durch die offene Seite ins Grüne",
+          "caption": "Veranda mit Blick durch die offene Seite ins Grüne · Foto 11 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955859.jpg",
+          "originalSha256": "8dad985054d66ec4a4700eabb2527881490861ca6e54ed72e6d7577b15e5cc28",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/12.webp",
+          "alt": "Rechteckiger Außenpool vor grünen Hügeln",
+          "caption": "Rechteckiger Außenpool vor grünen Hügeln · Foto 12 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955857.jpg",
+          "originalSha256": "2a8a7cfc92cafa119871e1477a4b67605a2eb732dbe0ae8475958c5ac23dcc0a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/13.webp",
+          "alt": "Pferdemotiv an der dunklen Wand des Freizeitraums",
+          "caption": "Pferdemotiv an der dunklen Wand des Freizeitraums · Foto 13 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955861.jpg",
+          "originalSha256": "b848cbd11682f27d03e05390345fabedb1c543f6596c171d321e7d2db027a004",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/14.webp",
+          "alt": "Helles Wohnzimmer mit Ecksofa neben einer dunklen Schrankwand",
+          "caption": "Helles Wohnzimmer mit Ecksofa neben einer dunklen Schrankwand · Foto 14 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955952.jpg",
+          "originalSha256": "554b223057baa63c1b09add26f3b237de06384060212a9b2c04838f28091ec7e",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/15.webp",
+          "alt": "Zufahrt seitlich am Haus",
+          "caption": "Zufahrt seitlich am Haus · Foto 15 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955948.jpg",
+          "originalSha256": "00a865e268a7c4e8dd838199b7a10c208047100daa9c14ce89249828901ef6a1",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/16.webp",
+          "alt": "Offenes Treppenhaus mit Metallgeländer",
+          "caption": "Offenes Treppenhaus mit Metallgeländer · Foto 16 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955947.jpg",
+          "originalSha256": "26b1a8fd5ad239def21041b271f71d4ec93d3047f0d14038b2b715322c8364de",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/17.webp",
+          "alt": "Tischtennisplatte mit Schlägern und indirekter Deckenbeleuchtung",
+          "caption": "Tischtennisplatte mit Schlägern und indirekter Deckenbeleuchtung · Foto 17 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955946.jpg",
+          "originalSha256": "9558b58553de7bf35ab14c5fdf4303170561f8457eb9c23d570fb057bf87f92a",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/18.webp",
+          "alt": "Abendrot über den Hügeln von der Veranda aus",
+          "caption": "Abendrot über den Hügeln von der Veranda aus · Foto 18 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955953.jpg",
+          "originalSha256": "4c13e9d47cf83ffa652c23c7858936e21c1be97f8bd470af672bcaf0f4dea789",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/19.webp",
+          "alt": "Schlafzimmer mit zwei Betten und einem runden Tisch vor dunklen Vorhängen",
+          "caption": "Schlafzimmer mit zwei Betten und einem runden Tisch vor dunklen Vorhängen · Foto 19 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955959.jpg",
+          "originalSha256": "428c70eca87a61853b3652371a926b3c8582c078e387411560d5c945e4ab57cc",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/20.webp",
+          "alt": "Kleiner Tisch mit orangefarbenen Stühlen im Schlafzimmer",
+          "caption": "Kleiner Tisch mit orangefarbenen Stühlen im Schlafzimmer · Foto 20 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955961.jpg",
+          "originalSha256": "7016382431b10441d1b180fffa88470b9c2575f19ac93dd8192c85f11e10ab12",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/21.webp",
+          "alt": "Beleuchteter Pool mit Blick zum Haus",
+          "caption": "Beleuchteter Pool mit Blick zum Haus · Foto 21 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955958.jpg",
+          "originalSha256": "5a2c60078c74bdab859f16e39fbdf33c458819b41220f66704d250cc5469f785",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/22.webp",
+          "alt": "Schlafzimmer mit zwei Betten und dunklen Vorhängen",
+          "caption": "Schlafzimmer mit zwei Betten und dunklen Vorhängen · Foto 22 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955960.jpg",
+          "originalSha256": "5cebea1f441820bbd2723b799a417a71ae42576fbd5c5668bae3640ba09d266d",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/23.webp",
+          "alt": "Holzboden und Heizkörper im leeren Freizeitraum",
+          "caption": "Holzboden und Heizkörper im leeren Freizeitraum · Foto 23 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955957.jpg",
+          "originalSha256": "3b72c6b9b96bb2ff59b31963517cc78aac714cf4184d9b3d65fb3358cee87f10",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/24.webp",
+          "alt": "Blau beleuchtetes Schwimmbecken nach Einbruch der Dunkelheit",
+          "caption": "Blau beleuchtetes Schwimmbecken nach Einbruch der Dunkelheit · Foto 24 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955962.jpg",
+          "originalSha256": "14e9aa0220459b0402c49417d472a765a1374ed34484ca93911a28c96ebbddbd",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/25.webp",
+          "alt": "Zweite Ansicht der Tischtennisplatte vor dem dunklen Wandbild",
+          "caption": "Zweite Ansicht der Tischtennisplatte vor dem dunklen Wandbild · Foto 25 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955963.jpg",
+          "originalSha256": "dfe375f5df5d6b13c3230f8d99cfe945c3cd554c3e06a10cb7c7cc81a806925f",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        },
+        {
+          "src": "assets/wohnungen/chakvi-korter-1108908/26.webp",
+          "alt": "Bad mit Glasdusche und Waschmaschine",
+          "caption": "Bad mit Glasdusche und Waschmaschine · Foto 26 von 26",
+          "sourceUrl": "https://korter.ge/en/houses-for-rent-chakvi/1108908",
+          "credit": "Inserat 1108908 bei Korter.ge. Fotograf nicht angegeben.",
+          "rights": "Auf Nutzerwunsch vom 01.01.2027 für die Wohnungssammlung archiviert. Rechte bei den jeweiligen Rechteinhabern. Keine freie Lizenz oder gesonderte Freigabe nachgewiesen.",
+          "archivedAt": "2027-01-01",
+          "originalImageUrl": "https://storage.googleapis.com/bd-ge-01/realty/2560x1920/10955964.jpg",
+          "originalSha256": "6cbcb262ab83f3f30fedca9bffdf0c7ccbc6a453bd76794e8c162beb9b4b2b84",
+          "processing": "Für die Galerie als WebP gespeichert. Bildausschnitt und sichtbare Wasserzeichen unverändert."
+        }
+      ],
+      "coverPhoto": "assets/wohnungen/chakvi-korter-1108908/17.webp",
+      "openQuestions": [
+        "Gehören alle drei Etagen, der Pool und das Tischtenniszimmer zur alleinigen Nutzung zum Mietvertrag?",
+        "Kann ein Grundriss die abweichenden Angaben zu Zimmern, Bädern und Grundstück klären?",
+        "Wann ist der Außenpool geöffnet, wer übernimmt Pflege und laufende Kosten und gibt es eine Heizung?",
+        "Wie liegen Haus und nächster Laden zueinander und wie hoch sind Kaution und monatliche Nebenkosten?",
+        "Gibt es stabiles Internet für zwei parallele Videokonferenzen?"
+      ],
+      "listingPhotoArchive": {
+        "sourceCount": 26,
+        "archivedCount": 26,
+        "status": "archived",
+        "archivedAt": "2027-01-01"
+      },
+      "address": "David Aghmashenebli St 45, Chakvi · laut Text Chaisubani",
+      "mapUrl": "https://www.google.com/maps/place/Chakvi/@41.7322712,41.7364543,2564m/data=!3m2!1e3!4b1!4m6!3m5!1s0x405d7c66bfc8a747:0x9eedf7424aa34679!8m2!3d41.7307175!4d41.7360343!16s%2Fm%2F0b6lb1m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "mapsView": {
+        "status": "available",
+        "provider": "google-maps",
+        "kind": "satellite",
+        "address": "David Aghmashenebli St 45, Chakvi · laut Text Chaisubani",
+        "locationPrecision": "neighborhood",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11165.457400930141!2d41.736454349999995!3d41.7322712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x405d7c66bfc8a747%3A0x9eedf7424aa34679!2sChakvi!5e1!3m2!1sde!2sge!4v1798792931565!5m2!1sde!2sge",
+        "verifiedAt": "2027-01-01",
+        "note": "Die Anzeigen nennen Chakvi und im Text Chaisubani. Die Karte zeigt Chakvi als Orientierung an der Küste. Hausnummer und Fahrweg ins Hinterland sind ungeklärt."
+      },
+      "neighborhood": {
+        "summary": "Beide Anzeigen führen das Haus unter Chakvi. Die Hauptanzeige nennt im Text Chaisubani. Die bewaldeten Hänge wirken ruhig. Für Restaurants und Einkäufe würde ich mit Fahrten rechnen. Zugang zum Meer zu Fuß ist ungeklärt.",
+        "highlights": [
+          "An der Tamar-Mepe-Straße in Chakvi liegen ein Restaurant und der Nikora-Markt bei Nr. 33. Die Entfernung zum Haus ist offen.",
+          "Dreamland Oasis liegt am Strand von Chakvi. Eintritt zu Bowling und Wasserpark sowie Saisonzeiten bitte direkt beim Resort prüfen."
+        ],
+        "sources": [
+          {
+            "title": "Google Maps · Chakvi",
+            "url": "https://www.google.com/maps/place/Chakvi/@41.7322712,41.7364543,2564m/data=!3m2!1e3!4b1!4m6!3m5!1s0x405d7c66bfc8a747:0x9eedf7424aa34679!8m2!3d41.7307175!4d41.7360343!16s%2Fm%2F0b6lb1m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          },
+          {
+            "title": "Dreamland Oasis · Freizeitangebote des Resorts",
+            "url": "https://dreamland.ge/index.php/activities",
+            "gallery": "Dreamland Oasis zum Vergleich"
+          },
+          {
+            "title": "Yandex Maps · Nikora, Tamar Mepe 33",
+            "url": "https://yandex.com/maps/org/nikora/196238286811/"
+          },
+          {
+            "title": "Yandex Maps · Georgian Restaurant, Chakvi",
+            "url": "https://yandex.com/maps/org/georgian_restaurant/77891547110/"
+          }
+        ],
+        "photos": []
+      },
+      "alternativeSources": [
+        {
+          "title": "Korter.ge · 2.500 USD · 550 m² · abweichende Raumaufteilung · Nr. 1105469",
+          "url": "https://korter.ge/en/houses-for-rent-chakvi/1105469"
+        }
+      ]
     }
   ]
 }
