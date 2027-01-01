@@ -1,8 +1,9 @@
-import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20270101-1';
-import {$, button, el, icon, show} from './ui.mjs?v=20270101-1';
+import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20270101-2';
+import {$, button, el, icon, show} from './ui.mjs?v=20270101-2';
 
-const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
+const quick = ['whirlpool','sharedWhirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
+  ['Gemeinsam nutzbare Bereiche',['sharedWhirlpool','sharedSpa','sharedPool','sharedGym','sharedSports']],
   ['Bad & Wellness',['whirlpool','whirlpoolPhoto','whirlpoolListing','whirlpoolBasin','large','groupSpa','double','tub','free','shower','largeShower','sauna','spa']],
   ['Sport & Freizeit',['billiards','tableTennis','cinema','gym','privateGym','gymPhoto','trainingPhoto','pool','indoorPool','heatedPool']],
   ['Wohnen & Ausblick',['house','duplex','penthouse','terrace','roof','balcony','sea','mountains']],
@@ -182,6 +183,8 @@ export function createFilters(list, feedback, changed) {
     $('filter-count').hidden=!count(f);
     renderApplied();
     const hints=[];
+    if (f.features.some(k=>k.startsWith('shared')))
+      hints.push('Zugang, Saisonzeiten und mögliche Aufpreise stehen beim jeweiligen Angebot.');
     if (needsRatings(f) && feedback.user() && (f[feedback.user()==='Jameel'?'leonora':'jameel'] || (f.mood && !['todo','mine'].includes(f.mood))))
       hints.push('Die andere Stimme zählt im Filter erst nach deiner eigenen Bewertung.');
     if ((anyRange(f,'price') || ['price','expensive'].includes(f.sort)) && !f.currency && Object.keys(currencies).length>1)
@@ -310,6 +313,7 @@ export function createFilters(list, feedback, changed) {
       const group=el('fieldset','checklist');
       const checks=el('div','two');
       group.append(el('legend','',title),checks);
+      if (title==='Gemeinsam nutzbare Bereiche') group.append(el('p','muted small','Diese Filter erfassen ausdrücklich belegte Angebote in der Anlage. Für einen eigenen Whirlpool wähle „Privater Whirlpool“ unter „Bad & Wellness“.'));
       for(const k of keys) {
         const c=el('input');
         c.type='checkbox';

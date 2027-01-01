@@ -1,5 +1,5 @@
-import {groupRatings,PROFILES,RATINGS,VOTE_LABELS,voteFor} from './model.mjs?v=20270101-1';
-import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20270101-1';
+import {groupRatings,PROFILES,RATINGS,VOTE_LABELS,voteFor} from './model.mjs?v=20270101-2';
+import {$, el, button, iconButton, icon, read, save, show, toast} from './ui.mjs?v=20270101-2';
 
 const service = ['127.0.0.1','localhost'].includes(location.hostname)
   ? '/feedback' : 'https://lemeelaplace-feedback.jrossow69129.chatgpt.site/feedback';

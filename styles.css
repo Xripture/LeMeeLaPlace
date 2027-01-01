@@ -326,6 +326,11 @@ fieldset legend+.two {clear:both}
 .complex-gallery a:hover {text-decoration:underline;text-underline-offset:3px}
 .complex-gallery .icon {flex:none}
 .feature-list {list-style:none;padding:0}
+.residence {margin:18px 0;padding:16px;border-radius:14px;background:var(--wash);overflow-wrap:anywhere}
+.residence h3 {margin:0 0 10px}
+.residence .actions {flex-wrap:wrap;gap:6px}
+.residence .tag {color:#255b55;background:white}
+.residence .alternative {display:inline-flex;align-items:center;gap:6px}
 .feature-list li {display:flex;align-items:baseline;gap:9px;margin:6px 0}
 .feature-list .icon {color:var(--teal);align-self:flex-start;width:16px;height:16px;margin-top:4px;stroke-width:2.4}
 .bullets {padding-left:21px}
@@ -374,6 +379,7 @@ fieldset legend+.two {clear:both}
 .research-badge[data-kind=luxus] {--badge-bg:#f7edf8;--badge-ink:#804372}
 .research-badge[data-kind=krtsanisi] {--badge-bg:#ebf4df;--badge-ink:#3d642a}
 .research-badge[data-kind=gym] {--badge-bg:#efedff;--badge-ink:#51409a}
+.research-badge[data-kind=resorts] {--badge-bg:#e0f4f8;--badge-ink:#075669}
 .research-badge:hover {box-shadow:inset 0 0 0 1px currentColor}
 .thread.stack {gap:14px}
 .thread .btn {justify-self:start}

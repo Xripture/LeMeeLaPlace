@@ -1,9 +1,9 @@
 import {FEATURES,PROFILES,RATINGS,VOTE_LABELS,STATUS,displayCity,districtOf,filteredPrice,formatDate,formatNumber,formatPrice,indexListing,
-  extraPhotos,gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData,voteFor} from './model.mjs?v=20270101-1';
-import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20270101-1';
-import {concealedVote,createFeedback,moodIcons} from './feedback.mjs?v=20270101-1';
-import {createFilters} from './filters.mjs?v=20270101-1';
-import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20270101-1';
+  extraPhotos,gymPhoto,previewMode,pricePeriod,researchLabel,safeGoogleMapsEmbedUrl,safeGoogleMapsUrl,safeUrl,spaPhoto,validateData,voteFor} from './model.mjs?v=20270101-2';
+import {$,button,closeButton,el,external,icon,iconButton,label,read,save,setupUI,show,toast} from './ui.mjs?v=20270101-2';
+import {concealedVote,createFeedback,moodIcons} from './feedback.mjs?v=20270101-2';
+import {createFilters} from './filters.mjs?v=20270101-2';
+import {cardMedia,collage,coverIndex,image,openGrid,openLarge,setupPhotos} from './photos.mjs?v=20270101-2';
 
 const detail=$('detail'), grid=$('listing-grid');
 const byId=new Map(), cards=new Map();
@@ -151,7 +151,8 @@ function renderComparison() {
     ['Bilder',l=>button(l.photos.length+' Fotos','text-action',()=>openGrid(l.photos),'camera')],
   ];
   if (list.some(l=>l.research?.length)) fields.push(['Suchlabels',l=>l.research?.map(researchLabel).join(' · ')||'–']);
-  for (const key of ['whirlpool','whirlpoolPhoto','whirlpoolBasin','groupSpa','large','tub','largeShower','billiards','tableTennis','cinema','sauna','trainingPhoto','indoorPool','heatedPool','house','duplex','office','desks','terrace','sea','pool','gym']) {
+  if (list.some(l=>l.residence)) fields.push(['Wohnanlage',l=>l.residence?.name||'–'],['Zugang',l=>l.residence?.access||'–']);
+  for (const key of ['whirlpool','sharedWhirlpool','sharedPool','sharedSpa','sharedGym','sharedSports','whirlpoolPhoto','whirlpoolBasin','groupSpa','large','tub','largeShower','billiards','tableTennis','cinema','sauna','trainingPhoto','indoorPool','heatedPool','house','duplex','office','desks','terrace','sea','pool','gym']) {
     if (list.some(l=>indexListing(l).features.has(key))) fields.push([FEATURES[key],l=>indexListing(l).features.has(key) ? inline('check','Ja','inline green') : '–']);
   }
   if (list.some(l=>l.privateGym)) fields.push([FEATURES.privateGym,l=>{
@@ -229,16 +230,17 @@ function createCard(l,eager,preview) {
   const tags=el('div','card-tags');
   const available=indexListing(l).features;
   const visibleExtras=extraPhotos(l);
-  for(const name of ['whirlpool','privateGym','billiards','tableTennis','indoorPool','sauna','cinema','heatedPool','largeShower','trainingPhoto','house','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
+  for(const name of ['whirlpool','sharedWhirlpool','sharedSpa','sharedGym','sharedPool','sharedSports','privateGym','billiards','tableTennis','indoorPool','sauna','cinema','heatedPool','largeShower','trainingPhoto','house','duplex','sea','tub','terrace','desks','study','pool','penthouse','office']) {
     if (!available.has(name) || (name==='tub' && available.has('whirlpool')) ||
         (name==='trainingPhoto' && available.has('gymPhoto')) ||
         (name==='office' && (available.has('study')||available.has('desks')))) continue;
     let tagName=FEATURES[name];
+    if (name==='sharedWhirlpool') tagName='Whirlpool · Anlage';
     if (name==='whirlpool') tagName=available.has('whirlpoolPhoto') ?
       (available.has('whirlpoolBasin') ? 'Whirlpoolbecken' : available.has('large') ? 'Großer Whirlpool' : 'Whirlpool')+' · Foto' : 'Whirlpool laut Inserat';
     if (name==='privateGym' && l.privateGym?.evidence==='listing') tagName='Eigenes Gym laut Inserat';
     if (['billiards','tableTennis','sauna','cinema'].includes(name) && !visibleExtras.has(name)) tagName+=' laut Inserat';
-    if (name==='heatedPool') tagName='Poolheizung laut Inserat';
+    if (name==='heatedPool') tagName='Pool beheizbar';
     const tag=el('span','tag',tagName);
     tags.append(tag);
     if (tags.children.length===2) break;
@@ -420,6 +422,8 @@ function listingInfo(l) {
   }
   const gym=gymPhoto(l);
   addShortcut(gym,'Gym');
+  if (l.residence?.photo) addShortcut(l.photos.findIndex(p=>p.src===l.residence.photo),
+    features.has('sharedWhirlpool') ? 'Whirlpool der Anlage' : 'Anlage');
   if (features.has('whirlpool') || features.has('tub')) {
     const jets=features.has('whirlpoolPhoto');
     addShortcut(spaPhoto(l),jets?'Whirlpool':'Badewanne',jets?'whirlpool':'tub');
@@ -433,6 +437,15 @@ function listingInfo(l) {
       'btn subtle compact',()=>openLarge(l.photos,i),symbol));
   }
   if (shortcuts.childElementCount) info.append(shortcuts);
+  if (l.residence) {
+    const r=l.residence;
+    const box=el('div','residence');
+    const labels=el('div','actions');
+    for(const key of r.shared) labels.append(el('span','tag',FEATURES[key]));
+    const source=r.source===l.source.url ? 'Angaben im Inserat' : 'Angebot der Anlage';
+    box.append(el('h3','',r.name),labels,el('p','small',r.access),external(source,r.source,'small alternative'));
+    info.append(box);
+  }
   if (l.description && l.description!==l.summary) paragraphs(info,l.description);
   if (l.features.length) {
     const list=el('ul','feature-list');

@@ -4,7 +4,7 @@ export const STATUS = Object.freeze({new:'Neu entdeckt',favorite:'Favorit',viewi
 export const RESEARCH = Object.freeze({
   jameel:'Jameel manuell', whirlpool:'Whirlpool', anlagen:'Wohnanlagen & Hotels',
   luxus:'Luxus', krtsanisi:'Krtsanisi', gym:'Eigenes Gym',
-  umland:'Kleinere Städte & Umland', extras:'Umland mit Extras'
+  umland:'Kleinere Städte & Umland', extras:'Umland mit Extras', resorts:'Küste & Wohnanlagen'
 });
 export function researchLabel(id) {
   const match=typeof id==='string' && id.match(/^([a-z]+)-(\d{4}-\d{2}-\d{2})$/);
@@ -40,6 +40,18 @@ export function validateData(data) {
     check(!ids.has(l.id),`${name}: doppelte ID`); ids.add(l.id);
     if (l.propertyKind!==undefined) check(['apartment','house'].includes(l.propertyKind),name+': unbekannte Objektart');
     if (l.whirlpoolEvidence!==undefined) check(l.whirlpoolEvidence==='listing',name+': ungültiger Whirlpoolnachweis');
+    if (l.residence!==undefined) {
+      const r=l.residence;
+      check(typeof r?.name==='string' && !!r.name.trim() && typeof r?.access==='string' && !!r.access.trim(),
+        name+': Name und Zugang zur Wohnanlage fehlen');
+      check(Array.isArray(r?.shared) && r.shared.length>0 && new Set(r.shared).size===r.shared.length &&
+        r.shared.every(key=>typeof key==='string' && Object.hasOwn(SHARED,key)),
+        name+': ungültige Gemeinschaftsausstattung');
+      const sources=[l.source,...(Array.isArray(l.neighborhood?.sources)?l.neighborhood.sources:[])];
+      check(!!safeUrl(r?.source) && sources.some(s=>s?.url===r.source),name+': Quelle zur Wohnanlage fehlt');
+      if (r?.photo!==undefined) check(Array.isArray(l.photos) && l.photos.some(p=>p?.src===r.photo),
+        name+': Foto der Anlage fehlt in der Galerie');
+    }
     if (l.privateGym!==undefined || (Array.isArray(l.research) && l.research.some(id=>typeof id==='string' && id.startsWith('gym-')))) {
       check(hasPrivateGym(l),name+': eigenes Gym braucht einen Inseratshinweis oder ein Foto aus der Galerie');
     }
@@ -161,8 +173,13 @@ export function matchesRatings(votes={},f={},viewer) {
     default: return !f.mood || (a===f.mood && b===f.mood);
   }
 }
+export const SHARED = Object.freeze({
+  sharedWhirlpool:'Whirlpool in der Anlage', sharedPool:'Gemeinschaftspool',
+  sharedSpa:'Spa in der Anlage', sharedGym:'Gym in der Anlage', sharedSports:'Sportflächen in der Anlage'
+});
 export const FEATURES = Object.freeze({
-  whirlpool:'Whirlpool', whirlpoolPhoto:'Whirlpool mit Foto', whirlpoolListing:'Whirlpool nur laut Inserat', large:'Großer Whirlpool',
+  ...SHARED,
+  whirlpool:'Privater Whirlpool', whirlpoolPhoto:'Whirlpool mit Foto', whirlpoolListing:'Whirlpool nur laut Inserat', large:'Großer Whirlpool',
   whirlpoolBasin:'Großes Whirlpoolbecken mit Foto', double:'Ab zwei Kopfstützen oder Plätzen', groupSpa:'Ab vier Kopfstützen oder Plätzen',
   billiards:'Billard', tableTennis:'Tischtennis', cinema:'Heimkino oder Beamer',
   trainingPhoto:'Fitnessgeräte im Bild',
@@ -190,7 +207,7 @@ export function portal(l) {
 // about an absent hot tub, a spa under construction etc. must not match.
 const evidence = /(?:\bkein(?:e|en|em|er)?\b|\bohne\b|unbestätigt|im Bau|defekt|außer Betrieb|funktioniert nicht|nicht funktionsfähig|nur in der Merkmalliste|nicht (?:sichtbar|belegt|vorhanden|bestätigt))/i;
 const bath = /whirl|jacuzzi|hot[ -]?tub|sprudelwanne|hydromassage|(?:wanne|bad).*düsen|düsen.*wanne/i;
-const privateJets = s => bath.test(s) && !/gemeinschaft|wellnessbereich|im spa\b/i.test(s) && !evidence.test(s);
+const privateJets = s => bath.test(s) && !/gemeinschaft|wellnessbereich|im spa\b|(?:in der|der) (?:anlage|wohnanlage)\b|im (?:hotel|komplex)\b/i.test(s) && !evidence.test(s);
 const seats = /(?:zwei(?:en)?|beiden?|drei|[23]) (?:[\p{L}-]+ ){0,3}(?:kopfstützen|nackenstützen)|für (?:zwei|drei|[23])(?: personen)?\b/iu;
 const groupSeats = /(?:vier|fünf|sechs|sieben|acht|[4-9]) (?:[\p{L}-]+ ){0,2}(?:kopfstützen|nackenstützen|sitzplätze|personen)|für (?:vier|fünf|sechs|sieben|acht|[4-9])\b/iu;
 const hotTubFilters = ['whirlpool','whirlpoolPhoto','whirlpoolListing','whirlpoolBasin','large','double','groupSpa'];
@@ -243,6 +260,13 @@ export function featuresOf(l) {
   const list = entries.join('\n');
   const features = new Set();
   const has = (key,test) => { if (test) features.add(key); };
+  // Only use explicitly sourced amenities. A nearby hotel need not admit residents.
+  for(const key of l.residence?.shared || []) {
+    if (!Object.hasOwn(SHARED,key)) continue;
+    features.add(key);
+    const general={sharedPool:'pool',sharedSpa:'spa',sharedGym:'gym'}[key];
+    if (general) features.add(general);
+  }
   const jets = entries.some(privateJets);
   const group = entries.some(s=>privateJets(s) && groupSeats.test(s));
   const pair = group || jets && entries.some(s =>
@@ -264,7 +288,7 @@ export function featuresOf(l) {
   has('trainingPhoto', l.photos.some(p=>extraPhotoPatterns.trainingPhoto.test(p.alt) && !evidence.test(p.alt)));
   has('pool', /(?<!whirl)pool|schwimm(?:bad|becken)|hallenbad/i.test(list.replace(/whirl[ -]?pool/gi,'')));
   has('indoorPool', extraPhotoPatterns.indoorPool.test(list) || /innen- und außenpool/i.test(list));
-  has('heatedPool', /beheiz(?:bar)?(?:er|es|e) (?:innen|außen|schwimm)?(?:pool|becken)|pool mit heizung/i.test(list));
+  has('heatedPool', /beheiz(?:bar|t)(?:er|es|e) (?:innen|außen|schwimm)?(?:pool|becken)|pool mit heizung/i.test(list));
   has('spa', /\bspa\b|wellnessbereich/i.test(list));
   has('privateGym', hasPrivateGym(l));
   has('gymPhoto', gymPhoto(l)>=0);
@@ -300,8 +324,8 @@ export function indexListing(l) {
     const site = portal(l);
     const text = lower([l.id,l.comparison?.code,l.comparison?.id,l.comparison?.label,l.title,l.city,displayCity(l.city),
       ...(l.research||[]).map(researchLabel),l.source.url,...(l.alternativeSources||[]).map(s=>s.url),
-      l.country,l.district,districtOf(l),l.summary,l.mapsView?.address,site,...l.features,...[...features].map(key => FEATURES[key]),
-      features.has('whirlpool') ? 'Jacuzzi' : '',features.has('duplex') ? 'Duplex' : ''].join(' '));
+      l.country,l.district,districtOf(l),l.summary,l.mapsView?.address,l.residence?.name,site,...l.features,...[...features].map(key => FEATURES[key]),
+      features.has('whirlpool') || features.has('sharedWhirlpool') ? 'Jacuzzi' : '',features.has('duplex') ? 'Duplex' : ''].join(' '));
     let rank = priority.indexOf(l.comparison?.code);
     if (l.comparison?.id === 'whirlpool-2026-12-27') rank = 13.5 + 3 * (Number(l.comparison.code.slice(3)) - 1);
     index.set(l,{features,site,text,rank:rank < 0 ? Infinity : rank});

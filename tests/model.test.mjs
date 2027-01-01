@@ -4,6 +4,32 @@ import {readFile} from 'node:fs/promises';
 import {validateData,safeUrl,safeGoogleMapsUrl,safeGoogleMapsEmbedUrl,selectListings,commentTerm,formatPrice} from '../model.mjs';
 import {RATINGS,MOODS,groupRatings,matchesRatings,needsRatings,voteFor,featuresOf,filteredPrice,indexListing,spaPhoto,gymPhoto,extraPhotos,previewMode,researchLabel,canPreviewBaths} from '../model.mjs';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/listings.json',import.meta.url),'utf8'));
+test('resort facilities stay separate from a private whirlpool and home gym',()=>{
+  const [a,b]=structuredClone(fixture.listings);
+  const research='resorts-2027-01-01';
+  assert.equal(researchLabel(research),'01.01.2027 · Küste & Wohnanlagen');
+  a.research=[research];
+  a.features=['Terrasse','Whirlpool in der Anlage','Beheizter Innenpool der Anlage'];
+  a.photos=[{...a.photos[0],alt:'Whirlpool mit vier Kopfstützen im Gemeinschaftsbereich'}];
+  a.residence={name:'Seegarten',shared:['sharedPool','sharedSpa','sharedGym','sharedWhirlpool'],
+    access:'Eintritt am Empfang erfragen.',source:a.source.url,photo:a.photos[0].src};
+  b.research=[research];
+  b.features=['Whirlpool im Bad'];
+  b.photos=[{alt:'Private Wanne mit Düsen für zwei Personen'}];
+  const find=(...features)=>selectListings([a,b],{research,features});
+  assert.deepEqual(find('sharedWhirlpool','sharedPool','spa','pool','gym','indoorPool','heatedPool'),[a]);
+  assert.deepEqual(find('whirlpool','whirlpoolPhoto','double'),[b]);
+  assert.deepEqual(find('groupSpa'),[]);
+  assert.deepEqual(find('privateGym'),[]);
+  assert.deepEqual(find('whirlpool','sharedWhirlpool'),[]);
+  assert.deepEqual(selectListings([a,b],{query:'Seegarten'}),[a]);
+  assert.ok(!validateData({...fixture,listings:[a]}).some(e=>/Wohnanlage|Anlage|Gemeinschaft/.test(e)));
+  for(const invalid of [{shared:['spa']},{shared:[]},{shared:['sharedPool','sharedPool']},
+    {source:'https://invalid.example/'},{photo:'unknown.webp'},{name:''},{access:null}]) {
+    const row={...a,residence:{...a.residence,...invalid}};
+    assert.ok(validateData({...fixture,listings:[row]}).some(e=>/Wohnanlage|Anlage|Gemeinschaft/.test(e)));
+  }
+});
 test('the new label and the whirlpool photo and capacity filters work together',()=>{
   const [a,b]=structuredClone(fixture.listings);
   const research='extras-2027-01-01';
