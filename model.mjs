@@ -4,7 +4,7 @@ export const STATUS = Object.freeze({new:'Neu entdeckt',favorite:'Favorit',viewi
 export const RESEARCH = Object.freeze({
   jameel:'Jameel manuell', whirlpool:'Whirlpool', anlagen:'Wohnanlagen & Hotels',
   luxus:'Luxus', krtsanisi:'Krtsanisi', gym:'Eigenes Gym',
-  umland:'Kleinere Städte & Umland'
+  umland:'Kleinere Städte & Umland', extras:'Umland mit Extras'
 });
 export function researchLabel(id) {
   const match=typeof id==='string' && id.match(/^([a-z]+)-(\d{4}-\d{2}-\d{2})$/);
@@ -162,7 +162,11 @@ export function matchesRatings(votes={},f={},viewer) {
   }
 }
 export const FEATURES = Object.freeze({
-  whirlpool:'Whirlpool', large:'Großer Whirlpool', double:'Zwei Kopfstützen oder für zwei angegeben',
+  whirlpool:'Whirlpool', whirlpoolPhoto:'Whirlpool mit Foto', whirlpoolListing:'Whirlpool nur laut Inserat', large:'Großer Whirlpool',
+  whirlpoolBasin:'Großes Whirlpoolbecken mit Foto', double:'Ab zwei Kopfstützen oder Plätzen', groupSpa:'Ab vier Kopfstützen oder Plätzen',
+  billiards:'Billard', tableTennis:'Tischtennis', cinema:'Heimkino oder Beamer',
+  trainingPhoto:'Fitnessgeräte im Bild',
+  indoorPool:'Innenpool', heatedPool:'Beheizbarer Pool', largeShower:'Große Dusche',
   tub:'Badewanne', free:'Freistehende Wanne', shower:'Dusche', sauna:'Sauna', pool:'Pool',
   spa:'Spa', gym:'Fitnessstudio', privateGym:'Eigenes Gym', gymPhoto:'Eigenes Gym mit Foto',
   house:'Haus', duplex:'Maisonette', penthouse:'Penthouse',
@@ -186,15 +190,35 @@ export function portal(l) {
 // about an absent hot tub, a spa under construction etc. must not match.
 const evidence = /(?:\bkein(?:e|en|em|er)?\b|\bohne\b|unbestätigt|im Bau|defekt|außer Betrieb|funktioniert nicht|nicht funktionsfähig|nur in der Merkmalliste|nicht (?:sichtbar|belegt|vorhanden|bestätigt))/i;
 const bath = /whirl|jacuzzi|hot[ -]?tub|sprudelwanne|hydromassage|(?:wanne|bad).*düsen|düsen.*wanne/i;
-const seats = /(?:zwei(?:en)?|beiden?|2) (?:[\p{L}-]+ ){0,3}(?:kopfstützen|nackenstützen)|(?:für|platz für) (?:zwei|2)(?: personen)?\b/iu;
+const privateJets = s => bath.test(s) && !/gemeinschaft|wellnessbereich|im spa\b/i.test(s) && !evidence.test(s);
+const seats = /(?:zwei(?:en)?|beiden?|drei|[23]) (?:[\p{L}-]+ ){0,3}(?:kopfstützen|nackenstützen)|für (?:zwei|drei|[23])(?: personen)?\b/iu;
+const groupSeats = /(?:vier|fünf|sechs|sieben|acht|[4-9]) (?:[\p{L}-]+ ){0,2}(?:kopfstützen|nackenstützen|sitzplätze|personen)|für (?:vier|fünf|sechs|sieben|acht|[4-9])\b/iu;
+const hotTubFilters = ['whirlpool','whirlpoolPhoto','whirlpoolListing','whirlpoolBasin','large','double','groupSpa'];
+const extraPhotoPatterns = {
+  billiards:/billardtisch|billardzimmer|snookertisch/i,
+  tableTennis:/tischtennis|ping[- ]?pong/i,
+  sauna:/sauna/i,
+  indoorPool:/innenpool|hallenbad|indoorpool|schwimmbecken in der halle/i,
+  largeShower:/(?:groß|breit|geräumig)\p{L}* (?:[\p{L}-]+ ){0,2}(?:walk-in-)?(?:regen|glas)?dusche/iu,
+  cinema:/heimkino|kinoraum|kinozimmer|beamer|projektor/i,
+  trainingPhoto:/kraftstation|laufband|heimtrainer|ergometer|hantel(?:bank|n)?|boxsack|schlagbirne|crosstrainer/i,
+};
+export function extraPhotos(l) {
+  const found = new Map();
+  for (const [feature,pattern] of Object.entries(extraPhotoPatterns)) {
+    const i=l.photos.findIndex(p=>pattern.test(p.alt) && !evidence.test(p.alt));
+    if (i>=0) found.set(feature,i);
+  }
+  return found;
+}
 export function canPreviewBaths(filters) {
   return filters.research?.startsWith('whirlpool-') || filters.comparison?.startsWith('whirlpool-') ||
-    ['whirlpool','large','double','tub','free'].some(key=>filters.features?.includes(key));
+    [...hotTubFilters,'tub','free'].some(key=>filters.features?.includes(key));
 }
 export function spaPhoto(l) {
-  const pair = l.photos.findIndex(p => seats.test(p.alt) && /wanne|whirl|jacuzzi/i.test(p.alt));
+  const pair = l.photos.findIndex(p => (seats.test(p.alt) || groupSeats.test(p.alt)) && privateJets(p.alt));
   if (pair >= 0) return pair;
-  const index = l.photos.findIndex(p => bath.test(p.alt) && !evidence.test(p.alt));
+  const index = l.photos.findIndex(p => privateJets(p.alt));
   return index >= 0 ? index : l.photos.findIndex(p => /wanne|kopfstützen/i.test(p.alt));
 }
 // A gym in the building, or text mentioning a nearby gym, does not establish private use.
@@ -211,23 +235,36 @@ export function privateGymSearch(filters) {
 }
 export function previewMode(filters) {
   if (filters.photos==='bad') return 'bad';
-  return privateGymSearch(filters) ? 'gym' : '';
+  if (privateGymSearch(filters)) return 'gym';
+  return filters.features?.find(key=>Object.hasOwn(extraPhotoPatterns,key)) || '';
 }
 export function featuresOf(l) {
   const entries = [...l.features, ...l.photos.map(p => p.alt)].filter(s => !evidence.test(s));
   const list = entries.join('\n');
   const features = new Set();
   const has = (key,test) => { if (test) features.add(key); };
-  const jets = entries.some(s => bath.test(s) && !/gemeinschaft|wellnessbereich|im spa\b/i.test(s));
-  const pair = jets && entries.some(s =>
+  const jets = entries.some(privateJets);
+  const group = entries.some(s=>privateJets(s) && groupSeats.test(s));
+  const pair = group || jets && entries.some(s =>
     (bath.test(s) || /wanne|kopfstützen|nackenstützen/i.test(s)) && seats.test(s));
   has('whirlpool', jets);
+  has('whirlpoolPhoto', l.whirlpoolEvidence!=='listing' && l.photos.some(p=>privateJets(p.alt)));
+  has('whirlpoolListing', jets && !features.has('whirlpoolPhoto'));
+  has('whirlpoolBasin', features.has('whirlpoolPhoto') && l.features.some(s=>privateJets(s) && /großes whirlpoolbecken/i.test(s)));
+  has('groupSpa', group);
   has('double', pair);
   has('large', jets && (pair || entries.some(s => /\b(?:groß|breit|geräumig)\p{L}* .{0,32}(?:whirl|jacuzzi|wanne)|(?:whirl|jacuzzi|wanne).{0,22}(?:extra breit|übergröße)/iu.test(s))));
   has('tub', /(?:^|\s)(?:[a-zäöüß-]*wanne(?:n|nrand)?|badewanne)\b|jacuzzi im bad/iu.test(list));
   has('free', /freistehend\p{L}* .{0,15}wanne/iu.test(list));
   has('shower', /dusch(?:e|kabine|bereich|wand|kopf|platz|säule)/i.test(list));
+  has('largeShower', extraPhotoPatterns.largeShower.test(list));
+  has('billiards', /billard|snookertisch/i.test(list));
+  has('tableTennis', extraPhotoPatterns.tableTennis.test(list));
+  has('cinema', extraPhotoPatterns.cinema.test(list));
+  has('trainingPhoto', l.photos.some(p=>extraPhotoPatterns.trainingPhoto.test(p.alt) && !evidence.test(p.alt)));
   has('pool', /(?<!whirl)pool|schwimm(?:bad|becken)|hallenbad/i.test(list.replace(/whirl[ -]?pool/gi,'')));
+  has('indoorPool', extraPhotoPatterns.indoorPool.test(list) || /innen- und außenpool/i.test(list));
+  has('heatedPool', /beheiz(?:bar)?(?:er|es|e) (?:innen|außen|schwimm)?(?:pool|becken)|pool mit heizung/i.test(list));
   has('spa', /\bspa\b|wellnessbereich/i.test(list));
   has('privateGym', hasPrivateGym(l));
   has('gymPhoto', gymPhoto(l)>=0);

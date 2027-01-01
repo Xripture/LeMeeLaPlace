@@ -12,7 +12,7 @@ Jeder Eintrag folgt diesem Schema. Der vollständige, ausdrücklich fiktive Synt
 | --- | --- |
 | `id` | Dauerhaft eindeutige ID aus Kleinbuchstaben, Ziffern und Bindestrichen; z.B. `tbilisi-vake-anbieter-12345`. Nie nachträglich ändern. |
 | `comparison` | Optional. `{ "id": "georgien-2026-12-29", "label": "Tiflis und Batumi · 29.12.2026", "code": "KR-01" }` bezeichnet die erste Gruppe, in der die Wohnung gespeichert wurde. Jede Kennung ist innerhalb ihrer Gruppe eindeutig. |
-| `research` | Optional. Eine Liste eindeutiger Suchlabels wie `["jameel-2026-12-29", "anlagen-2026-12-29"]`. Erlaubt sind `jameel`, `whirlpool`, `anlagen`, `luxus`, `krtsanisi`, `gym` oder `umland` mit Bindestrich und gültigem ISO-Datum. Das Suchlabel `umland-2026-12-31` fasst die drei Gruppen Schwarzmeerküste, Kutaisi und Umland von Tiflis zusammen. |
+| `research` | Optional. Eine Liste eindeutiger Suchlabels wie `["jameel-2026-12-29", "anlagen-2026-12-29"]`. Erlaubt sind `jameel`, `whirlpool`, `anlagen`, `luxus`, `krtsanisi`, `gym`, `umland` oder `extras` mit Bindestrich und gültigem ISO-Datum. Das Suchlabel `umland-2026-12-31` fasst die drei Gruppen Schwarzmeerküste, Kutaisi und Umland von Tiflis zusammen. Für besondere Ausstattung im Umland steht `extras-2027-01-01`. Das Label allein belegt keine Ausstattung. |
 | `privateGym` | Pflicht beim Suchlabel `gym`. Nur für einen privaten Trainingsraum in der gemieteten Wohnung oder im Haus. Gemeinschaftsstudios und einzelne Geräte im Wohnraum reichen nicht aus. Bei sichtbarem Raum mit `{"evidence":"photo","photo":"assets/wohnungen/wohnungs-id/10.webp"}` das passende Galeriefoto angeben. Bei ausdrücklicher Beschreibung ohne Bild `{"evidence":"listing"}` verwenden und direkt auf der Karte kenntlich machen. Die Auswahl `?auswahl=gym-2026-12-29` und der Filter „Eigenes Gym“ zeigen vorhandene Trainingsfotos in der Vorschau. „Nur mit Gym-Foto“ beschränkt die Auswahl auf Einträge mit einem belegten Galeriefoto. |
 | `whirlpoolEvidence` | Optional. Der Wert `"listing"` markiert eine Whirlpoolwanne, für die nur der Anbieter die Düsen bestätigt. Die Karte weist darauf hin. Eine als defekt bezeichnete Wanne gehört nicht in den Whirlpool-Filter. |
 | `title` | Prägnanter Titel, ohne unbelegte Werbeversprechen. |
@@ -76,6 +76,12 @@ Falls keine realistische Ansicht zugänglich ist: `{"status":"unavailable","reas
 `node scripts/validate.mjs` prüft Pflichtfelder, IDs, Zahlen, Quellen, Bildnachweise, Maps-Daten und lokale Dateipfade. `node --test tests/model.test.mjs` prüft Filter, Währungssortierung, Sicherheitsgrenzen und Kommentarzuordnung. Eine erfolgreiche technische Prüfung ersetzt keine sachliche Quellenprüfung. In der Browseransicht auch Bildanzahl, Galerie, realistische Maps-Bilder samt Zuordnung und den tatsächlich geöffneten Zielort prüfen.
 
 Einträge nicht löschen, wenn sie vermietet/verkauft wurden: Status auf `unavailable`, Originalinformationen und Diskussion behalten. Jede Preisänderung mit Datum dokumentieren; keine stillen Währungsumrechnungen. Gleichzeitige Änderungen von zwei Agenten vor dem Push zusammenführen.
+
+## Filter für besondere Ausstattung
+
+„Whirlpool mit Foto“ erfordert einen bildlichen Nachweis in der Hauptgalerie. „Whirlpool nur laut Inserat“ erfasst die verbleibenden Angebote mit ausdrücklicher Whirlpoolangabe. Bei ihnen dient ein vorhandenes Wannenfoto nur als Badansicht. Das Merkmal „Großes Whirlpoolbecken“ bleibt eigenen, im Bild erkennbaren Becken für mehrere Personen vorbehalten. Breite Eckwannen mit Düsen fallen unter „Großer Whirlpool“. Die Filter ab zwei oder vier Plätzen beziehen sich auf die Angabe im Inserat oder die Zahl erkennbarer Kopfstützen. Die tatsächlichen Abmessungen und der technische Zustand bleiben zu prüfen.
+
+Der Filter „Fitnessgeräte im Bild“ erfasst auch einzelne Geräte. Ein beheizbarer Außenpool, eine Sauna oder ein kleines Tauchbecken reichen für „Innenpool“ nicht aus. Die Filter „Innenpool“ und „Beheizbarer Pool“ sind kombinierbar. Bei einem Foto, das mehrere Extras zeigt, führt eine gemeinsame Schaltfläche dorthin. Die Reihenfolge der Galerie bleibt erhalten.
 
 ## Vergleichsgruppen
 

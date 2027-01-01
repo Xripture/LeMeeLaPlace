@@ -172,6 +172,7 @@ h1 .count {font-size:15px;padding:6px 11px}
 .cover {position:absolute;inset:0;touch-action:pan-y pinch-zoom}
 .cover.feature-cover img {object-fit:contain}
 .photo-shortcuts {display:flex;flex-wrap:wrap;gap:8px}
+.photo-shortcuts .btn {max-width:100%;white-space:normal;text-align:left;line-height:1.35}
 #applied .chip {padding:5px 10px;min-height:30px;border-radius:7px;font-size:13px}
 #applied .chip .icon {width:16px;height:16px}
 .cover:focus-visible,.preview:focus-visible,.gallery-item:focus-visible {outline-offset:-4px;outline-color:#fff}

@@ -1,9 +1,10 @@
-import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20261231-1';
-import {$, button, el, icon, show} from './ui.mjs?v=20261231-1';
+import {canPreviewBaths, privateGymSearch, FEATURES, MOODS, PROFILES, RESEARCH, VOTE_LABELS, STATUS, displayCity, districtOf, formatNumber, indexListing, needsRatings, ranges, researchLabel, selectListings} from './model.mjs?v=20270101-1';
+import {$, button, el, icon, show} from './ui.mjs?v=20270101-1';
 
 const quick = ['whirlpool','tub','duplex','office','sea','terrace','pool'];
 const featureSets = [
-  ['Bad & Wellness',['whirlpool','large','double','tub','free','shower','sauna','pool','spa','gym','privateGym','gymPhoto']],
+  ['Bad & Wellness',['whirlpool','whirlpoolPhoto','whirlpoolListing','whirlpoolBasin','large','groupSpa','double','tub','free','shower','largeShower','sauna','spa']],
+  ['Sport & Freizeit',['billiards','tableTennis','cinema','gym','privateGym','gymPhoto','trainingPhoto','pool','indoorPool','heatedPool']],
   ['Wohnen & Ausblick',['house','duplex','penthouse','terrace','roof','balcony','sea','mountains']],
   ['Arbeiten',['office','study','desk','desks']],
   ['Weitere Ausstattung',['ac','dishwasher','lift','parking','pets']],
@@ -185,7 +186,7 @@ export function createFilters(list, feedback, changed) {
       hints.push('Die andere Stimme zählt im Filter erst nach deiner eigenen Bewertung.');
     if ((anyRange(f,'price') || ['price','expensive'].includes(f.sort)) && !f.currency && Object.keys(currencies).length>1)
       hints.push('Preise je Währung ohne Umrechnung.');
-    if (f.features.includes('large') || f.features.includes('double'))
+    if (['large','double','groupSpa','whirlpoolBasin'].some(key=>f.features.includes(key)))
       hints.push('Größe nach Fotos und Anzeigen. Sitzplätze und Maße bitte vorab bestätigen.');
     $('filter-hint').hidden=!hints.length;
     $('filter-hint').textContent=hints.join(' ');
@@ -319,7 +320,8 @@ export function createFilters(list, feedback, changed) {
         item.append(c,FEATURES[k]);
         checks.append(item);
       }
-      if (title==='Bad & Wellness') group.append(el('p','muted small','Große Whirlpools umfassen auch breite Düsenwannen. Zugang zu Gemeinschaftsbereichen und Sitzplätze bitte prüfen.'));
+      if (title==='Bad & Wellness') group.append(el('p','muted small','„Großes Whirlpoolbecken mit Foto“ zeigt die großen Einzelbecken. „Großer Whirlpool“ umfasst auch breite Badewannen mit Düsen. Kopfstützen geben einen Anhaltspunkt für die Zahl der Plätze.'));
+      if (title==='Sport & Freizeit') group.append(el('p','muted small','„Fitnessgeräte im Bild“ zeigt auch einzelne Geräte in Wohnräumen. „Eigenes Gym“ setzt einen privaten Trainingsraum voraus. Für ein beheizbares Hallenbad beide Poolfilter wählen.'));
       body.append(group);
     }
     const other=el('fieldset','more');
@@ -332,6 +334,16 @@ export function createFilters(list, feedback, changed) {
     body.append(other);
     preview(form);
   }
+  // A listing cannot be backed by a whirlpool photo and by text alone.
+  form.addEventListener('input',({target})=>{
+    if (target.name!=='features' || !target.checked) return;
+    const photoOptions=['whirlpoolPhoto','whirlpoolBasin'];
+    if (target.value!=='whirlpoolListing' && !photoOptions.includes(target.value)) return;
+    const conflicts=target.value==='whirlpoolListing' ? photoOptions : ['whirlpoolListing'];
+    for (const item of form.querySelectorAll('input[name="features"]:checked')) {
+      if (conflicts.includes(item.value)) item.checked=false;
+    }
+  });
   for(const source of [form,rangeForm]) {
     source.addEventListener('input',()=>preview(source));
     source.addEventListener('submit',e=>{

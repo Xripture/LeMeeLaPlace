@@ -1,5 +1,5 @@
-import {gymPhoto,safeUrl,spaPhoto} from './model.mjs?v=20261231-1';
-import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20261231-1';
+import {extraPhotos,gymPhoto,safeUrl,spaPhoto} from './model.mjs?v=20270101-1';
+import {$, button, el, icon, iconButton, label, external, read, save, show, swipe} from './ui.mjs?v=20270101-1';
 
 export const coverIndex = l => Math.max(0,l.photos.findIndex(p=>p.src===l.coverPhoto));
 export function image(p, eager=false) {
@@ -15,7 +15,8 @@ export function image(p, eager=false) {
 }
 export function cardMedia(l,a,eager,preview='') {
   const box = el('div','card-media');
-  const featured=preview==='bad' ? spaPhoto(l) : preview==='gym' ? gymPhoto(l) : -1;
+  const featured=preview==='bad' ? spaPhoto(l) : preview==='gym' ? gymPhoto(l) :
+    preview ? extraPhotos(l).get(preview) ?? -1 : -1;
   const start=featured>=0 ? featured : coverIndex(l);
   let index=start, seen=false;
   const n=l.photos.length;
